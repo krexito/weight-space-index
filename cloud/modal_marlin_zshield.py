@@ -110,9 +110,48 @@ def bench_cuda(gen_len: int = 64) -> str:
     return out
 
 
+@app.function(gpu=["L4", "A10G"], volumes={"/vol": vol}, timeout=35 * 60)
+def run_base_to_ef(smoke: bool = False, steps_safe: int = 320, steps_helpful: int = 200) -> str:
+    import os
+    import subprocess
+    import sys
+    import threading
+
+    os.makedirs("/vol/editformer", exist_ok=True)
+    tag = "qwen3b_base_to_editformer_smoke" if smoke else "results_qwen3b_base_to_editformer"
+    out = f"/vol/editformer/{tag}.json"
+    subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,compute_cap", "--format=csv"])
+    cmd = [
+        sys.executable,
+        "-u",
+        "/root/wsi/scripts/experiment_qwen3b_base_to_editformer.py",
+        "--out",
+        out,
+        "--steps-safe",
+        str(steps_safe),
+        "--steps-helpful",
+        str(steps_helpful),
+        "--max-new",
+        "16" if smoke else "64",
+        "--batch-size",
+        "32",
+    ] + (["--smoke"] if smoke else [])
+
+    stop = threading.Event()
+    threading.Thread(target=lambda: [vol.commit() for _ in iter(lambda: stop.wait(60), True)], daemon=True).start()
+    rc = subprocess.run(cmd, cwd="/root/wsi").returncode
+    stop.set()
+    vol.commit()
+    if rc != 0:
+        raise RuntimeError(f"failed (rc={rc})")
+    return out
+
+
 @app.local_entrypoint()
 def main(smoke: bool = False, steps: int = 260, mode: str = "full", gen_len: int = 64, quant_method: str = "rtn"):
     if mode == "cuda":
         print("result in volume wsi-runs:", bench_cuda.remote(gen_len=gen_len))
+    elif mode == "base_to_ef":
+        print("result in volume wsi-runs:", run_base_to_ef.remote(smoke=smoke))
     else:
         print("result in volume wsi-runs:", run.remote(smoke=smoke, steps=steps, quant_method=quant_method))
