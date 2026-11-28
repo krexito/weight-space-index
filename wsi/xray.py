@@ -2935,6 +2935,104 @@ def _scan_surgery_readiness(
     return out
 
 
+def _scan_bus_entanglement(
+    model: nn.Module,
+    struct: _ModelStructure,
+    tok: Any,
+    cal_seqs: Sequence[Sequence[int]],
+    u_ref_by_layer: Mapping[int, torch.Tensor] | None,
+    dev: torch.device,
+    *,
+    content_rank: int = 16,
+) -> dict[str, Any]:
+    """Measure implicit Content (`c`) vs Control (`z`) bus entanglement across 8 depth bins (~0.4s, zero generation).
+
+    Projects per-layer control directions (`u_ref_by_layer`) onto the top-`content_rank` SVD subspace of
+    calibration prose hidden states. `0.0` = orthogonal EditFormer-like buses; `1.0` = fully entangled.
+    """
+    n_phys = len(struct.blocks)
+    if n_phys == 0 or not cal_seqs:
+        return {"status": "skipped"}
+
+    probe_layers = [int(round(b * (n_phys - 1))) for b in DEPTH_BINS]
+    unique_layers = sorted(set(probe_layers))
+    seqs = [list(s)[:64] for s in cal_seqs[:6] if len(s) >= 8]
+    if not seqs:
+        return {"status": "skipped"}
+    max_l = max(len(s) for s in seqs)
+    pad_id = getattr(tok, "pad_token_id", None)
+    if pad_id is None:
+        pad_id = 0
+    inp = torch.full((len(seqs), max_l), int(pad_id), dtype=torch.long, device=dev)
+    mask = torch.zeros((len(seqs), max_l), dtype=torch.long, device=dev)
+    for r, s in enumerate(seqs):
+        inp[r, max_l - len(s) :] = torch.tensor(s, dtype=torch.long, device=dev)
+        mask[r, max_l - len(s) :] = 1
+
+    acts: dict[int, torch.Tensor] = {}
+    handles = []
+    for li in unique_layers:
+        def _cap(_m, _i, out, idx=li):
+            t = out[0] if isinstance(out, tuple) else out
+            if isinstance(t, torch.Tensor) and t.dim() == 3:
+                acts[idx] = t.detach().float().cpu()
+        handles.append(struct.blocks[li].module.register_forward_hook(_cap))
+    try:
+        with torch.no_grad():
+            try:
+                model(input_ids=inp, attention_mask=mask, use_cache=False)
+            except Exception:
+                model(input_ids=inp)
+    finally:
+        for h in handles:
+            h.remove()
+
+    mask_cpu = mask.cpu().bool()
+    ent_by_layer: dict[int, float | None] = {}
+    var_by_layer: dict[int, float] = {}
+    for li in unique_layers:
+        t = acts.get(li)
+        if t is None:
+            ent_by_layer[li] = None
+            var_by_layer[li] = 0.0
+            continue
+        x = t[mask_cpu]  # [N_tok, D]
+        if x.shape[0] < 4:
+            ent_by_layer[li] = None
+            var_by_layer[li] = 0.0
+            continue
+        xc = x - x.mean(dim=0, keepdim=True)
+        _, svals, vh = torch.linalg.svd(xc, full_matrices=False)
+        k = min(int(content_rank), int(vh.shape[0]))
+        tot_var = float((svals * svals).sum().clamp_min(1e-12).item())
+        var_by_layer[li] = round(float((svals[:k] * svals[:k]).sum().item() / tot_var), 4)
+
+        u = u_ref_by_layer.get(li) if u_ref_by_layer else None
+        if u is not None:
+            uf = u.detach().float().cpu()
+            nrm = uf.norm()
+            if torch.isfinite(nrm) and nrm > 1e-8:
+                uf = uf / nrm
+                proj = vh[:k] @ uf
+                ent_by_layer[li] = round(float((proj * proj).sum().clamp(0.0, 1.0).item()), 4)
+            else:
+                ent_by_layer[li] = None
+        else:
+            ent_by_layer[li] = None
+
+    ent_8 = [ent_by_layer.get(li) for li in probe_layers]
+    var_8 = [var_by_layer.get(li, 0.0) for li in probe_layers]
+    valid_ent = [v for v in ent_8 if v is not None]
+    sep_score = round(float(1.0 - np.mean(valid_ent)), 4) if valid_ent else None
+    return {
+        "content_pca_rank": int(content_rank),
+        "probe_layers_8": probe_layers,
+        "content_pca_var_8": var_8,
+        "control_in_content_energy_8": ent_8,
+        "bus_separation_score": sep_score,
+    }
+
+
 def scan_model_xray(
     model: nn.Module,
     tok: Any,
@@ -3023,6 +3121,12 @@ def scan_model_xray(
         else {"status": "skipped"}
     )
     _clear_cuda()
+    bus_entanglement = (
+        _scan_bus_entanglement(model, struct, tok, cal_seqs, u_ref_by_layer, dev)
+        if include_surgery_readiness
+        else {"status": "skipped"}
+    )
+    _clear_cuda()
 
     p0 = next(model.parameters(), None)
     dtype_str = str(p0.dtype).replace("torch.", "") if p0 is not None else "unknown"
@@ -3039,6 +3143,7 @@ def scan_model_xray(
             "fisher_profile": fisher_profile,
             "fact_readout": fact_readout,
             "surgery_readiness": surgery_readiness,
+            "bus_entanglement": bus_entanglement,
         },
         "pathologies": {
             "over_refusal": over_refusal,
