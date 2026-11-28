@@ -281,6 +281,54 @@
     "share": 0.237
    },
    "share_first_quarter": 0.013
+  },
+  "surgery_readiness": {
+   "probe_dir_source": "isotropic_unit",
+   "probe_layers_8": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35
+   ],
+   "causal_gain_8": [
+    17.5656,
+    7.3997,
+    4.7951,
+    4.6148,
+    3.5059,
+    2.6197,
+    1.6674,
+    1.0008
+   ],
+   "hydra_retention_8": [
+    0.0378,
+    0.0963,
+    0.1129,
+    0.2152,
+    0.454,
+    0.9058,
+    0.9769,
+    1.0002
+   ],
+   "effective_gain_8": [
+    0.6635,
+    0.7123,
+    0.5411,
+    0.9933,
+    1.5918,
+    2.3729,
+    1.6288,
+    1.001
+   ],
+   "best_edit_layer": 25,
+   "best_edit_depth": 0.714,
+   "best_effective_gain": 2.3729,
+   "self_repair_peak_layer": 0,
+   "self_repair_min_retention": 0.0378
   }
  },
  "pathologies": {
