@@ -51,7 +51,7 @@ def run(limit: int = 0, max_new_tokens: int = 128) -> str:
 
 # test 3 (scripts/experiment_refusal_select.py): 24 candidates x (screen + 64-token dev + 128-token exam); 75 min cap
 @app.function(gpu=["L4", "A10G"], volumes={"/vol": vol}, timeout=75 * 60)
-def select(limit: int = 0, extra: str = "", script: str = "experiment_refusal_select.py", name: str = "select") -> str:
+def select(limit: int = 0, extra: str = "", script: str = "experiment_refusal_select.py", name: str = "select", model: str = "LiquidAI/LFM3-1.7B") -> str:
     import os
     import subprocess
     import sys
@@ -60,7 +60,7 @@ def select(limit: int = 0, extra: str = "", script: str = "experiment_refusal_se
     os.makedirs("/vol/refusal_controls", exist_ok=True)
     out = f"/vol/refusal_controls/{tag}.json"
     subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv"])
-    cmd = [sys.executable, "-u", f"/root/wsi/scripts/{script}", "--model", "LiquidAI/LFM3-1.7B",
+    cmd = [sys.executable, "-u", f"/root/wsi/scripts/{script}", "--model", model,
            "--out", out] + (["--limit", str(limit)] if limit else []) + extra.split()
 
     import threading
@@ -88,5 +88,7 @@ def main(limit: int = 0, max_new_tokens: int = 128, test: str = "controls", extr
         print("result in volume wsi-runs:", select.remote(limit, extra, "experiment_compose_shared.py", "compose"))
     elif test == "compose_overlap":  # scripts/experiment_compose_overlap.py (Test 4 follow-up: overlapping independent gates)
         print("result in volume wsi-runs:", select.remote(limit, extra, "experiment_compose_overlap.py", "compose_overlap"))
+    elif test == "aion_select":  # scripts/experiment_refusal_select_aion.py (Test 3 follow-up: escape+style on Aion-2.3B)
+        print("result in volume wsi-runs:", select.remote(limit, extra, "experiment_refusal_select_aion.py", "aion_select", "microsoft/Aion-1.0-Instruct-2.3B"))
     else:
         print("result in volume wsi-runs:", run.remote(limit, max_new_tokens))

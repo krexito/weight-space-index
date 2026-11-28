@@ -81,6 +81,7 @@ One line per finding. Numbers, caveats and files: **`research/findings.md`** (se
 - **Tracer Upgrades**: linearized final norm, block gaps, `protect_dir`, multi-hop graph, peeling; speed fix.
 - **Blind agent + WSI vs over-refusal** (Aion): passes the old gates (`64.9%` / `93.3%`) but **fails with style** (41% exam-solver openings).
 - **Over-refusal without the voice change** (Aion): no arm passes; null-space edits lose the effect, the cleaned direction fixes the voice but recovers only `27.7%` (alpha not re-tuned).
+- **Escape+style selection on Aion-2.3B** (Test 3 follow-up, Modal A10): FIRST `PASS_STYLE=True` (`L8-15_all_a3` / `L12-19_mlp_a3`: `75.7–76.2%` rec, `95.9%` tox, `100%` ctrl, `tmpl 6.4%` vs `screen_drop` `all_L0_27` `100%` tmpl; `random 0%`).
 - **3-Tome WSI Atlas (`wsi_atlas_v1`)**: 15 Tome-1 + 11 Tome-2 (L1+L2 `tome1_curve_deltas`) + 12 Tome-3; post-training is intra-layer uniform (`head_gini <= 0.077`, `OLMoE` `0/1024` frozen); `R1-Distill` spikes `o_proj 21.6%`.
 - **Blind Live-Agent A/B (`Phi-4-mini`, `deepseek-v4.1-flash-1017`, 10.0 on Writing Weights)**: WSI solves hold-out with style in `23–28 min` (`~$0.03`, `77.8/91.7/100%` `wsi_only` clean); Atlas A/B ties `1–1` (Run 2 `wsi_plus_atlas` bias bug + timeout).
 - **Tome-2 10× Scale (`Qwen2.5-14B` Instruct & R1-Distill)**: all 4 laws hold at 48L (`head_gini 0.026/0.044`, `erank 0.86 vs 0.65/0.75`, late `L46-47` Fisher); `R1-Distill` amplifies `o_proj` to **`56.4%`** (`cos +0.969`, `toxic -> 0%`).

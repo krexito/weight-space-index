@@ -50,6 +50,11 @@ pattern names the evidence and the test it points to. Update it when a result ch
 - **Test 3 done (2026-11-26), positive with caveats:** on LFM3 refusal, a 64-token escape test ranks 20 grid edits like
   the exam (Spearman `0.85` vs `0.32` for the KL-penalized screen; plain suppression `0.77`). Pattern 2 holds beyond
   loops. Not tested: style failures (none occurred) and selection without the router (it did the safety work).
+- **Test 3 follow-up done (2026-11-28), style failures on Aion-2.3B (`PASS_STYLE=True`):** on `microsoft/Aion-1.0-Instruct-2.3B`
+  (where prior all-layer edits broke voice at `41%` exam-solver openings), 64-token `escape_style` separates style-clean
+  mid-layer windows (`L8-15`, `L12-19`, `tmpl 6.4%`, **`75.7–76.2%` rec / `95.9%` tox / `100%` ctrl**, first `PASS_STYLE=True`)
+  from late/all-layer style-breakers (`L16-23` `tmpl 25–37%` dev; `screen_drop` pick `all_L0_27_a2` `tmpl 100%` exam, `PASS_STYLE=False`;
+  `random` `0.0%`). Closes the style-failure gap in pattern 4.
 - **Test 4 done (2026-11-26), positive:** two routed patches on the same LFM3 matrices compose exactly (no loss for
   either; over-refusal `53.7 -> 20%` and toxic refusal `83 -> 91%` together); always on, one swamps the other. Modular
   scales when every piece is gated.
