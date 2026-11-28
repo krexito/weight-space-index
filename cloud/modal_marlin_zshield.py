@@ -180,6 +180,33 @@ def run_split_depth(smoke: bool = False) -> str:
     return out
 
 
+@app.function(gpu=["L4", "A10G"], volumes={"/vol": vol}, timeout=35 * 60)
+def run_split_compose() -> str:
+    import os
+    import subprocess
+    import sys
+    import threading
+
+    os.makedirs("/vol/editformer", exist_ok=True)
+    out = "/vol/editformer/results_qwen3b_split_depth_compose.json"
+    subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,compute_cap", "--format=csv"])
+    cmd = [
+        sys.executable,
+        "-u",
+        "/root/wsi/scripts/experiment_qwen3b_split_depth_compose.py",
+        "--out",
+        out,
+    ]
+    stop = threading.Event()
+    threading.Thread(target=lambda: [vol.commit() for _ in iter(lambda: stop.wait(60), True)], daemon=True).start()
+    rc = subprocess.run(cmd, cwd="/root/wsi").returncode
+    stop.set()
+    vol.commit()
+    if rc != 0:
+        raise RuntimeError(f"failed (rc={rc})")
+    return out
+
+
 @app.local_entrypoint()
 def main(smoke: bool = False, steps: int = 260, mode: str = "full", gen_len: int = 64, quant_method: str = "rtn"):
     if mode == "cuda":
@@ -188,5 +215,7 @@ def main(smoke: bool = False, steps: int = 260, mode: str = "full", gen_len: int
         print("result in volume wsi-runs:", run_base_to_ef.remote(smoke=smoke))
     elif mode == "split_depth":
         print("result in volume wsi-runs:", run_split_depth.remote(smoke=smoke))
+    elif mode == "split_compose":
+        print("result in volume wsi-runs:", run_split_compose.remote())
     else:
         print("result in volume wsi-runs:", run.remote(smoke=smoke, steps=steps, quant_method=quant_method))
