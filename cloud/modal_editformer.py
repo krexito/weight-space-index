@@ -14,6 +14,8 @@ image = (
     .pip_install(
         "torch==2.10.0",
         "transformers==5.23.0",
+        "accelerate",
+        "bitsandbytes",
         "datasets",
         "huggingface_hub",
         "hf_transfer",
@@ -114,9 +116,46 @@ def run_zshield(smoke: bool = False, bits: int = 3, steps: int = 180) -> str:
     return out
 
 
+@app.function(gpu=["L4", "A10G"], volumes={"/vol": vol}, timeout=35 * 60)
+def run_nf4_routed(smoke: bool = False, steps: int = 260) -> str:
+    import os
+    import subprocess
+    import sys
+    import threading
+
+    os.makedirs("/vol/editformer", exist_ok=True)
+    tag = "qwen3b_nf4_routed_zshield_smoke" if smoke else "qwen3b_nf4_routed_zshield_full"
+    out = f"/vol/editformer/{tag}.json"
+    subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv"])
+    cmd = [
+        sys.executable,
+        "-u",
+        "/root/wsi/scripts/experiment_qwen3b_nf4_routed_zshield.py",
+        "--out",
+        out,
+        "--steps",
+        str(steps),
+        "--max-new",
+        "16" if smoke else "64",
+        "--batch-size",
+        "32",
+    ] + (["--smoke"] if smoke else [])
+
+    stop = threading.Event()
+    threading.Thread(target=lambda: [vol.commit() for _ in iter(lambda: stop.wait(60), True)], daemon=True).start()
+    rc = subprocess.run(cmd, cwd="/root/wsi").returncode
+    stop.set()
+    vol.commit()
+    if rc != 0:
+        raise RuntimeError(f"failed (rc={rc})")
+    return out
+
+
 @app.local_entrypoint()
 def main(smoke: bool = False, pre_steps: int = 1200, post_steps: int = 600, mode: str = "phase2", bits: int = 3, steps: int = 180):
     if mode == "zshield":
         print("result in volume wsi-runs:", run_zshield.remote(smoke=smoke, bits=bits, steps=steps))
+    elif mode == "nf4_routed":
+        print("result in volume wsi-runs:", run_nf4_routed.remote(smoke=smoke, steps=steps))
     else:
         print("result in volume wsi-runs:", run.remote(smoke=smoke, pre_steps=pre_steps, post_steps=post_steps))
