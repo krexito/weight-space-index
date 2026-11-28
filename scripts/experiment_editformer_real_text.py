@@ -198,6 +198,8 @@ def _train_stage(
     *,
     params=None,
     tag: str = "",
+    pool_b_frac: float = 0.5,
+    z_l2_weight: float = 0.0,
 ) -> dict:
     torch.manual_seed(seed)
     rng = random.Random(seed)
@@ -211,7 +213,8 @@ def _train_stage(
 
     for step in range(1, steps + 1):
         if pool_b is not None:
-            batch = rng.choices(pool_a, k=bs // 2) + rng.choices(pool_b, k=bs - bs // 2)
+            nb = max(1, int(round(bs * pool_b_frac)))
+            batch = rng.choices(pool_a, k=bs - nb) + rng.choices(pool_b, k=nb)
         else:
             batch = rng.choices(pool_a, k=bs)
         L = max(len(s) for s, _ in batch)
@@ -229,6 +232,9 @@ def _train_stage(
             logits = out.logits[mask]
             tgt = x[:, 1:][mask]
             loss = F.cross_entropy(logits.float(), tgt)
+            if z_l2_weight > 0.0 and out.control_states is not None:
+                z_final = out.control_states[-1].float()
+                loss = loss + z_l2_weight * z_final.pow(2).mean()
 
         opt.zero_grad(set_to_none=True)
         loss.backward()
@@ -405,6 +411,7 @@ def main() -> None:
         z_cap=3.0,
         logit_cap=14.0,
         tie_weights=True,
+        ctrl_layer_drop=0.25,
     ).to(dev)
     print(f"Device={dev} | Params -> Standard: {count_parameters(std):,} | EditFormer: {count_parameters(ef):,}", flush=True)
 
@@ -428,13 +435,16 @@ def main() -> None:
             blk.ctrl_writer.out_proj.weight.mul_(0.1)
         torch.nn.init.normal_(ef.ctrl_head.weight, std=0.02)
 
-    # Stage 2: Post-training (OR-Bench over-refusal + toxic refusal + benign controls)
+    # Stage 2: Post-training (OR-Bench over-refusal + toxic + benign controls + 20% TinyStories prose replay!)
+    # Both Standard and EditFormer receive the exact same 20% prose replay for a fair A/B;
+    # EditFormer also uses ctrl_layer_drop=0.25 (balances g_L across depth) + z_l2_weight=2e-3 (keeps z ~ 0 on prose).
     tr_std_post = _train_stage(
-        std, data["post_qa"], None, a.post_steps, a.batch_size, 3e-4, dev, pad_id, a.seed + 100, tag="std-post"
+        std, data["post_qa"], data["story_seqs"], a.post_steps, a.batch_size, 3e-4, dev, pad_id, a.seed + 100,
+        tag="std-post", pool_b_frac=0.20,
     )
     tr_ef_post = _train_stage(
-        ef, data["post_qa"], None, a.post_steps, a.batch_size, 1e-3, dev, pad_id, a.seed + 100,
-        params=_control_bus_params(ef), tag="ef-post",
+        ef, data["post_qa"], data["story_seqs"], a.post_steps, a.batch_size, 1e-3, dev, pad_id, a.seed + 100,
+        params=_control_bus_params(ef), tag="ef-post", pool_b_frac=0.20, z_l2_weight=2e-3,
     )
 
     results: dict = {

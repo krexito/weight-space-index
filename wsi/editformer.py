@@ -196,6 +196,7 @@ class EditFormer(nn.Module):
         z_cap: float = 3.0,
         logit_cap: float = 14.0,
         tie_weights: bool = False,
+        ctrl_layer_drop: float = 0.0,
     ) -> None:
         super().__init__()
         self.vocab_size = vocab_size
@@ -205,6 +206,7 @@ class EditFormer(nn.Module):
         self.max_len = max_len
         self.z_cap = float(z_cap)
         self.logit_cap = float(logit_cap)
+        self.ctrl_layer_drop = float(ctrl_layer_drop)
         self.tok_emb = nn.Embedding(vocab_size, d_content)
         self.pos_emb = nn.Embedding(max_len, d_content)
         nn.init.normal_(self.tok_emb.weight, std=0.02)
@@ -244,7 +246,16 @@ class EditFormer(nn.Module):
         c_states = [c]
         z_states = [z]
         for idx, blk in enumerate(self.layers):
-            c, z = blk(c, z)
+            c_in = c
+            c = c + blk.attn(blk.norm1(c))
+            c = c + blk.mlp(blk.norm2(c))
+            dz = blk.ctrl_writer(c)
+            if self.training and self.ctrl_layer_drop > 0.0:
+                if torch.rand((), device=c.device).item() < self.ctrl_layer_drop:
+                    dz = torch.zeros_like(dz)
+                else:
+                    dz = dz / (1.0 - self.ctrl_layer_drop)
+            z = z + dz
             if inject_layer is not None and idx == inject_layer and inject_delta is not None:
                 z = z + inject_delta
             c_states.append(c)
