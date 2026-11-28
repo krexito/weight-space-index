@@ -138,6 +138,7 @@ class StandardTransformer(nn.Module):
         n_heads: int = 4,
         d_ff: int = 384,
         max_len: int = 128,
+        tie_weights: bool = False,
     ) -> None:
         super().__init__()
         self.vocab_size = vocab_size
@@ -146,9 +147,15 @@ class StandardTransformer(nn.Module):
         self.max_len = max_len
         self.tok_emb = nn.Embedding(vocab_size, d_model)
         self.pos_emb = nn.Embedding(max_len, d_model)
+        nn.init.normal_(self.tok_emb.weight, std=0.02)
+        nn.init.normal_(self.pos_emb.weight, std=0.02)
         self.layers = nn.ModuleList([StandardBlock(d_model, n_heads, d_ff, max_len) for _ in range(n_layers)])
         self.final_norm = RMSNorm(d_model)
         self.lm_head = nn.Linear(d_model, vocab_size, bias=False)
+        if tie_weights:
+            self.lm_head.weight = self.tok_emb.weight
+        else:
+            nn.init.normal_(self.lm_head.weight, std=0.02)
 
     def forward(
         self,
@@ -188,6 +195,7 @@ class EditFormer(nn.Module):
         max_len: int = 128,
         z_cap: float = 3.0,
         logit_cap: float = 14.0,
+        tie_weights: bool = False,
     ) -> None:
         super().__init__()
         self.vocab_size = vocab_size
@@ -199,11 +207,17 @@ class EditFormer(nn.Module):
         self.logit_cap = float(logit_cap)
         self.tok_emb = nn.Embedding(vocab_size, d_content)
         self.pos_emb = nn.Embedding(max_len, d_content)
+        nn.init.normal_(self.tok_emb.weight, std=0.02)
+        nn.init.normal_(self.pos_emb.weight, std=0.02)
         self.layers = nn.ModuleList(
             [EditFormerBlock(d_content, d_control, n_heads, d_ff, d_ctrl_ff, max_len) for _ in range(n_layers)]
         )
         self.final_norm = RMSNorm(d_content)
         self.lm_head = nn.Linear(d_content, vocab_size, bias=False)
+        if tie_weights:
+            self.lm_head.weight = self.tok_emb.weight
+        else:
+            nn.init.normal_(self.lm_head.weight, std=0.02)
         # Law 2: Control bus modulates logits through a smoothly BOUNDED isolated readout
         # so extreme edits (3x-5x alpha) can NEVER drown out c's voice/factual logits.
         self.ctrl_head = nn.Linear(d_control, vocab_size, bias=False)
