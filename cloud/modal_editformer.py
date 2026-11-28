@@ -85,7 +85,7 @@ def run_zshield(smoke: bool = False, bits: int = 3, steps: int = 180) -> str:
     import threading
 
     os.makedirs("/vol/editformer", exist_ok=True)
-    tag = f"qwen3b_q{bits}_zshield_smoke" if smoke else f"qwen3b_q{bits}_zshield_full"
+    tag = f"qwen3b_q{bits}_zshield_smoke" if smoke else f"qwen3b_q{bits}_zshield_v2_balanced"
     out = f"/vol/editformer/{tag}.json"
     subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv"])
     cmd = [
