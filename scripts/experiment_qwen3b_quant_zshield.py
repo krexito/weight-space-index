@@ -249,7 +249,8 @@ class ShieldedModelWrapper:
         def _head_hook(_mod, _inp, out):
             if not self.active or len(self._captured) < len(self.bus.tap_layers):
                 return out
-            hs = [self._captured[li] for li in self.bus.tap_layers]
+            t_out = out.shape[1]
+            hs = [self._captured[li][:, -t_out:, :] for li in self.bus.tap_layers]
             self._captured.clear()
             z = self.bus.compute_z(hs)
             dl = self.bus.delta_logits(z, lm_head)
