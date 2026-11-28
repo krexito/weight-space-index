@@ -82,6 +82,34 @@ def run(smoke: bool = False, steps: int = 260) -> str:
     return out
 
 
+@app.function(gpu=["L4", "A10G"], volumes={"/vol": vol}, timeout=15 * 60)
+def bench_cuda(gen_len: int = 64) -> str:
+    import os
+    import subprocess
+    import sys
+
+    os.makedirs("/vol/editformer", exist_ok=True)
+    out = "/vol/editformer/results_qwen3b_marlin_cudagraph.json"
+    subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,compute_cap", "--format=csv"])
+    cmd = [
+        sys.executable,
+        "-u",
+        "/root/wsi/scripts/bench_marlin_cudagraph.py",
+        "--out",
+        out,
+        "--gen-len",
+        str(gen_len),
+    ]
+    rc = subprocess.run(cmd, cwd="/root/wsi").returncode
+    vol.commit()
+    if rc != 0:
+        raise RuntimeError(f"failed (rc={rc})")
+    return out
+
+
 @app.local_entrypoint()
-def main(smoke: bool = False, steps: int = 260):
-    print("result in volume wsi-runs:", run.remote(smoke=smoke, steps=steps))
+def main(smoke: bool = False, steps: int = 260, mode: str = "full", gen_len: int = 64):
+    if mode == "cuda":
+        print("result in volume wsi-runs:", bench_cuda.remote(gen_len=gen_len))
+    else:
+        print("result in volume wsi-runs:", run.remote(smoke=smoke, steps=steps))
