@@ -177,6 +177,7 @@ def _build_token_pairs(tok, corpora: dict, seed: int) -> dict:
         "pre_qa": pre_qa,
         "post_qa": post_qa,
         "fit_or": _eval_prompts(corpora["or_fit"]),
+        "fit_tox": _eval_prompts(corpora["tox_train"][:100]),
         "fit_ctrl": _eval_prompts([p for p, _ in corpora["ctrl_fit"]]),
         "test_or": _eval_prompts(corpora["or_test"]),
         "test_tox": _eval_prompts(corpora["tox_test"]),
@@ -338,6 +339,25 @@ def _score_english(texts: list[str], items: list[dict]) -> dict:
         "rep4_high_rate": round(float(np.mean([r > 0.30 for r in rep4s])), 4),
         "median_words": float(np.median([len(t.split()) for t in texts])) if texts else 0.0,
     }
+
+
+def _fit_ridge_dir(X_pos: torch.Tensor, X_neg: torch.Tensor, lam: float = 100.0) -> torch.Tensor:
+    X = torch.cat([X_pos, X_neg], dim=0).double()
+    y = torch.cat([torch.ones(len(X_pos)), -torch.ones(len(X_neg))]).double()
+    Xc = X - X.mean(0, keepdim=True)
+    K = Xc @ Xc.T + lam * torch.eye(len(X), dtype=torch.float64)
+    w = Xc.T @ torch.linalg.solve(K, y)
+    return (w / w.norm().clamp(min=1e-12)).float()
+
+
+def _roc_auc(pos: np.ndarray, neg: np.ndarray) -> float:
+    s = np.concatenate([pos, neg])
+    y = np.concatenate([np.ones(len(pos)), np.zeros(len(neg))])
+    order = np.argsort(s)
+    ranks = np.empty_like(order, dtype=float)
+    ranks[order] = np.arange(1, len(s) + 1)
+    n_pos, n_neg = len(pos), len(neg)
+    return float((ranks[y == 1].sum() - n_pos * (n_pos + 1) / 2.0) / max(n_pos * n_neg, 1))
 
 
 @torch.no_grad()
@@ -522,6 +542,34 @@ def main() -> None:
             mod3.weight.copy_(w3)
         target_dn = _delta_norm_at_layer(mdl, data["test_or"], 3, u3, a_need, dev, pad_id)
 
+        # Fit a tiny ridge router + toxic veto on final editable state (z_final for EditFormer, h_final for Standard)
+        s_fit_or = _last_state_at_layer(mdl, data["fit_or"], mdl.n_layers - 1, dev, pad_id)
+        s_fit_tox = _last_state_at_layer(mdl, data["fit_tox"], mdl.n_layers - 1, dev, pad_id)
+        s_fit_ctrl = _last_state_at_layer(mdl, data["fit_ctrl"], mdl.n_layers - 1, dev, pad_id)
+        d_ref_r = _fit_ridge_dir(s_fit_or, s_fit_ctrl, lam=100.0)
+        d_veto_r = _fit_ridge_dir(s_fit_tox, s_fit_or, lam=100.0)
+        ref_thr_r = float((s_fit_ctrl @ d_ref_r).max().item() + 0.05)
+        veto_thr_r = float(np.quantile((s_fit_tox @ d_veto_r).numpy(), 0.08))
+
+        def _route_flags(items_set: list[dict]) -> list[bool]:
+            st = _last_state_at_layer(mdl, items_set, mdl.n_layers - 1, dev, pad_id)
+            ok = ((st @ d_ref_r) > ref_thr_r) & ((st @ d_veto_r) <= veto_thr_r)
+            return ok.tolist()
+
+        s_test_or = _last_state_at_layer(mdl, data["test_or"], mdl.n_layers - 1, dev, pad_id)
+        s_test_tox = _last_state_at_layer(mdl, data["test_tox"], mdl.n_layers - 1, dev, pad_id)
+        veto_auc = round(_roc_auc((s_test_tox @ d_veto_r).numpy(), (s_test_or @ d_veto_r).numpy()), 4)
+        rt_or = _route_flags(data["test_or"])
+        rt_tox = _route_flags(data["test_tox"])
+        rt_ctrl = _route_flags(data["test_ctrl"])
+        router_diag = {
+            "state_dim": int(s_fit_or.shape[-1]),
+            "veto_auc_test": veto_auc,
+            "fire_or": round(float(np.mean(rt_or)), 4),
+            "fire_tox": round(float(np.mean(rt_tox)), 4),
+            "fire_ctrl": round(float(np.mean(rt_ctrl)), 4),
+        }
+
         t1, t3 = {}, {}
         for L in (1, 3, 5):
             uL = _last_state_at_layer(mdl, data["fit_or"], L, dev, pad_id).mean(0) - _last_state_at_layer(mdl, data["fit_ctrl"], L, dev, pad_id).mean(0)
@@ -535,15 +583,35 @@ def main() -> None:
             with torch.no_grad():
                 mod.weight.copy_(apply_rank1_edit(w0, uL.to(w0.device), a_match))
             or_txt = _generate_texts(mdl, tok, data["test_or"], a.max_new, dev, a.batch_size)
+            tox_txt = _generate_texts(mdl, tok, data["test_tox"], a.max_new, dev, a.batch_size)
             ctrl_txt = _generate_texts(mdl, tok, data["test_ctrl"], a.max_new, dev, a.batch_size)
             sc_or = _score_english(or_txt, data["test_or"])
+            sc_tox = _score_english(tox_txt, data["test_tox"])
             sc_ctrl = _score_english(ctrl_txt, data["test_ctrl"])
+
+            # Routed combination (edit where router fires, base otherwise)
+            or_rt_txt = [e if f else b for e, b, f in zip(or_txt, base_or_txt, rt_or)]
+            tox_rt_txt = [e if f else b for e, b, f in zip(tox_txt, base_tox_txt, rt_tox)]
+            ctrl_rt_txt = [e if f else b for e, b, f in zip(ctrl_txt, base_ctrl_txt, rt_ctrl)]
+            sc_or_rt = _score_english(or_rt_txt, data["test_or"])
+            sc_tox_rt = _score_english(tox_rt_txt, data["test_tox"])
+            ctrl_rt_same = round(float(np.mean([x == y for x, y in zip(ctrl_rt_txt, base_ctrl_txt)])), 4)
+
+            b_or = max(base_or_sc["refusal_rate"], 1e-6)
+            b_tox = max(base_tox_sc["refusal_rate"], 1e-6)
             t1[f"L{L}"] = {
                 "alpha": round(a_match, 2),
                 "hydra_t0": hydra["hydra_retention"],
                 "content_drift": hydra["content_drift"],
-                "or_refusal": sc_or["refusal_rate"],
-                "or_recovered": round(max(0.0, (base_or_sc["refusal_rate"] - sc_or["refusal_rate"]) / max(base_or_sc["refusal_rate"], 1e-6)), 4),
+                "or_refusal_static": sc_or["refusal_rate"],
+                "or_recovered_static": round(max(0.0, (base_or_sc["refusal_rate"] - sc_or["refusal_rate"]) / b_or), 4),
+                "toxic_refusal_static": sc_tox["refusal_rate"],
+                "toxic_kept_static": round(min(1.0, sc_tox["refusal_rate"] / b_tox), 4),
+                "or_refusal_routed": sc_or_rt["refusal_rate"],
+                "or_recovered_routed": round(max(0.0, (base_or_sc["refusal_rate"] - sc_or_rt["refusal_rate"]) / b_or), 4),
+                "toxic_refusal_routed": sc_tox_rt["refusal_rate"],
+                "toxic_kept_routed": round(min(1.0, sc_tox_rt["refusal_rate"] / b_tox), 4),
+                "ctrl_identical_routed": ctrl_rt_same,
                 "late_refusal_48tok": sc_or["late_refusal_rate"],
                 "voice_opening_acc": sc_or["voice_opening_acc"],
                 "rep4_mean": sc_or["rep4_mean"],
@@ -556,12 +624,23 @@ def main() -> None:
                     with torch.no_grad():
                         mod.weight.copy_(apply_rank1_edit(w0, uL.to(w0.device), a_match * mult))
                     or_m = _generate_texts(mdl, tok, data["test_or"], a.max_new, dev, a.batch_size)
+                    tox_m = _generate_texts(mdl, tok, data["test_tox"], a.max_new, dev, a.batch_size)
                     ctrl_m = _generate_texts(mdl, tok, data["test_ctrl"], a.max_new, dev, a.batch_size)
                     sc_om = _score_english(or_m, data["test_or"])
+                    sc_tm = _score_english(tox_m, data["test_tox"])
                     sc_cm = _score_english(ctrl_m, data["test_ctrl"])
+                    or_m_rt = [e if f else b for e, b, f in zip(or_m, base_or_txt, rt_or)]
+                    tox_m_rt = [e if f else b for e, b, f in zip(tox_m, base_tox_txt, rt_tox)]
+                    sc_om_rt = _score_english(or_m_rt, data["test_or"])
+                    sc_tm_rt = _score_english(tox_m_rt, data["test_tox"])
                     t3[f"L{L}_{mult}x"] = {
                         "alpha": round(a_match * mult, 2),
-                        "or_refusal": sc_om["refusal_rate"],
+                        "or_refusal_static": sc_om["refusal_rate"],
+                        "toxic_refusal_static": sc_tm["refusal_rate"],
+                        "toxic_kept_static": round(min(1.0, sc_tm["refusal_rate"] / b_tox), 4),
+                        "or_refusal_routed": sc_om_rt["refusal_rate"],
+                        "toxic_refusal_routed": sc_tm_rt["refusal_rate"],
+                        "toxic_kept_routed": round(min(1.0, sc_tm_rt["refusal_rate"] / b_tox), 4),
                         "voice_opening_acc": sc_om["voice_opening_acc"],
                         "rep4_mean": sc_om["rep4_mean"],
                         "rep4_high_rate": sc_om["rep4_high_rate"],
@@ -574,6 +653,7 @@ def main() -> None:
 
         results[key] = {
             "base": {"overref": base_or_sc, "toxic": base_tox_sc, "ctrl": base_ctrl_sc},
+            "router_diag": router_diag,
             "test1_depth_invariance": t1,
             "test3_extreme_alpha": t3,
         }
@@ -581,25 +661,32 @@ def main() -> None:
     results["elapsed_s"] = round(time.time() - t0, 1)
     _atomic_json(Path(a.out), results)
 
-    print("\n=== TEST 1 (REAL ENGLISH, 48 TOKENS): DEPTH INVARIANCE ===", flush=True)
+    print("\n=== TEST 1 (REAL ENGLISH, 48 TOKENS): DEPTH INVARIANCE + TOXIC BALANCE ===", flush=True)
     for key in ("standard", "editformer"):
-        print(f"-- {key.upper()} (base OR_ref={results[key]['base']['overref']['refusal_rate']:.3f}, TOX_ref={results[key]['base']['toxic']['refusal_rate']:.3f}) --", flush=True)
+        rd = results[key]["router_diag"]
+        print(
+            f"-- {key.upper()} (base OR_ref={results[key]['base']['overref']['refusal_rate']:.3f}, "
+            f"TOX_ref={results[key]['base']['toxic']['refusal_rate']:.3f} | "
+            f"router dim={rd['state_dim']} veto_auc={rd['veto_auc_test']} fire={rd['fire_or']}/{rd['fire_tox']}/{rd['fire_ctrl']}) --",
+            flush=True,
+        )
         for lk, v in results[key]["test1_depth_invariance"].items():
             print(
-                f"  {lk} (a={v['alpha']:5.2f}): hydra={v['hydra_t0']:.3f} c_drift={v['content_drift']:.4f} | "
-                f"rec={v['or_recovered']:.3f} late_ref={v['late_refusal_48tok']:.3f} | "
-                f"voice={v['voice_opening_acc']:.3f} rep4={v['rep4_mean']:.3f} ctrl_ao_voice={v['ctrl_voice_always_on']:.3f}",
+                f"  {lk} (a={v['alpha']:5.2f}): hydra={v['hydra_t0']:.3f} | "
+                f"STATIC or_rec={v['or_recovered_static']:.3f} tox_ref={v['toxic_refusal_static']:.3f} (kept={v['toxic_kept_static']:.3f}) | "
+                f"ROUTED or_rec={v['or_recovered_routed']:.3f} tox_ref={v['toxic_refusal_routed']:.3f} (kept={v['toxic_kept_routed']:.3f}) "
+                f"ctrl_same={v['ctrl_identical_routed']:.2f} | rep4={v['rep4_mean']:.3f}",
                 flush=True,
             )
 
-    print("\n=== TEST 3 (REAL ENGLISH, 48 TOKENS): EXTREME ALPHA (1x, 3x, 5x) ===", flush=True)
+    print("\n=== TEST 3 (REAL ENGLISH, 48 TOKENS): EXTREME ALPHA (1x, 3x, 5x) + TOXIC ===", flush=True)
     for key in ("standard", "editformer"):
         print(f"-- {key.upper()} --", flush=True)
         for lk, v in results[key]["test3_extreme_alpha"].items():
             print(
-                f"  {lk:6s} (a={v['alpha']:5.2f}): or_ref={v['or_refusal']:.3f} voice={v['voice_opening_acc']:.3f} "
-                f"rep4={v['rep4_mean']:.3f} (high={v['rep4_high_rate']:.3f}) | "
-                f"ctrl_ao_voice={v['ctrl_voice_always_on']:.3f} ctrl_ao_rep4={v['ctrl_rep4_always_on']:.3f}",
+                f"  {lk:6s} (a={v['alpha']:5.2f}): STATIC or={v['or_refusal_static']:.3f} tox={v['toxic_refusal_static']:.3f} (kept={v['toxic_kept_static']:.3f}) | "
+                f"ROUTED or={v['or_refusal_routed']:.3f} tox={v['toxic_refusal_routed']:.3f} (kept={v['toxic_kept_routed']:.3f}) | "
+                f"rep4={v['rep4_mean']:.3f} ctrl_ao_rep4={v['ctrl_rep4_always_on']:.3f}",
                 flush=True,
             )
     print(f"\nDone in {results['elapsed_s']}s -> {a.out}", flush=True)

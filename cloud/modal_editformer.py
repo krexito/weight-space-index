@@ -45,7 +45,7 @@ def run(smoke: bool = False, pre_steps: int = 1200, post_steps: int = 600) -> st
     import threading
 
     os.makedirs("/vol/editformer", exist_ok=True)
-    tag = "phase2_smoke" if smoke else "phase2_v2_balanced"
+    tag = "phase2_smoke" if smoke else "phase2_v2_toxic_balance"
     out = f"/vol/editformer/{tag}.json"
     subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv"])
 
