@@ -55,8 +55,9 @@ def test_mcp_exposes_build_and_screen_tools():
         "wsi_diagnose_surgery_sites",
         "wsi_probe_margin_shift",
         "wsi_prescribe",
+        "wsi_vcs",
     }.issubset(names)
-    assert len(names) == 26
+    assert len(names) == 27
 
 
 def test_mcp_build_moipatch_and_screen_candidates_end_to_end(tmp_path, monkeypatch):

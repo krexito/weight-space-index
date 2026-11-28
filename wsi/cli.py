@@ -178,6 +178,10 @@ def main(argv: list[str] | None = None) -> int:
     # wsi mcp
     sub.add_parser("mcp", help="Start the Weight-Space Index MCP Server over stdio")
 
+    # wsi vcs
+    p_vcs = sub.add_parser("vcs", help="Git-style version control for model weight patches (.moipatch)")
+    p_vcs.add_argument("vcs_args", nargs=argparse.REMAINDER, help="Arguments passed to wsi.wvcs")
+
     # wsi moipatch
     p_mp = sub.add_parser("moipatch", help="Inspect, verify, or run a portable .moipatch file")
     p_mp.add_argument("moipatch_args", nargs=argparse.REMAINDER, help="Arguments passed to python -m wsi.moipatch")
@@ -562,6 +566,10 @@ def main(argv: list[str] | None = None) -> int:
         from .mcp_server import run_stdio_server
         run_stdio_server()
         return 0
+
+    if args.cmd == "vcs":
+        from .wvcs import vcs_cli_main
+        return vcs_cli_main(args.vcs_args)
 
     idx = WeightSpaceIndex.from_model(args.model_dir, index_dir=args.index_dir)
 

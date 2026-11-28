@@ -697,6 +697,31 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
             "required": ["target"],
         },
     },
+    {
+        "name": "wsi_vcs",
+        "description": "Git-style version control for weight experiments (`.moipatch` commits): init, status, add, commit, diff (unified `-`/`+`), log, show, branch, checkout, merge (`additive` or `orthogonalize`), and revert. Use whenever you or the user discover an interesting weight edit (improved math, refusal, or new behavior) to record, diff, and preserve it.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": ["init", "status", "add", "reset", "commit", "diff", "log", "show", "branch", "checkout", "merge", "revert"],
+                },
+                "repo_dir": {"type": "string", "default": "."},
+                "base_model": {"type": "string", "description": "Required for `init`"},
+                "patch_path": {"type": "string", "description": "Path to `.moipatch` for `add` or `commit`"},
+                "message": {"type": "string", "description": "Commit or merge message"},
+                "metrics": {"type": "object", "description": "Measured metrics dict recorded on commit"},
+                "tags": {"type": "array", "items": {"type": "string"}, "description": "Optional tags (e.g. ['experiment', 'math'])"},
+                "author": {"type": "string", "default": "human+agent"},
+                "ref_a": {"type": "string", "description": "First ref/commit for `diff`, or target ref for `show`/`checkout`/`revert`/`merge`"},
+                "ref_b": {"type": "string", "description": "Second ref/commit for `diff`"},
+                "branch_name": {"type": "string", "description": "Branch name for `branch` / `checkout` / `merge`"},
+                "strategy": {"type": "string", "default": "additive", "enum": ["additive", "orthogonalize"]},
+            },
+            "required": ["action"],
+        },
+    },
 ]
 
 
@@ -1565,6 +1590,59 @@ def call_wsi_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
             pathology=str(args.get("pathology", "over_refusal")),
             top_k_neighbors=int(args.get("top_k_neighbors", 3)),
         )
+    if name == "wsi_vcs":
+        from .wvcs import WeightRepo
+
+        act = str(args["action"])
+        repo_dir = str(args.get("repo_dir", "."))
+        if act == "init":
+            repo = WeightRepo.init(repo_dir, base_model=str(args.get("base_model", "unknown")))
+            return {"status": "initialized", "vcs_dir": str(repo.vcs_dir), "config": repo.config}
+        repo = WeightRepo(repo_dir)
+        if act == "status":
+            return {"status": repo.status(), "text": repo.format_status()}
+        if act == "add":
+            return repo.add(args["patch_path"])
+        if act == "reset":
+            repo.reset()
+            return {"status": "unstaged"}
+        if act == "commit":
+            patch = MoIPatch.load(args["patch_path"]) if args.get("patch_path") else None
+            return repo.commit(
+                patch,
+                str(args["message"]),
+                metrics=args.get("metrics"),
+                tags=args.get("tags"),
+                author=str(args.get("author", "human+agent")),
+            )
+        if act == "diff":
+            return {
+                "diff": repo.diff(args.get("ref_a"), args.get("ref_b")),
+                "unified_diff": repo.format_unified_diff(args.get("ref_a"), args.get("ref_b")),
+            }
+        if act == "log":
+            return {"commits": repo.log(limit=20), "graph": repo.format_log_graph(limit=20)}
+        if act == "show":
+            ref = str(args.get("ref_a") or "HEAD")
+            return {"commit": repo.load_commit(ref), "text": repo.show(ref)}
+        if act == "branch":
+            if args.get("branch_name"):
+                cid = repo.branch(str(args["branch_name"]))
+                return {"created": str(args["branch_name"]), "commit": cid}
+            return {"current": repo.current_branch(), "branches": repo.branches()}
+        if act == "checkout":
+            return repo.checkout(str(args.get("branch_name") or args["ref_a"]))
+        if act == "merge":
+            return repo.merge(
+                str(args.get("branch_name") or args["ref_a"]),
+                message=args.get("message"),
+                strategy=str(args.get("strategy", "additive")),
+                metrics=args.get("metrics"),
+                author=str(args.get("author", "human+agent")),
+            )
+        if act == "revert":
+            return repo.revert(str(args.get("ref_a") or "HEAD"), message=args.get("message"))
+        raise ValueError(f"Unknown wsi_vcs action: {act}")
     raise ValueError(f"Unknown WSI MCP tool: `{name}`")
 
 
