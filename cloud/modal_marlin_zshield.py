@@ -48,14 +48,15 @@ app = modal.App("wsi-marlin-zshield", image=image)
 
 
 @app.function(gpu=["L4", "A10G"], volumes={"/vol": vol}, timeout=35 * 60)
-def run(smoke: bool = False, steps: int = 260) -> str:
+def run(smoke: bool = False, steps: int = 260, quant_method: str = "rtn") -> str:
     import os
     import subprocess
     import sys
     import threading
 
     os.makedirs("/vol/editformer", exist_ok=True)
-    tag = "qwen3b_marlin_zshield_smoke" if smoke else "results_qwen3b_marlin_zshield_routed"
+    suf = f"_{quant_method}" if quant_method != "rtn" else ""
+    tag = f"qwen3b_marlin{suf}_zshield_smoke" if smoke else f"results_qwen3b_marlin{suf}_zshield_routed"
     out = f"/vol/editformer/{tag}.json"
     subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,compute_cap", "--format=csv"])
     cmd = [
@@ -64,6 +65,8 @@ def run(smoke: bool = False, steps: int = 260) -> str:
         "/root/wsi/scripts/experiment_qwen3b_marlin_zshield.py",
         "--out",
         out,
+        "--quant-method",
+        quant_method,
         "--steps",
         str(steps),
         "--max-new",
@@ -108,8 +111,8 @@ def bench_cuda(gen_len: int = 64) -> str:
 
 
 @app.local_entrypoint()
-def main(smoke: bool = False, steps: int = 260, mode: str = "full", gen_len: int = 64):
+def main(smoke: bool = False, steps: int = 260, mode: str = "full", gen_len: int = 64, quant_method: str = "rtn"):
     if mode == "cuda":
         print("result in volume wsi-runs:", bench_cuda.remote(gen_len=gen_len))
     else:
-        print("result in volume wsi-runs:", run.remote(smoke=smoke, steps=steps))
+        print("result in volume wsi-runs:", run.remote(smoke=smoke, steps=steps, quant_method=quant_method))

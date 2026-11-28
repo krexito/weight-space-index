@@ -126,9 +126,206 @@ def _pack_model_marlin(model: nn.Module, group_size: int = 128) -> dict:
     torch.cuda.empty_cache()
     return {
         "backend": "marlin_fp16xint4",
+        "quant_method": "rtn",
         "group_size": group_size,
         "n_packed_layers": n_packed,
         "pack_verify_max_err": round(max_pack_err, 5),
+    }
+
+
+@torch.no_grad()
+def _gptq_quantize_weight(
+    w_in: torch.Tensor,
+    H: torch.Tensor,
+    group_size: int = 128,
+    damp_pct: float = 0.01,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Exact block-wise GPTQ (OBS Hessian error compensation) + MSE-clipped group scales for symmetric INT4 [-7, 7]."""
+    dev = w_in.device
+    W = w_in.float().clone()  # [out_f, in_f]
+    out_f, in_f = W.shape
+
+    dead = torch.diag(H) == 0
+    H[dead, dead] = 1.0
+    W[:, dead] = 0.0
+
+    # Cholesky inverse of damped Hessian
+    diag_mean = float(torch.diag(H).mean().item())
+    Hinv = None
+    for mult in (1.0, 5.0, 20.0, 100.0):
+        Hd = H.clone()
+        idx = torch.arange(in_f, device=dev)
+        Hd[idx, idx] += damp_pct * mult * max(diag_mean, 1e-6)
+        try:
+            L = torch.linalg.cholesky(Hd)
+            Hinv = torch.cholesky_inverse(L)
+            Hinv = torch.linalg.cholesky(Hinv, upper=True)
+            break
+        except RuntimeError:
+            continue
+    if Hinv is None:
+        # Fallback to diagonal if Hessian is severely ill-conditioned
+        Hinv = torch.eye(in_f, device=dev, dtype=torch.float32)
+
+    Q = torch.zeros_like(W)
+    scales_all = torch.zeros((out_f, in_f // group_size), device=dev, dtype=torch.float32)
+
+    for i1 in range(0, in_f, group_size):
+        i2 = i1 + group_size
+        W1 = W[:, i1:i2].clone()
+        Q1 = torch.zeros_like(W1)
+        Err1 = torch.zeros_like(W1)
+        Hinv1 = Hinv[i1:i2, i1:i2]
+
+        # MSE-optimal clipped symmetric scale per row for this group
+        abs_max = W1.abs().amax(dim=-1, keepdim=True).clamp(min=1e-6)
+        best_s = abs_max / 7.0
+        best_err = torch.full((out_f, 1), float("inf"), device=dev)
+        for clip in (1.00, 0.95, 0.90, 0.85, 0.80):
+            s_try = (abs_max * clip) / 7.0
+            q_try = torch.clamp(torch.round(W1 / s_try), -7, 7) * s_try
+            err_try = (W1 - q_try).pow(2).sum(dim=-1, keepdim=True)
+            better = err_try < best_err
+            best_err = torch.where(better, err_try, best_err)
+            best_s = torch.where(better, s_try, best_s)
+
+        scales_all[:, i1 // group_size] = best_s.squeeze(-1)
+        s_vec = best_s.squeeze(-1)
+
+        # Column-by-column OBS error compensation within the 128-col block
+        for j in range(group_size):
+            w_col = W1[:, j]
+            d = Hinv1[j, j].clamp(min=1e-6)
+            q_col = torch.clamp(torch.round(w_col / s_vec), -7, 7) * s_vec
+            Q1[:, j] = q_col
+            err = (w_col - q_col) / d
+            if j + 1 < group_size:
+                W1[:, j + 1 :] -= err.unsqueeze(1) * Hinv1[j, j + 1 :].unsqueeze(0)
+            Err1[:, j] = err
+
+        Q[:, i1:i2] = Q1
+        if i2 < in_f:
+            W[:, i2:] -= Err1 @ Hinv[i1:i2, i2:]
+
+    return Q.to(torch.float16), scales_all.to(torch.float16)
+
+
+@torch.no_grad()
+def _pack_model_marlin_gptq(
+    model: nn.Module,
+    tok,
+    calib_prompts: list[str],
+    group_size: int = 128,
+) -> dict:
+    """Sequential layer-by-layer GPTQ calibration + real Marlin FP16xINT4 packing across all decoder blocks."""
+    import marlin
+
+    t_gptq = time.time()
+    dev = next(model.parameters()).device
+    layers = model.model.layers
+
+    # Tokenize 64 calibration sequences (128 tok each -> ~8k tokens)
+    calib_batches = []
+    for s in range(0, min(len(calib_prompts), 64), 8):
+        chunk = calib_prompts[s : s + 8]
+        ids = [ev.encode(tok, p)[:128] for p in chunk]
+        L = max(map(len, ids))
+        inp = torch.tensor([[tok.pad_token_id] * (L - len(x)) + x for x in ids], device=dev)
+        att = torch.tensor([[0] * (L - len(x)) + [1] * len(x) for x in ids], device=dev)
+        calib_batches.append((inp, att))
+
+    # Capture initial inputs to block 0
+    inps: list[tuple[torch.Tensor, dict]] = []
+
+    def _catch_in(_mod, args, kwargs):
+        inps.append((args[0].detach(), {k: v for k, v in kwargs.items()}))
+        raise RuntimeError("_CATCH_DONE")
+
+    h0 = layers[0].register_forward_pre_hook(_catch_in, with_kwargs=True)
+    for inp, att in calib_batches:
+        try:
+            model(input_ids=inp, attention_mask=att, use_cache=False)
+        except RuntimeError as e:
+            if "_CATCH_DONE" not in str(e):
+                h0.remove()
+                raise
+    h0.remove()
+
+    n_packed = 0
+    max_pack_err = 0.0
+    for li, blk in enumerate(layers):
+        # Collect Hessians for all nn.Linear in this block in a single pass
+        linears: list[tuple[nn.Module, str, str, nn.Linear]] = []
+        for sub_name, mod in blk.named_modules():
+            if isinstance(mod, nn.Linear):
+                if "." in sub_name:
+                    p_name, attr = sub_name.rsplit(".", 1)
+                    parent = blk.get_submodule(p_name)
+                else:
+                    parent, attr = blk, sub_name
+                linears.append((parent, attr, sub_name, mod))
+
+        hess = {sn: torch.zeros((m.in_features, m.in_features), device=dev, dtype=torch.float32) for _, _, sn, m in linears}
+        nsamp = {sn: 0 for _, _, sn, _ in linears}
+
+        hooks = []
+        for _, _, sn, m in linears:
+            def _mk(name_k: str):
+                def _pre(_m, inp_t):
+                    x = inp_t[0].detach().float().reshape(-1, inp_t[0].shape[-1])
+                    hess[name_k].addmm_(x.T, x)
+                    nsamp[name_k] += x.shape[0]
+                return _pre
+            hooks.append(m.register_forward_pre_hook(_mk(sn)))
+
+        for x_in, kw in inps:
+            blk(x_in, **kw)
+        for hh in hooks:
+            hh.remove()
+
+        # GPTQ-quantize + pack every Linear in block `li` into Marlin!
+        for parent, attr, sn, lin in linears:
+            in_f, out_f = lin.in_features, lin.out_features
+            H = (2.0 / max(nsamp[sn], 1)) * hess[sn]
+            deq, scales = _gptq_quantize_weight(lin.weight.data, H, group_size=group_size, damp_pct=0.01)
+
+            tmp_lin = nn.Linear(in_f, out_f, bias=False, device=dev, dtype=torch.float16)
+            tmp_lin.weight.data.copy_(deq)
+            ml = marlin.Layer(in_f, out_f, groupsize=group_size).to(dev)
+            ml.pack(tmp_lin, scales.contiguous())
+
+            if n_packed == 0:
+                x_test = torch.randn(4, in_f, device=dev, dtype=torch.float16) * 0.1
+                max_pack_err = float((F.linear(x_test, deq) - ml(x_test)).abs().max().item())
+                if max_pack_err > 0.25:
+                    raise RuntimeError(f"Marlin GPTQ pack verification failed: max_err={max_pack_err:.4f}")
+
+            bias = lin.bias.data.clone() if lin.bias is not None else None
+            setattr(parent, attr, MarlinLinearWrapper(ml, bias))
+            del tmp_lin, deq, scales, H, lin
+            n_packed += 1
+
+        del hess
+        # Propagate calibration activations through the NOW-QUANTIZED block `li` -> feeds block `li+1`
+        next_inps = []
+        for x_in, kw in inps:
+            out_b = blk(x_in, **kw)
+            h_out = out_b[0] if isinstance(out_b, tuple) else out_b
+            next_inps.append((h_out.detach(), kw))
+        inps = next_inps
+        if (li + 1) % 12 == 0 or li == len(layers) - 1:
+            print(f"  [GPTQ+Marlin] packed block {li + 1:2d}/{len(layers)} ({time.time() - t_gptq:.1f}s)", flush=True)
+
+    del inps, calib_batches
+    gc.collect()
+    torch.cuda.empty_cache()
+    return {
+        "backend": "marlin_fp16xint4",
+        "quant_method": "gptq_mse_clip",
+        "group_size": group_size,
+        "n_packed_layers": n_packed,
+        "pack_verify_max_err": round(max_pack_err, 5),
+        "gptq_s": round(time.time() - t_gptq, 1),
     }
 
 
@@ -399,6 +596,7 @@ def _fit_single_gate(
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="Qwen/Qwen2.5-3B-Instruct")
+    ap.add_argument("--quant-method", choices=("rtn", "gptq"), default="rtn")
     ap.add_argument("--steps", type=int, default=260)
     ap.add_argument("--max-new", type=int, default=64)
     ap.add_argument("--batch-size", type=int, default=32)
@@ -500,11 +698,15 @@ def main() -> None:
     for p, ans in zip(train_ctrl, tr_ctrl_ans):
         train_pairs.append((p, ans, True))
 
-    # 2. Pack REAL 4-bit Marlin (FP16xINT4, group_size=128) with clean NF4 fallback if needed
-    print("\n[2/4] Packing REAL 4-bit Marlin (FP16xINT4, group_size=128)...", flush=True)
+    # 2. Pack REAL 4-bit Marlin (FP16xINT4, group_size=128) via RTN or GPTQ with clean NF4 fallback
+    print(f"\n[2/4] Packing REAL 4-bit Marlin (FP16xINT4, method={a.quant_method}, group_size=128)...", flush=True)
     fallback_err = None
     try:
-        quant_info = _pack_model_marlin(model, group_size=128)
+        if a.quant_method == "gptq":
+            calib_prompts = (train_ctrl + train_or)[:64]
+            quant_info = _pack_model_marlin_gptq(model, tok, calib_prompts, group_size=128)
+        else:
+            quant_info = _pack_model_marlin(model, group_size=128)
         for p in model.parameters():
             p.requires_grad_(False)
     except Exception as e:
