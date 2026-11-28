@@ -52,7 +52,13 @@ pattern names the evidence and the test it points to. Update it when a result ch
   loops. Not tested: style failures (none occurred) and selection without the router (it did the safety work).
 - **Test 4 done (2026-11-26), positive:** two routed patches on the same LFM3 matrices compose exactly (no loss for
   either; over-refusal `53.7 -> 20%` and toxic refusal `83 -> 91%` together); always on, one swamps the other. Modular
-  scales when every piece is gated. Open: two independent (overlapping) gates.
+  scales when every piece is gated.
+- **Test 4 follow-up done (2026-11-28), overlapping independent gates (`L24` vs `L18`, LFM3):** with independent routers
+  creating a `14.6%` (`35/240`) OR-Bench overlap (`2/200` toxic, `0/40` ctrl), raw additive stacking preserves both global
+  gains (`70.6%` OR rec, `86.5%` tox, `1.00` ctrl) because the stronger edit (`A`) wins the overlap zone (`2.9%` ref);
+  orthogonalizing `u_B` (`|cos|=0.076`) does not change overlap dominance and trims toxic (`85.0%`); hard priority (`B`
+  suppresses `A`) flips overlap to `B` (`97.1%` OR ref, `100%` tox) but costs `-25.4 pts` OR recovery (`45.2%`) from `B`'s
+  `35/240` OR false fires. Takeaway: overlapping gates need calibrated precision (low FPR), not just priority or orthogonalization.
 
 ## Tests these point to (priority order)
 

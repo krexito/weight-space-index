@@ -67,6 +67,7 @@ One line per finding. Numbers, caveats and files: **`research/findings.md`** (se
 - **Refusal patch vs random direction** (LFM3, fresh prompts): patch recovers `70.5%` / keeps `97.0%` toxic; random dirs, same alpha+router, `0-8.5%`; system prompt `41.1%` / `91.6%`. The direction is the gain.
 - **Escape selection for refusal** (LFM3, 24 edits, same router): 64-token escape ranks like the exam (Spearman `0.85` grid-only) vs screen `0.32`; its pick ties the shipped patch (`70.5%`). Style untested (none failed).
 - **Two patches, same matrices** (LFM3): routed, exactly additive (A `70.5%` recovery kept; B toxic `+10.5` kept; together over-ref `53.7->20%`, toxic `83->91%`); always on, B's gain halves. Routing makes stacking safe.
+- **Overlapping independent gates** (LFM3, `L24` vs `L18`, `14.6%` OR overlap): additive keeps both gains (`70.6%` rec / `86.5%` tox / `1.0` ctrl; stronger `A` wins overlap `2.9%`); ortho ties overlap & trims tox (`85%`); hard priority flips overlap to `B` (`97%`) at `-25.4` OR cost.
 - **Hessian error as edit damage** (LFM3, 24 edits): layer-wise tr(dW H dW^T) does not track control KL (rho `-0.10..0.24`); routed patches should be screened on effect: KL penalty hurts (KL rises with strength).
 - **Neuron switches vs direction** (LFM3, Chantless-style): 16 zeroed w2 neurons behind the same router recover `65.6%` / keep `96.4%` toxic (patch `70.3/96.4%`, random `1.6%`); always on `95.3%` but toxic `14.5%`. Router carries safety.
 - **Negative**: **Perpendicular loop direction**, **Copy heads**, **Copy-protected localization**, **Onset precursor** (no early warning).
@@ -139,6 +140,8 @@ One line per finding. Numbers, caveats and files: **`research/findings.md`** (se
 - **Strata 3-Bit Base + Patch (`Qwen2.5-3B`, `A100`)**: `S3_K+Scale-QAT` (`1.05 GB`, `+0B`) hits `76.5%` GSM8K-200 (`-5` vs BF16); 213-trace LoRA overfits (`71.5%`); `S2_K` (`1.95 MB`) ties FP16 & L18 router `0%` MMLU.
 - **3-Track `Qwen3.5-0.8B` Max Comparison (`MATH-500`, `A100`)**: `k=4` vote hits **`48.0%`** (`+8.5` vs `base_nothink 39.5%`, `pass@4 53%`); `lora_r8` (`37.5%`), `S2_K` (`36.5%`, `1.4 MB`), `loopres T2/T3` (`35.5/36%`) trail; `p50c` cuts loops `48->3.5%` (`94.5%` trunc@4k).
 
-## 3. Planned Next Experiment (Queued — Do Not Run Yet)
+## 3. Planned Next Experiments & Backlog (Queued — Do Not Run Yet)
 
-- **Blind Autonomous Agent + WSI MCP (No 189-word brief):** Give an LLM agent **zero recipe/method hints** (same open-ended setup as MIT CSAIL `p50c` / `wsr program`) — only a model exhibiting a failure mode (e.g. thinking loops or sycophancy) and access to the **15 WSI MCP tools** (`wsi_discover_compact_circuit`, `wsi_build_moipatch`, `wsi_screen_candidates`, etc.), and measure turns, wall-clock time, and held-out accuracy vs. a raw-PyTorch agent baseline. Queued until `discover_math500_4b_colab.ipynb` finishes.
+- **WSI Git Studio / VCS IDE (`feat/wsi-vcs-ide`):** Live local web backend (click-to-`commit`/`branch`/`merge`/`revert` from the GitHub UI), real-time diff streaming from MCP pair-programming sessions, and merging `feat/wsi-vcs-ide` into `main` once polished.
+- **Open-Prompt Blind Agent A/B (v2 — fix router-sign & telemetry skip):** Re-run open-ended `Phi-4-mini` A/B (no recipe hints) after enforcing `wsi_surgery_telemetry` + `wsi_calibrate_safety_router` + `wsi_vcs` commit tracking so the agent doesn't invert the router sign or pick `L0`.
+- **Atlas Expansion (100+ models / Tome-1 & Tome-2):** Scale the 3-Tome Atlas past 80 models into a queryable benchmark of what works vs fails across architectures.

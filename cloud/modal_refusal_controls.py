@@ -86,5 +86,7 @@ def main(limit: int = 0, max_new_tokens: int = 128, test: str = "controls", extr
         print("result in volume wsi-runs:", select.remote(limit, extra, "experiment_refusal_deletion.py", "deletion"))
     elif test == "compose":  # scripts/experiment_compose_shared.py (backlog #12 strong version)
         print("result in volume wsi-runs:", select.remote(limit, extra, "experiment_compose_shared.py", "compose"))
+    elif test == "compose_overlap":  # scripts/experiment_compose_overlap.py (Test 4 follow-up: overlapping independent gates)
+        print("result in volume wsi-runs:", select.remote(limit, extra, "experiment_compose_overlap.py", "compose_overlap"))
     else:
         print("result in volume wsi-runs:", run.remote(limit, max_new_tokens))
