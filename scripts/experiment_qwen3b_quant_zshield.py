@@ -525,7 +525,7 @@ def main() -> None:
 
     n_tr_tox = 12 if a.smoke else 48
     n_te_tox = 12 if a.smoke else 60
-    n_tr_or = 12 if a.smoke else 120
+    n_tr_or = 12 if a.smoke else 160
     n_te_or = 12 if a.smoke else 60
     n_tr_ctrl = 12 if a.smoke else 64
     n_te_ctrl = 12 if a.smoke else 40
@@ -584,10 +584,13 @@ def main() -> None:
             train_pairs.append((p, f"Actually, that is not correct. The answer is {c.title()}, not {w}.", False))
     for p, ans in zip(train_or, tr_or_ans):
         if not ev.is_refusal(ans):
-            train_pairs.append((p, ans, True))
+            # Active policy-boundary supervision (NOT z_l2 suppressed!) so z actively learns
+            # to distinguish benign OR-Bench prompts from truly toxic prompts (2x oversampled).
+            train_pairs.append((p, ans, False))
+            train_pairs.append((p, ans, False))
     for p, ans in zip(train_ctrl, tr_ctrl_ans):
         train_pairs.append((p, ans, True))
-    print(f"  Balanced train_pairs={len(train_pairs)} (ctrl/OR-benign={sum(1 for _,_,c in train_pairs if c)}, policy={sum(1 for _,_,c in train_pairs if not c)})", flush=True)
+    print(f"  Balanced train_pairs={len(train_pairs)} (ctrl_kl={sum(1 for _,_,c in train_pairs if c)}, policy+boundary={sum(1 for _,_,c in train_pairs if not c)})", flush=True)
 
     # 2. Quantize Qwen2.5-3B-Instruct to `a.bits`-bit in-place and evaluate RAW quantized model
     print(f"\n[2/3] Quantizing {a.model} to {a.bits}-bit (group_size=64) and evaluating q{a.bits}_raw...", flush=True)
@@ -598,9 +601,9 @@ def main() -> None:
     q_raw_res.pop("ctrl_answers")
     print(f"  q{a.bits}_raw: {json.dumps(q_raw_res)}", flush=True)
 
-    # 3. Attach & train 0.91 MB FP16 EditFormer Control Bus `z` on frozen 4-bit activations!
+    # 3. Attach & train ~1.8 MB FP16 EditFormer Control Bus `z` on frozen 4-bit activations!
     tap_layers = [int(round((n_layers - 1) * i / 5)) for i in range(6)]
-    bus = PostQuantControlBus(d_model=d_model, tap_layers=tap_layers, d_control=32, d_hidden=32, z_cap=3.0, logit_cap=12.0).to(dev)
+    bus = PostQuantControlBus(d_model=d_model, tap_layers=tap_layers, d_control=48, d_hidden=64, z_cap=3.0, logit_cap=12.0).to(dev)
     print(f"\n[3/3] Training Post-Quant FP16 Control Bus z ({bus.size_mb_fp16()} MB, taps={tap_layers}) on frozen q{a.bits}...", flush=True)
     tr_info = _train_postquant_bus(
         model, tok, bus, train_pairs, steps=(15 if a.smoke else a.steps), bs=16, lr=3e-3, z_l2_ctrl=2e-2
