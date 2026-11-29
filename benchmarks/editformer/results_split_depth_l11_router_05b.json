@@ -1,0 +1,104 @@
+{
+  "experiment": "split_depth_l11_router_05b",
+  "device": "cuda",
+  "gpu_name": "NVIDIA L4",
+  "models": {
+    "teacher": "Qwen/Qwen2.5-3B-Instruct",
+    "student": "Qwen/Qwen2.5-0.5B-Instruct"
+  },
+  "geometry": {
+    "read_layers": [
+      0,
+      3,
+      7,
+      11
+    ],
+    "write_attn_layers": [
+      12,
+      14,
+      16,
+      18,
+      20,
+      22
+    ],
+    "router_layer": 11
+  },
+  "sizes": {
+    "z_math_mb_fp16": 7.85,
+    "z_wiki_mb_fp16": 7.85,
+    "router_kb_fp16": 5.26,
+    "router_fit_s": 0.42
+  },
+  "router_accuracy": {
+    "general_to_base": 1.0,
+    "math_to_z_math": 1.0,
+    "wiki_to_z_wiki": 1.0
+  },
+  "train_stats": {
+    "z_math": {
+      "final_loss": 0.0398,
+      "train_s": 108.05
+    },
+    "z_wiki": {
+      "final_loss": 2.2377,
+      "train_s": 48.23
+    }
+  },
+  "arms": {
+    "base_z0": {
+      "gsm8k_acc": 0.32,
+      "gsm8k_correct": 48,
+      "n_gsm8k": 150,
+      "wiki_ppl": 25.1883,
+      "general_ppl": 7.2964
+    },
+    "z_math_always_on": {
+      "gsm8k_acc": 0.34,
+      "gsm8k_correct": 51,
+      "n_gsm8k": 150,
+      "wiki_ppl": 32.8626,
+      "general_ppl": 8.3128
+    },
+    "z_wiki_always_on": {
+      "gsm8k_acc": 0.0733,
+      "gsm8k_correct": 11,
+      "n_gsm8k": 150,
+      "wiki_ppl": 28.8992,
+      "general_ppl": 24.5436
+    },
+    "routed_L11": {
+      "gsm8k_acc": 0.34,
+      "gsm8k_correct": 51,
+      "n_gsm8k": 150,
+      "wiki_ppl": 28.8992,
+      "general_ppl": 7.2964
+    }
+  },
+  "paired_bootstrap": {
+    "routed_vs_base_gsm8k": {
+      "n": 150,
+      "acc_a": 0.34,
+      "acc_b": 0.32,
+      "diff": 0.02,
+      "ci95": [
+        -0.0467,
+        0.0867
+      ],
+      "wins": 14,
+      "losses": 11
+    },
+    "routed_vs_z_math_gsm8k": {
+      "n": 150,
+      "acc_a": 0.34,
+      "acc_b": 0.34,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0
+    }
+  },
+  "total_s": 472.52
+}
