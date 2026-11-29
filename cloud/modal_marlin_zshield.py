@@ -242,6 +242,44 @@ def run_split_loop_tsweep(smoke: bool = False) -> str:
     return out
 
 
+@app.function(gpu=["L4", "A10G"], volumes={"/vol": vol}, timeout=45 * 60)
+def run_side_tf_loop(smoke: bool = False, large_data: bool = False) -> str:
+    import os
+    import subprocess
+    import sys
+    import threading
+
+    os.makedirs("/vol/editformer", exist_ok=True)
+    suffix = "_large" if large_data else ""
+    tag = f"qwen3b_side_tf_loop{suffix}_smoke" if smoke else f"results_qwen3b_side_transformer_loop{suffix}"
+    out = f"/vol/editformer/{tag}.json"
+    subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,compute_cap", "--format=csv"])
+    cmd = [
+        sys.executable,
+        "-u",
+        "/root/wsi/scripts/experiment_qwen3b_side_transformer_loop.py",
+        "--out",
+        out,
+        "--ckpt-dir",
+        f"/vol/editformer/{tag}_ckpt",
+        "--steps",
+        "520" if large_data else "260",
+        "--max-new",
+        "16" if smoke else "64",
+        "--batch-size",
+        "32",
+    ] + (["--large-data"] if large_data else []) + (["--smoke"] if smoke else [])
+
+    stop = threading.Event()
+    threading.Thread(target=lambda: [vol.commit() for _ in iter(lambda: stop.wait(60), True)], daemon=True).start()
+    rc = subprocess.run(cmd, cwd="/root/wsi").returncode
+    stop.set()
+    vol.commit()
+    if rc != 0:
+        raise RuntimeError(f"failed (rc={rc})")
+    return out
+
+
 @app.local_entrypoint()
 def main(smoke: bool = False, steps: int = 260, mode: str = "full", gen_len: int = 64, quant_method: str = "rtn"):
     if mode == "cuda":
@@ -254,5 +292,9 @@ def main(smoke: bool = False, steps: int = 260, mode: str = "full", gen_len: int
         print("result in volume wsi-runs:", run_split_compose.remote())
     elif mode == "split_loop_tsweep":
         print("result in volume wsi-runs:", run_split_loop_tsweep.remote(smoke=smoke))
+    elif mode == "side_tf_loop":
+        print("result in volume wsi-runs:", run_side_tf_loop.remote(smoke=smoke, large_data=False))
+    elif mode == "side_tf_large":
+        print("result in volume wsi-runs:", run_side_tf_loop.remote(smoke=smoke, large_data=True))
     else:
         print("result in volume wsi-runs:", run.remote(smoke=smoke, steps=steps, quant_method=quant_method))

@@ -144,6 +144,7 @@ One line per finding. Numbers, caveats and files: **`research/findings.md`** (se
 - **Dual-Bus `EditFormer` (`wsi/editformer.py`, CPU + `18M` A10)**: feed-forward `z` gives `hydra=1.0` & `c_drift=0`, `5x` voice-safe (`rep4<=.053`), `z=0` `ΔPPL -0.43`; `static` drops `tox` `77.8->11.1%` (still needs router).
 - **4-bit Marlin+GPTQ + `0.91 MB` `z_shield` (`Qwen2.5-3B-Inst`, A10)**: CUDA `-67%` VRAM (`5.85->1.94 GB`), CUDAGraph `113/1218 tok/s` (`1.88x`), GPTQ `ppl 1.40`; routed `z_shield` (`0%` GSM8K) `100%` framed tox, `12.5%` syco.
 - **Split-Depth Looped DAG (`Qwen2.5-3B` BASE `1.92 GB`, A10)**: `Read L0-17 -> Loop Attn L18-29 (3.9 MB)` peaks at **`T=3` (`GSM8K 57.5%` vs `22.5%` BASE / `45%` Instruct, `OR 21.7%`, `syco 9.4%`)**; `T=4` overfits (`27.5%`).
+- **Side-Transformer EditFormer + Loop (`Qwen2.5-3B` BASE, A10)**: `2L d=128` (`6.3 MB`) overfits 600p (`GSM8K 32.5%`, `OR 11.7%`), but at `3,682p` (`192`-tok) jumps to **`56%` GSM8K / `100%` tox+corr / `3.1%` syco / `6.87` PPL** (ties `3.9 MB` MLP `55%` / `6.67` PPL).
 - **Big->Small Parallel-Side Distill (`Qwen2.5-3B->0.5B`, GSM8K, T4)**: negative vs LoRA (`parallel_side` `31.3%` vs `lora_mlp` `43.3%`, `-12 pts` CI `[-20,-4]`); `2.2x` faster train & `-21%` VRAM, but multi-step math needs residual feedback.
 
 ## 3. Planned Next Experiments & Backlog (Queued — Do Not Run Yet)

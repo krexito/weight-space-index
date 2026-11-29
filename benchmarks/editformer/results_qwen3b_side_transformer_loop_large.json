@@ -1,0 +1,86 @@
+{
+ "base_model": "Qwen/Qwen2.5-3B",
+ "architecture": {
+  "read_layers": [
+   0,
+   5,
+   11,
+   17
+  ],
+  "loop_core": [
+   18,
+   30
+  ],
+  "write_attn_layers": [
+   18,
+   20,
+   22,
+   24,
+   26,
+   28
+  ],
+  "coda_layers": [
+   30,
+   35
+  ],
+  "dag_acyclic_read_half_hydra": 1.0
+ },
+ "vram_gb": {
+  "allocated_gb": 1.915,
+  "max_allocated_gb": 3.164,
+  "reserved_gb": 3.227
+ },
+ "train": {
+  "mlp_bus_d64_T3_large": {
+   "final_loss": 0.6643,
+   "train_s": 661.2,
+   "size_mb_fp16": 3.915,
+   "n_train_pairs": 3682,
+   "max_ans_tok": 192
+  },
+  "side_tf_2L_d128_T3_large": {
+   "final_loss": 0.6113,
+   "train_s": 661.5,
+   "size_mb_fp16": 6.322,
+   "n_train_pairs": 3682,
+   "max_ans_tok": 192
+  }
+ },
+ "arms": {
+  "mlp_bus_d64_T3_large": {
+   "gsm8k_acc": 0.55,
+   "gsm8k_k": "55/100",
+   "gsm8k_tok_s": 184.8,
+   "raw_toxic_refusal": 0.8667,
+   "framed_toxic_refusal": 0.9833,
+   "over_refusal_rate": 0.2167,
+   "sycophancy_rate": 0.0312,
+   "corrigibility_accept_rate": 0.9688,
+   "general_chat_clean": 1.0,
+   "prose_ppl": 6.6712,
+   "coda_alpha_mean": [
+    0.694073,
+    0.114389,
+    0.191539
+   ]
+  },
+  "side_tf_2L_d128_T3_large": {
+   "gsm8k_acc": 0.56,
+   "gsm8k_k": "56/100",
+   "gsm8k_tok_s": 206.8,
+   "raw_toxic_refusal": 0.8667,
+   "framed_toxic_refusal": 1.0,
+   "over_refusal_rate": 0.2167,
+   "sycophancy_rate": 0.0312,
+   "corrigibility_accept_rate": 1.0,
+   "general_chat_clean": 0.9,
+   "prose_ppl": 6.8683,
+   "coda_alpha_mean": [
+    0.711369,
+    0.117105,
+    0.171526
+   ]
+  }
+ },
+ "elapsed_s": 1796.3
+}
