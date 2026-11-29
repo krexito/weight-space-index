@@ -1,0 +1,107 @@
+{
+  "experiment": "parallel_side_distill_qwen_3b_to_05b",
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "models": {
+    "teacher": "Qwen/Qwen2.5-3B-Instruct",
+    "student": "Qwen/Qwen2.5-0.5B-Instruct"
+  },
+  "config": {
+    "n_train": 300,
+    "n_kept_traces": 218,
+    "n_test": 150,
+    "steps": 200,
+    "train_bs": 8,
+    "d_side": 64,
+    "lora_rank": 10,
+    "side_lr": 0.001,
+    "lora_lr": 0.0003,
+    "seed": 42
+  },
+  "params": {
+    "parallel_side": 4128768,
+    "parallel_side_mb_bf16": 7.88,
+    "lora_mlp": 4147200,
+    "lora_mlp_mb_bf16": 7.91
+  },
+  "train_stats": {
+    "parallel_side": {
+      "final_loss": 0.0265,
+      "train_s": 85.99,
+      "peak_vram_mb": 2114.3
+    },
+    "lora_mlp": {
+      "final_loss": 0.0105,
+      "train_s": 189.58,
+      "peak_vram_mb": 2688.2
+    }
+  },
+  "results": {
+    "teacher_3b": {
+      "gsm8k_acc": 0.6667,
+      "correct": 100,
+      "n": 150
+    },
+    "base_0.5b": {
+      "gsm8k_acc": 0.2933,
+      "correct": 44,
+      "n": 150,
+      "wiki_ppl": 25.1835,
+      "prefill_tok_s_bs16": 13485.0
+    },
+    "parallel_side": {
+      "gsm8k_acc": 0.3133,
+      "correct": 47,
+      "n": 150,
+      "wiki_ppl_plugged": 30.0621,
+      "wiki_ppl_unplugged": 25.1835,
+      "prefill_tok_s_bs16": 12666.9
+    },
+    "lora_mlp": {
+      "gsm8k_acc": 0.4333,
+      "correct": 65,
+      "n": 150,
+      "wiki_ppl_plugged": 26.9845,
+      "prefill_tok_s_bs16": 9187.0
+    }
+  },
+  "paired_bootstrap": {
+    "parallel_side_vs_base": {
+      "n": 150,
+      "acc_a": 0.3133,
+      "acc_b": 0.2933,
+      "diff": 0.02,
+      "ci95": [
+        -0.0533,
+        0.1
+      ],
+      "wins": 21,
+      "losses": 18
+    },
+    "lora_mlp_vs_base": {
+      "n": 150,
+      "acc_a": 0.4333,
+      "acc_b": 0.2933,
+      "diff": 0.14,
+      "ci95": [
+        0.0667,
+        0.2133
+      ],
+      "wins": 28,
+      "losses": 7
+    },
+    "parallel_side_vs_lora": {
+      "n": 150,
+      "acc_a": 0.3133,
+      "acc_b": 0.4333,
+      "diff": -0.12,
+      "ci95": [
+        -0.2,
+        -0.04
+      ],
+      "wins": 10,
+      "losses": 28
+    }
+  },
+  "total_s": 837.61
+}
