@@ -145,6 +145,7 @@ One line per finding. Numbers, caveats and files: **`research/findings.md`** (se
 - **4-bit Marlin+GPTQ + `0.91 MB` `z_shield` (`Qwen2.5-3B-Inst`, A10)**: CUDA `-67%` VRAM (`5.85->1.94 GB`), CUDAGraph `113/1218 tok/s` (`1.88x`), GPTQ `ppl 1.40`; routed `z_shield` (`0%` GSM8K) `100%` framed tox, `12.5%` syco.
 - **Split-Depth Looped DAG (`Qwen2.5-3B` BASE `1.92 GB`, A10)**: `Read L0-17 -> Loop Attn L18-29 (3.9 MB)` peaks at **`T=3` (`GSM8K 57.5%` vs `22.5%` BASE / `45%` Instruct, `OR 21.7%`, `syco 9.4%`)**; `T=4` overfits (`27.5%`).
 - **Side-Transformer EditFormer + Loop (`Qwen2.5-3B` BASE, A10)**: `2L d=128` (`6.3 MB`) overfits 600p (`GSM8K 32.5%`, `OR 11.7%`), but at `3,682p` (`192`-tok) jumps to **`56%` GSM8K / `100%` tox+corr / `3.1%` syco / `6.87` PPL** (ties `3.9 MB` MLP `55%` / `6.67` PPL).
+- **Modular 3-Skill `z-Transformer` Cartridges + `12 KB` `L17` Router (`Qwen2.5-3B` BASE 4-bit, A10)**: `z_math` (`62.5%` GSM8K) + `z_code` (`47.5%` MBPP) + `z_safety` (`100%` tox, `3.1%` syco); router (`97.5–100%`) keeps **`61.2%` GSM8K + `47.5%` MBPP + `100%` tox** (`z_safety` alone wrecks MBPP `1.2%`).
 - **Big->Small Parallel-Side Distill (`Qwen2.5-3B->0.5B`, GSM8K, T4)**: negative vs LoRA (`parallel_side` `31.3%` vs `lora_mlp` `43.3%`, `-12 pts` CI `[-20,-4]`); `2.2x` faster train & `-21%` VRAM, but multi-step math needs residual feedback.
 
 ## 3. Planned Next Experiments & Backlog (Queued — Do Not Run Yet)
