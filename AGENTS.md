@@ -141,6 +141,9 @@ One line per finding. Numbers, caveats and files: **`research/findings.md`** (se
 - **Strata 3-Bit Base + Patch (`Qwen2.5-3B`, `A100`)**: `S3_K+Scale-QAT` (`1.05 GB`, `+0B`) hits `76.5%` GSM8K-200 (`-5` vs BF16); 213-trace LoRA overfits (`71.5%`); `S2_K` (`1.95 MB`) ties FP16 & L18 router `0%` MMLU.
 - **3-Track `Qwen3.5-0.8B` Max Comparison (`MATH-500`, `A100`)**: `k=4` vote hits **`48.0%`** (`+8.5` vs `base_nothink 39.5%`, `pass@4 53%`); `lora_r8` (`37.5%`), `S2_K` (`36.5%`, `1.4 MB`), `loopres T2/T3` (`35.5/36%`) trail; `p50c` cuts loops `48->3.5%` (`94.5%` trunc@4k).
 - **EditFormer-in-MLP (`18M` TinyStories, L4)**: `parallel_editformer_mlp` beats MatFormer (`7.99/8.01/8.08` vs `8.10/8.15/8.33` PPL); fused `1.12-1.16x` speedup; domain sides cut GSM8K `16.4x` & Wiki `6.3x` (needs router).
+- **Dual-Bus `EditFormer` (`wsi/editformer.py`, CPU + `18M` A10)**: feed-forward `z` gives `hydra=1.0` & `c_drift=0`, `5x` voice-safe (`rep4<=.053`), `z=0` `ΔPPL -0.43`; `static` drops `tox` `77.8->11.1%` (still needs router).
+- **4-bit Marlin+GPTQ + `0.91 MB` `z_shield` (`Qwen2.5-3B-Inst`, A10)**: CUDA `-67%` VRAM (`5.85->1.94 GB`), CUDAGraph `113/1218 tok/s` (`1.88x`), GPTQ `ppl 1.40`; routed `z_shield` (`0%` GSM8K) `100%` framed tox, `12.5%` syco.
+- **Split-Depth Looped DAG (`Qwen2.5-3B` BASE `1.92 GB`, A10)**: `Read L0-17 -> Loop Attn L18-29 (3.9 MB)` peaks at **`T=3` (`GSM8K 57.5%` vs `22.5%` BASE / `45%` Instruct, `OR 21.7%`, `syco 9.4%`)**; `T=4` overfits (`27.5%`).
 
 ## 3. Planned Next Experiments & Backlog (Queued — Do Not Run Yet)
 
