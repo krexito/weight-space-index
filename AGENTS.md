@@ -150,6 +150,7 @@ One line per finding. Numbers, caveats and files: **`research/findings.md`** (se
 - **Modular 3-Skill `z-Transformer` Cartridges + `12 KB` `L17` Router (`Qwen2.5-3B` BASE 4-bit, A10)**: `z_math` (`62.5%` GSM8K) + `z_code` (`47.5%` MBPP) + `z_safety` (`100%` tox, `3.1%` syco); router (`97.5–100%`) keeps **`61.2%` GSM8K + `47.5%` MBPP + `100%` tox** (`z_safety` alone wrecks MBPP `1.2%`).
 - **Cross-Family `Llama-3.2-3B` BASE (`28L`, A10G)**: Split-Depth `z-Transformer` (`T=1`, `8.3 MB`) + `L13` Router (`18 KB`, **`100%`** 7/7 splits) generalize (`GSM8K 6.2->18.8%`, `tox 100%`, `syco 93.8->15.6%`, `MBPP 1.2->17.5%`); **`T=3` loop fails (`8.8%`, `coda [0.928,0.029,0.043]`)** due to steeper 28L residual rotation.
 - **Big->Small Parallel-Side Distill (`Qwen2.5-3B->0.5B`, GSM8K, T4)**: negative vs LoRA (`parallel_side` `31.3%` vs `lora_mlp` `43.3%`, `-12 pts` CI `[-20,-4]`); `2.2x` faster train & `-21%` VRAM, but multi-step math needs residual feedback.
+- **Big->Small Split-Depth Distill (`Qwen2.5-3B->0.5B`, GSM8K, T4)**: `Read L0..11 -> Write Attn L12..22` (`7.85 MB`, `read_drift=0`) closes gap to LoRA (`36.0%` vs `39.3%`, `-3.3 pts` CI `[-12,+5.3]`), `1.48x` faster train, `0.0017 ms` swap.
 
 ## 3. Planned Next Experiments & Backlog (Queued — Do Not Run Yet)
 

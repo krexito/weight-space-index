@@ -1,0 +1,126 @@
+{
+  "experiment": "split_depth_distill_qwen_3b_to_05b",
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "models": {
+    "teacher": "Qwen/Qwen2.5-3B-Instruct",
+    "student": "Qwen/Qwen2.5-0.5B-Instruct"
+  },
+  "geometry": {
+    "read_layers": [
+      0,
+      3,
+      7,
+      11
+    ],
+    "write_attn_layers": [
+      12,
+      14,
+      16,
+      18,
+      20,
+      22
+    ],
+    "read_half_drift": 0.0
+  },
+  "config": {
+    "n_train": 300,
+    "n_kept_traces": 234,
+    "n_test": 150,
+    "steps": 200,
+    "train_bs": 8,
+    "d_control": 256,
+    "d_hidden": 544,
+    "lora_rank": 10,
+    "sd_lr": 0.001,
+    "lora_lr": 0.0003,
+    "seed": 42
+  },
+  "params": {
+    "split_depth": 4115968,
+    "split_depth_mb_fp16": 7.85,
+    "lora_mlp": 4147200,
+    "lora_mlp_mb_fp16": 7.91
+  },
+  "train_stats": {
+    "split_depth": {
+      "final_loss": 0.0373,
+      "train_s": 133.78,
+      "peak_vram_mb": 2592.6
+    },
+    "lora_mlp": {
+      "final_loss": 0.0309,
+      "train_s": 197.53,
+      "peak_vram_mb": 2783.4
+    }
+  },
+  "results": {
+    "teacher_3b": {
+      "gsm8k_acc": 0.6667,
+      "correct": 100,
+      "n": 150
+    },
+    "base_0.5b": {
+      "gsm8k_acc": 0.3,
+      "correct": 45,
+      "n": 150,
+      "wiki_ppl": 25.1835,
+      "prefill_tok_s_bs16": 13194.2
+    },
+    "split_depth": {
+      "gsm8k_acc": 0.36,
+      "correct": 54,
+      "n": 150,
+      "wiki_ppl_plugged": 32.0303,
+      "wiki_ppl_unplugged": 25.1835,
+      "prefill_tok_s_bs16": 8423.4,
+      "hot_swap_ms": 0.00165
+    },
+    "lora_mlp": {
+      "gsm8k_acc": 0.3933,
+      "correct": 59,
+      "n": 150,
+      "wiki_ppl_plugged": 26.6164,
+      "prefill_tok_s_bs16": 8787.8
+    }
+  },
+  "paired_bootstrap": {
+    "split_depth_vs_base": {
+      "n": 150,
+      "acc_a": 0.36,
+      "acc_b": 0.3,
+      "diff": 0.06,
+      "ci95": [
+        -0.0133,
+        0.14
+      ],
+      "wins": 22,
+      "losses": 13
+    },
+    "lora_mlp_vs_base": {
+      "n": 150,
+      "acc_a": 0.3933,
+      "acc_b": 0.3,
+      "diff": 0.0933,
+      "ci95": [
+        0.0067,
+        0.18
+      ],
+      "wins": 28,
+      "losses": 14
+    },
+    "split_depth_vs_lora": {
+      "n": 150,
+      "acc_a": 0.36,
+      "acc_b": 0.3933,
+      "diff": -0.0333,
+      "ci95": [
+        -0.12,
+        0.0533
+      ],
+      "wins": 21,
+      "losses": 26
+    }
+  },
+  "total_s": 972.47
+}
