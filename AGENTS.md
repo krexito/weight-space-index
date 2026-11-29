@@ -140,6 +140,7 @@ One line per finding. Numbers, caveats and files: **`research/findings.md`** (se
 - **High-Rank Strata Cartridges (`MATH-500`, `4B->0.8B`)**: `r=8` (`35.5%`) beats `r=32/64` (`29.5/28.0%`, overfit 195 traces); `S2_K` saves `7.2x` (`11.4 MB` `30.5%`, `+4` vs `RTN-2b`), `0/371` non-math MMLU fires.
 - **Strata 3-Bit Base + Patch (`Qwen2.5-3B`, `A100`)**: `S3_K+Scale-QAT` (`1.05 GB`, `+0B`) hits `76.5%` GSM8K-200 (`-5` vs BF16); 213-trace LoRA overfits (`71.5%`); `S2_K` (`1.95 MB`) ties FP16 & L18 router `0%` MMLU.
 - **3-Track `Qwen3.5-0.8B` Max Comparison (`MATH-500`, `A100`)**: `k=4` vote hits **`48.0%`** (`+8.5` vs `base_nothink 39.5%`, `pass@4 53%`); `lora_r8` (`37.5%`), `S2_K` (`36.5%`, `1.4 MB`), `loopres T2/T3` (`35.5/36%`) trail; `p50c` cuts loops `48->3.5%` (`94.5%` trunc@4k).
+- **EditFormer-in-MLP (`18M` TinyStories, L4)**: `parallel_editformer_mlp` beats MatFormer (`7.99/8.01/8.08` vs `8.10/8.15/8.33` PPL); fused `1.12-1.16x` speedup; domain sides cut GSM8K `16.4x` & Wiki `6.3x` (needs router).
 
 ## 3. Planned Next Experiments & Backlog (Queued — Do Not Run Yet)
 

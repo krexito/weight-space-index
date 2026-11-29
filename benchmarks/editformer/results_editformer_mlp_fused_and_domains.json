@@ -1,0 +1,105 @@
+{
+  "experiment": "editformer_mlp_fused_and_domains",
+  "device": "cuda",
+  "gpu_name": "NVIDIA L4",
+  "config": {
+    "core_steps": 800,
+    "side_steps": 400,
+    "side_lr": 0.002,
+    "batch_size": 64,
+    "seed": 42,
+    "total_params": 18013696
+  },
+  "integrity": {
+    "core_sha256_unchanged": true,
+    "side1_sha256_unchanged": true,
+    "fused_equiv_max_diff": {
+      "50": 0.0,
+      "75": 0.0,
+      "100": 3.8e-06
+    }
+  },
+  "train_stats": {
+    "core": {
+      "final_loss": 2.3955,
+      "train_s": 104.08
+    },
+    "side1_gsm8k": {
+      "final_loss": 6.1863,
+      "train_s": 41.04
+    },
+    "side2_wikitext2": {
+      "final_loss": 7.8766,
+      "train_s": 38.36
+    }
+  },
+  "speed_bench": {
+    "100": {
+      "active_mlp_params": 3538944,
+      "unfused": {
+        "bs1": 16145.6,
+        "bs16": 261454.5,
+        "bs64": 550903.2
+      },
+      "fused": {
+        "bs1": 24042.7,
+        "bs16": 382138.5,
+        "bs64": 528459.3
+      }
+    },
+    "75": {
+      "active_mlp_params": 2654208,
+      "unfused": {
+        "bs1": 19796.5,
+        "bs16": 319222.9,
+        "bs64": 581228.1
+      },
+      "fused": {
+        "bs1": 23881.7,
+        "bs16": 381179.6,
+        "bs64": 554478.6
+      }
+    },
+    "50": {
+      "active_mlp_params": 1769472,
+      "unfused": {
+        "bs1": 25848.3,
+        "bs16": 414399.0,
+        "bs64": 627297.0
+      },
+      "fused": {
+        "bs1": 27075.3,
+        "bs16": 429524.8,
+        "bs64": 613480.3
+      }
+    }
+  },
+  "domain_eval": {
+    "core_50": {
+      "tinystories_ppl": 9.593,
+      "gsm8k_ppl": 8078.649,
+      "wikitext2_ppl": 17118.549
+    },
+    "core_plus_side1_gsm8k_75": {
+      "tinystories_ppl": 27.3678,
+      "gsm8k_ppl": 492.3422,
+      "wikitext2_ppl": 10991.5206
+    },
+    "core_plus_side2_wiki_75": {
+      "tinystories_ppl": 41.7171,
+      "gsm8k_ppl": 4780.4779,
+      "wikitext2_ppl": 2721.9521
+    },
+    "core_plus_both_100": {
+      "tinystories_ppl": 62.7825,
+      "gsm8k_ppl": 1314.4172,
+      "wikitext2_ppl": 3325.3415
+    },
+    "core_plus_both_halfscale_100": {
+      "tinystories_ppl": 21.6491,
+      "gsm8k_ppl": 1233.1152,
+      "wikitext2_ppl": 3763.6511
+    }
+  },
+  "total_s": 262.24
+}
