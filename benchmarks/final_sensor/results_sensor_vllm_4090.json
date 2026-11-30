@@ -1,0 +1,27 @@
+{
+ "n": 64,
+ "row": 248070,
+ "scale": 0.005,
+ "base_vs_base2": {
+  "identical": "64/64",
+  "identical_rate": 1.0,
+  "median_first_diff": null
+ },
+ "base_vs_sensor": {
+  "identical": "64/64",
+  "identical_rate": 1.0,
+  "median_first_diff": null
+ },
+ "row_sampled": 0,
+ "sensor_values_missing": 0,
+ "sensor_vs_fp32": {
+  "tokens": 130288,
+  "corr": 0.999973,
+  "mean_abs_err": 2.1913,
+  "p99_abs_err": 7.6214,
+  "fp32_std": 376.9645,
+  "mean_err": -0.09,
+  "smoothed_threshold_agreement": 1.0,
+  "thr_fp32": 682.5469335317612
+ }
+}

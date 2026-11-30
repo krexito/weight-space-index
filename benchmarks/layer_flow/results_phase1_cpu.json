@@ -1,0 +1,1113 @@
+{
+ "model": "models/qwen35-0.8b-full",
+ "tokens": 266,
+ "edge_thr": 0.05,
+ "quant_check": {
+  "fp16": {
+   "write_rel_err_median": 0.0004,
+   "corr_D_attn": 1.0,
+   "corr_D_mlp": 1.0,
+   "max_abs_diff_D": 0.0
+  },
+  "int8": {
+   "write_rel_err_median": 0.0117,
+   "corr_D_attn": 1.0,
+   "corr_D_mlp": 1.0,
+   "max_abs_diff_D": 0.0002
+  }
+ },
+ "segments": {
+  "normal": {
+   "tokens": 151,
+   "effective_depth_mean": 38.06,
+   "effective_depth_max_possible": 49,
+   "locality": {
+    "prev_1_layers": 0.2506,
+    "prev_2_layers": 0.3765,
+    "prev_4_layers": 0.5604,
+    "embedding_share_attn": 0.0286
+   },
+   "logit_lens_settle_block_mean": 21.93
+  },
+  "loop_first": {
+   "tokens": 19,
+   "effective_depth_mean": 37.58,
+   "effective_depth_max_possible": 49,
+   "locality": {
+    "prev_1_layers": 0.2416,
+    "prev_2_layers": 0.3693,
+    "prev_4_layers": 0.5579,
+    "embedding_share_attn": 0.0271
+   },
+   "logit_lens_settle_block_mean": 22.25
+  },
+  "loop_repeats": {
+   "tokens": 76,
+   "effective_depth_mean": 36.25,
+   "effective_depth_max_possible": 49,
+   "locality": {
+    "prev_1_layers": 0.2463,
+    "prev_2_layers": 0.3752,
+    "prev_4_layers": 0.5675,
+    "embedding_share_attn": 0.0257
+   },
+   "logit_lens_settle_block_mean": 19.64
+  }
+ },
+ "parallel_candidates_least_dependent_on_prev": [
+  {
+   "layer": 9,
+   "attn_reads_prev_layer": 0.0555
+  },
+  {
+   "layer": 8,
+   "attn_reads_prev_layer": 0.0802
+  },
+  {
+   "layer": 4,
+   "attn_reads_prev_layer": 0.0816
+  },
+  {
+   "layer": 10,
+   "attn_reads_prev_layer": 0.0935
+  },
+  {
+   "layer": 5,
+   "attn_reads_prev_layer": 0.1231
+  },
+  {
+   "layer": 22,
+   "attn_reads_prev_layer": 0.142
+  }
+ ],
+ "writers": [
+  {
+   "writer": "E",
+   "norm": 0.687,
+   "survival": 1.857,
+   "consumed_by_layers": 1.7464,
+   "logit_share": 0.0419,
+   "top_erasers": [
+    [
+     "A0",
+     0.66
+    ],
+    [
+     "M0",
+     0.146
+    ],
+    [
+     "A19",
+     0.066
+    ]
+   ]
+  },
+  {
+   "writer": "A0",
+   "norm": 1.266,
+   "survival": 1.635,
+   "consumed_by_layers": 11.4604,
+   "logit_share": -0.0349,
+   "top_erasers": [
+    [
+     "M23",
+     1.242
+    ],
+    [
+     "M22",
+     0.403
+    ],
+    [
+     "M2",
+     0.287
+    ]
+   ]
+  },
+  {
+   "writer": "M0",
+   "norm": 0.645,
+   "survival": -1.97,
+   "consumed_by_layers": 0.8343,
+   "logit_share": -0.0016,
+   "top_erasers": [
+    [
+     "A23",
+     1.036
+    ],
+    [
+     "A21",
+     0.503
+    ],
+    [
+     "A20",
+     0.495
+    ]
+   ]
+  },
+  {
+   "writer": "A1",
+   "norm": 0.739,
+   "survival": 3.591,
+   "consumed_by_layers": 3.8956,
+   "logit_share": 0.001,
+   "top_erasers": [
+    [
+     "M23",
+     1.705
+    ],
+    [
+     "M22",
+     0.694
+    ],
+    [
+     "M2",
+     0.67
+    ]
+   ]
+  },
+  {
+   "writer": "M1",
+   "norm": 0.764,
+   "survival": -2.102,
+   "consumed_by_layers": 0.4221,
+   "logit_share": -0.0,
+   "top_erasers": [
+    [
+     "A23",
+     0.817
+    ],
+    [
+     "A20",
+     0.528
+    ],
+    [
+     "A21",
+     0.471
+    ]
+   ]
+  },
+  {
+   "writer": "A2",
+   "norm": 0.913,
+   "survival": 3.118,
+   "consumed_by_layers": 5.3305,
+   "logit_share": 0.0031,
+   "top_erasers": [
+    [
+     "M23",
+     1.411
+    ],
+    [
+     "M2",
+     0.608
+    ],
+    [
+     "M22",
+     0.566
+    ]
+   ]
+  },
+  {
+   "writer": "M2",
+   "norm": 1.059,
+   "survival": -2.083,
+   "consumed_by_layers": 1.2745,
+   "logit_share": -0.0009,
+   "top_erasers": [
+    [
+     "A23",
+     0.816
+    ],
+    [
+     "A20",
+     0.493
+    ],
+    [
+     "A21",
+     0.451
+    ]
+   ]
+  },
+  {
+   "writer": "A3",
+   "norm": 0.748,
+   "survival": 1.985,
+   "consumed_by_layers": 1.4859,
+   "logit_share": 0.0003,
+   "top_erasers": [
+    [
+     "M23",
+     0.966
+    ],
+    [
+     "M22",
+     0.421
+    ],
+    [
+     "M3",
+     0.361
+    ]
+   ]
+  },
+  {
+   "writer": "M3",
+   "norm": 0.867,
+   "survival": -1.057,
+   "consumed_by_layers": 0.349,
+   "logit_share": 0.0008,
+   "top_erasers": [
+    [
+     "A23",
+     0.327
+    ],
+    [
+     "A20",
+     0.191
+    ],
+    [
+     "A21",
+     0.191
+    ]
+   ]
+  },
+  {
+   "writer": "A4",
+   "norm": 0.698,
+   "survival": 1.955,
+   "consumed_by_layers": 1.9819,
+   "logit_share": 0.0008,
+   "top_erasers": [
+    [
+     "M23",
+     0.824
+    ],
+    [
+     "M4",
+     0.425
+    ],
+    [
+     "M22",
+     0.227
+    ]
+   ]
+  },
+  {
+   "writer": "M4",
+   "norm": 0.914,
+   "survival": -1.184,
+   "consumed_by_layers": 0.6183,
+   "logit_share": -0.0002,
+   "top_erasers": [
+    [
+     "A23",
+     0.402
+    ],
+    [
+     "A20",
+     0.267
+    ],
+    [
+     "A21",
+     0.24
+    ]
+   ]
+  },
+  {
+   "writer": "A5",
+   "norm": 0.727,
+   "survival": 2.103,
+   "consumed_by_layers": 2.1404,
+   "logit_share": 0.0016,
+   "top_erasers": [
+    [
+     "M23",
+     0.81
+    ],
+    [
+     "M22",
+     0.358
+    ],
+    [
+     "M5",
+     0.357
+    ]
+   ]
+  },
+  {
+   "writer": "M5",
+   "norm": 0.817,
+   "survival": -1.275,
+   "consumed_by_layers": 0.4138,
+   "logit_share": -0.0014,
+   "top_erasers": [
+    [
+     "A23",
+     0.31
+    ],
+    [
+     "A20",
+     0.225
+    ],
+    [
+     "A21",
+     0.222
+    ]
+   ]
+  },
+  {
+   "writer": "A6",
+   "norm": 0.767,
+   "survival": 1.924,
+   "consumed_by_layers": 1.5674,
+   "logit_share": 0.0058,
+   "top_erasers": [
+    [
+     "M23",
+     0.733
+    ],
+    [
+     "M6",
+     0.277
+    ],
+    [
+     "M7",
+     0.185
+    ]
+   ]
+  },
+  {
+   "writer": "M6",
+   "norm": 0.858,
+   "survival": -0.819,
+   "consumed_by_layers": 1.2243,
+   "logit_share": -0.0014,
+   "top_erasers": [
+    [
+     "A23",
+     0.31
+    ],
+    [
+     "A7",
+     0.271
+    ],
+    [
+     "A21",
+     0.183
+    ]
+   ]
+  },
+  {
+   "writer": "A7",
+   "norm": 0.791,
+   "survival": 0.68,
+   "consumed_by_layers": 1.0376,
+   "logit_share": -0.0008,
+   "top_erasers": [
+    [
+     "M7",
+     0.193
+    ],
+    [
+     "M22",
+     0.124
+    ],
+    [
+     "M10",
+     0.099
+    ]
+   ]
+  },
+  {
+   "writer": "M7",
+   "norm": 0.801,
+   "survival": -0.528,
+   "consumed_by_layers": 0.3817,
+   "logit_share": -0.0025,
+   "top_erasers": [
+    [
+     "M23",
+     0.15
+    ],
+    [
+     "A8",
+     0.099
+    ],
+    [
+     "A10",
+     0.072
+    ]
+   ]
+  },
+  {
+   "writer": "A8",
+   "norm": 0.612,
+   "survival": -0.076,
+   "consumed_by_layers": 0.5082,
+   "logit_share": 0.0013,
+   "top_erasers": [
+    [
+     "A23",
+     0.339
+    ],
+    [
+     "M8",
+     0.316
+    ],
+    [
+     "M9",
+     0.183
+    ]
+   ]
+  },
+  {
+   "writer": "M8",
+   "norm": 0.707,
+   "survival": -0.415,
+   "consumed_by_layers": 0.2916,
+   "logit_share": -0.0025,
+   "top_erasers": [
+    [
+     "A9",
+     0.131
+    ],
+    [
+     "A23",
+     0.121
+    ],
+    [
+     "A10",
+     0.08
+    ]
+   ]
+  },
+  {
+   "writer": "A9",
+   "norm": 0.602,
+   "survival": 1.422,
+   "consumed_by_layers": 0.8522,
+   "logit_share": 0.0018,
+   "top_erasers": [
+    [
+     "M9",
+     0.343
+    ],
+    [
+     "M23",
+     0.249
+    ],
+    [
+     "M22",
+     0.181
+    ]
+   ]
+  },
+  {
+   "writer": "M9",
+   "norm": 0.699,
+   "survival": -0.037,
+   "consumed_by_layers": 0.1915,
+   "logit_share": -0.0001,
+   "top_erasers": [
+    [
+     "M23",
+     0.232
+    ],
+    [
+     "A10",
+     0.16
+    ],
+    [
+     "M22",
+     0.099
+    ]
+   ]
+  },
+  {
+   "writer": "A10",
+   "norm": 0.67,
+   "survival": 0.939,
+   "consumed_by_layers": 0.5886,
+   "logit_share": 0.0041,
+   "top_erasers": [
+    [
+     "M11",
+     0.219
+    ],
+    [
+     "M10",
+     0.204
+    ],
+    [
+     "M15",
+     0.174
+    ]
+   ]
+  },
+  {
+   "writer": "M10",
+   "norm": 0.706,
+   "survival": -0.63,
+   "consumed_by_layers": 0.4838,
+   "logit_share": 0.0002,
+   "top_erasers": [
+    [
+     "A23",
+     0.272
+    ],
+    [
+     "A11",
+     0.213
+    ],
+    [
+     "A19",
+     0.159
+    ]
+   ]
+  },
+  {
+   "writer": "A11",
+   "norm": 0.77,
+   "survival": 0.57,
+   "consumed_by_layers": 1.9774,
+   "logit_share": -0.0004,
+   "top_erasers": [
+    [
+     "M23",
+     0.583
+    ],
+    [
+     "M11",
+     0.233
+    ],
+    [
+     "A23",
+     0.156
+    ]
+   ]
+  },
+  {
+   "writer": "M11",
+   "norm": 0.803,
+   "survival": 0.191,
+   "consumed_by_layers": 0.212,
+   "logit_share": 0.0014,
+   "top_erasers": [
+    [
+     "A12",
+     0.086
+    ],
+    [
+     "A22",
+     0.063
+    ],
+    [
+     "A14",
+     0.06
+    ]
+   ]
+  },
+  {
+   "writer": "A12",
+   "norm": 0.604,
+   "survival": 2.762,
+   "consumed_by_layers": 1.0277,
+   "logit_share": 0.0036,
+   "top_erasers": [
+    [
+     "M23",
+     1.614
+    ],
+    [
+     "M22",
+     0.479
+    ],
+    [
+     "M12",
+     0.304
+    ]
+   ]
+  },
+  {
+   "writer": "M12",
+   "norm": 0.778,
+   "survival": -0.007,
+   "consumed_by_layers": 0.1054,
+   "logit_share": -0.0017,
+   "top_erasers": [
+    [
+     "A23",
+     0.157
+    ],
+    [
+     "A22",
+     0.115
+    ],
+    [
+     "A13",
+     0.105
+    ]
+   ]
+  },
+  {
+   "writer": "A13",
+   "norm": 0.711,
+   "survival": 2.478,
+   "consumed_by_layers": 0.8217,
+   "logit_share": 0.0031,
+   "top_erasers": [
+    [
+     "M23",
+     1.29
+    ],
+    [
+     "M22",
+     0.354
+    ],
+    [
+     "M13",
+     0.258
+    ]
+   ]
+  },
+  {
+   "writer": "M13",
+   "norm": 0.905,
+   "survival": 0.352,
+   "consumed_by_layers": 0.7585,
+   "logit_share": -0.0003,
+   "top_erasers": [
+    [
+     "A23",
+     0.242
+    ],
+    [
+     "M23",
+     0.193
+    ],
+    [
+     "A14",
+     0.106
+    ]
+   ]
+  },
+  {
+   "writer": "A14",
+   "norm": 1.002,
+   "survival": 1.22,
+   "consumed_by_layers": 0.6263,
+   "logit_share": 0.0067,
+   "top_erasers": [
+    [
+     "M15",
+     0.164
+    ],
+    [
+     "A23",
+     0.162
+    ],
+    [
+     "M14",
+     0.136
+    ]
+   ]
+  },
+  {
+   "writer": "M14",
+   "norm": 1.338,
+   "survival": 0.73,
+   "consumed_by_layers": 0.2325,
+   "logit_share": 0.0115,
+   "top_erasers": [
+    [
+     "A23",
+     0.367
+    ],
+    [
+     "A15",
+     0.075
+    ],
+    [
+     "M15",
+     0.065
+    ]
+   ]
+  },
+  {
+   "writer": "A15",
+   "norm": 1.569,
+   "survival": 1.163,
+   "consumed_by_layers": 2.4368,
+   "logit_share": 0.0568,
+   "top_erasers": [
+    [
+     "M23",
+     0.58
+    ],
+    [
+     "M15",
+     0.187
+    ],
+    [
+     "M22",
+     0.127
+    ]
+   ]
+  },
+  {
+   "writer": "M15",
+   "norm": 1.757,
+   "survival": 0.658,
+   "consumed_by_layers": 1.2762,
+   "logit_share": 0.0075,
+   "top_erasers": [
+    [
+     "A23",
+     0.188
+    ],
+    [
+     "M23",
+     0.17
+    ],
+    [
+     "M22",
+     0.057
+    ]
+   ]
+  },
+  {
+   "writer": "A16",
+   "norm": 1.233,
+   "survival": 2.512,
+   "consumed_by_layers": 0.9346,
+   "logit_share": 0.0186,
+   "top_erasers": [
+    [
+     "M23",
+     0.792
+    ],
+    [
+     "M22",
+     0.35
+    ],
+    [
+     "M16",
+     0.1
+    ]
+   ]
+  },
+  {
+   "writer": "M16",
+   "norm": 1.483,
+   "survival": 0.8,
+   "consumed_by_layers": 0.3118,
+   "logit_share": 0.0126,
+   "top_erasers": [
+    [
+     "A23",
+     0.179
+    ],
+    [
+     "M23",
+     0.109
+    ],
+    [
+     "M22",
+     0.053
+    ]
+   ]
+  },
+  {
+   "writer": "A17",
+   "norm": 1.145,
+   "survival": 2.583,
+   "consumed_by_layers": 1.3257,
+   "logit_share": 0.0209,
+   "top_erasers": [
+    [
+     "M23",
+     1.246
+    ],
+    [
+     "M22",
+     0.377
+    ],
+    [
+     "M17",
+     0.152
+    ]
+   ]
+  },
+  {
+   "writer": "M17",
+   "norm": 1.52,
+   "survival": 0.607,
+   "consumed_by_layers": 0.1678,
+   "logit_share": 0.0146,
+   "top_erasers": [
+    [
+     "A23",
+     0.173
+    ],
+    [
+     "A18",
+     0.105
+    ]
+   ]
+  },
+  {
+   "writer": "A18",
+   "norm": 1.271,
+   "survival": 2.313,
+   "consumed_by_layers": 0.3651,
+   "logit_share": 0.0236,
+   "top_erasers": [
+    [
+     "M23",
+     0.783
+    ],
+    [
+     "M22",
+     0.209
+    ],
+    [
+     "M20",
+     0.132
+    ]
+   ]
+  },
+  {
+   "writer": "M18",
+   "norm": 1.83,
+   "survival": 0.704,
+   "consumed_by_layers": 0.1159,
+   "logit_share": 0.0428,
+   "top_erasers": [
+    [
+     "A23",
+     0.214
+    ],
+    [
+     "A19",
+     0.129
+    ]
+   ]
+  },
+  {
+   "writer": "A19",
+   "norm": 2.205,
+   "survival": 0.958,
+   "consumed_by_layers": 1.6216,
+   "logit_share": 0.0573,
+   "top_erasers": [
+    [
+     "M23",
+     0.49
+    ],
+    [
+     "M22",
+     0.176
+    ],
+    [
+     "M19",
+     0.108
+    ]
+   ]
+  },
+  {
+   "writer": "M19",
+   "norm": 2.096,
+   "survival": 0.95,
+   "consumed_by_layers": 0.5988,
+   "logit_share": 0.0354,
+   "top_erasers": [
+    [
+     "M23",
+     0.13
+    ],
+    [
+     "M22",
+     0.08
+    ],
+    [
+     "A20",
+     0.06
+    ]
+   ]
+  },
+  {
+   "writer": "A20",
+   "norm": 1.735,
+   "survival": 1.903,
+   "consumed_by_layers": 0.6442,
+   "logit_share": 0.0385,
+   "top_erasers": [
+    [
+     "M23",
+     1.036
+    ],
+    [
+     "M22",
+     0.293
+    ],
+    [
+     "M20",
+     0.121
+    ]
+   ]
+  },
+  {
+   "writer": "M20",
+   "norm": 1.805,
+   "survival": 0.928,
+   "consumed_by_layers": 0.2795,
+   "logit_share": 0.0482,
+   "top_erasers": [
+    [
+     "A23",
+     0.231
+    ],
+    [
+     "A21",
+     0.115
+    ],
+    [
+     "A22",
+     0.093
+    ]
+   ]
+  },
+  {
+   "writer": "A21",
+   "norm": 1.568,
+   "survival": 2.614,
+   "consumed_by_layers": 0.332,
+   "logit_share": 0.0359,
+   "top_erasers": [
+    [
+     "M23",
+     0.716
+    ],
+    [
+     "M22",
+     0.284
+    ]
+   ]
+  },
+  {
+   "writer": "M21",
+   "norm": 2.059,
+   "survival": 1.297,
+   "consumed_by_layers": 0.2005,
+   "logit_share": 0.0512,
+   "top_erasers": [
+    [
+     "A23",
+     0.19
+    ],
+    [
+     "A22",
+     0.138
+    ]
+   ]
+  },
+  {
+   "writer": "A22",
+   "norm": 2.144,
+   "survival": 1.322,
+   "consumed_by_layers": 0.3162,
+   "logit_share": 0.0561,
+   "top_erasers": [
+    [
+     "M23",
+     0.267
+    ],
+    [
+     "M22",
+     0.091
+    ]
+   ]
+  },
+  {
+   "writer": "M22",
+   "norm": 3.055,
+   "survival": 0.605,
+   "consumed_by_layers": 0.3723,
+   "logit_share": 0.0599,
+   "top_erasers": [
+    [
+     "A23",
+     0.185
+    ]
+   ]
+  },
+  {
+   "writer": "A23",
+   "norm": 4.039,
+   "survival": 0.876,
+   "consumed_by_layers": 0.0853,
+   "logit_share": 0.2566,
+   "top_erasers": []
+  },
+  {
+   "writer": "M23",
+   "norm": 7.694,
+   "survival": 0.786,
+   "consumed_by_layers": 0.0,
+   "logit_share": 0.1231,
+   "top_erasers": []
+  }
+ ],
+ "redundant_pairs": [
+  [
+   "A1",
+   "A2",
+   0.503
+  ],
+  [
+   "A0",
+   "A2",
+   0.413
+  ],
+  [
+   "A0",
+   "A1",
+   0.409
+  ],
+  [
+   "A20",
+   "A21",
+   0.365
+  ],
+  [
+   "A2",
+   "A20",
+   0.365
+  ],
+  [
+   "A1",
+   "A20",
+   0.358
+  ],
+  [
+   "A2",
+   "A17",
+   0.354
+  ],
+  [
+   "A2",
+   "A21",
+   0.351
+  ],
+  [
+   "A17",
+   "A20",
+   0.341
+  ],
+  [
+   "A17",
+   "A21",
+   0.335
+  ]
+ ],
+ "seconds": 12.5
+}

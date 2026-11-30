@@ -1,0 +1,3310 @@
+{
+  "experiment": "pocket_loopres_math500",
+  "teacher_model": "Qwen/Qwen3-4B",
+  "student_model": "Qwen/Qwen3-0.6B",
+  "dtype": "torch.bfloat16",
+  "backend": "hf",
+  "train_n_loops": [
+    2
+  ],
+  "eval_ts": [
+    2,
+    3
+  ],
+  "rank": 4,
+  "max_new_tokens": 1536,
+  "max_teacher_train_tokens": 1200,
+  "timing_s": {
+    "phase1_teacher_s": 1.38,
+    "phase2_router_base_s": 51.2,
+    "phase3_train_s": 11.44,
+    "phase4_eval_s": 2698.51,
+    "total_s": 2770.47
+  },
+  "payload_per_domain": {
+    "lora_1x_routed": {
+      "lora_mb": 4.8125,
+      "loopres_kb": 0.0,
+      "total_mb": 4.8125
+    },
+    "loopres_T2_routed": {
+      "lora_mb": 4.8125,
+      "loopres_kb": 46.66,
+      "total_mb": 4.8581
+    },
+    "loopres_T3_routed": {
+      "lora_mb": 4.8125,
+      "loopres_kb": 46.66,
+      "total_mb": 4.8581
+    }
+  },
+  "teacher_train_kept_frac": {
+    "algebra": 0.8211,
+    "advanced_algebra": 0.5,
+    "discrete_geom": 0.6941
+  },
+  "teacher_fallback_counts": {
+    "algebra": 0,
+    "advanced_algebra": 0,
+    "discrete_geom": 0
+  },
+  "router_report": {
+    "router_layer": 14,
+    "math_exact_domain_acc": 0.615,
+    "math_any_domain_fire_rate": 0.965,
+    "mmlu_non_math_fire_rate": 0.0,
+    "prose_fpr": 0.2917
+  },
+  "routed_prose_kl": {
+    "lora_1x_routed": 0.005582,
+    "loopres_T2_routed": 0.005865,
+    "loopres_T3_routed": 0.005865
+  },
+  "unrouted_prose_kl": {
+    "lora_1x_routed": 0.018545,
+    "loopres_T2_routed": 0.019374,
+    "loopres_T3_routed": 0.019374
+  },
+  "loopres_telemetry": {
+    "loopres_T2_routed": {
+      "n_tokens": 324403,
+      "coda_alpha_mean": [
+        0.936975,
+        0.063025
+      ],
+      "mean_alpha_std": 0.000592,
+      "coda_entropy": 0.235189,
+      "per_skill": {
+        "algebra": {
+          "n_tokens": 116488,
+          "coda_alpha_mean": [
+            0.9366,
+            0.0634
+          ],
+          "coda_alpha_std": [
+            0.000362,
+            0.000362
+          ],
+          "coda_entropy": 0.236221,
+          "layers": {
+            "core_0_pass_1": {
+              "layer_idx": 6,
+              "core_idx": 0,
+              "pass_idx": 1,
+              "n_tokens": 116488,
+              "alpha_mean": [
+                0.204013,
+                0.795987
+              ],
+              "alpha_std": [
+                0.002278,
+                0.002278
+              ],
+              "entropy": 0.5059
+            },
+            "core_1_pass_1": {
+              "layer_idx": 7,
+              "core_idx": 1,
+              "pass_idx": 1,
+              "n_tokens": 116488,
+              "alpha_mean": [
+                0.561441,
+                0.206263,
+                0.232296
+              ],
+              "alpha_std": [
+                0.000789,
+                0.001724,
+                0.001005
+              ],
+              "entropy": 0.988781
+            },
+            "core_2_pass_1": {
+              "layer_idx": 8,
+              "core_idx": 2,
+              "pass_idx": 1,
+              "n_tokens": 116488,
+              "alpha_mean": [
+                0.572562,
+                0.201545,
+                0.225893
+              ],
+              "alpha_std": [
+                0.001332,
+                0.002406,
+                0.001125
+              ],
+              "entropy": 0.978144
+            },
+            "core_3_pass_1": {
+              "layer_idx": 9,
+              "core_idx": 3,
+              "pass_idx": 1,
+              "n_tokens": 116488,
+              "alpha_mean": [
+                0.587248,
+                0.194764,
+                0.217988
+              ],
+              "alpha_std": [
+                0.001916,
+                0.003154,
+                0.001272
+              ],
+              "entropy": 0.963256
+            },
+            "core_4_pass_1": {
+              "layer_idx": 10,
+              "core_idx": 4,
+              "pass_idx": 1,
+              "n_tokens": 116488,
+              "alpha_mean": [
+                0.602991,
+                0.187448,
+                0.209561
+              ],
+              "alpha_std": [
+                0.002573,
+                0.003825,
+                0.001315
+              ],
+              "entropy": 0.946301
+            },
+            "core_5_pass_1": {
+              "layer_idx": 11,
+              "core_idx": 5,
+              "pass_idx": 1,
+              "n_tokens": 116488,
+              "alpha_mean": [
+                0.612574,
+                0.186427,
+                0.201
+              ],
+              "alpha_std": [
+                0.002389,
+                0.003916,
+                0.001594
+              ],
+              "entropy": 0.9358
+            },
+            "core_6_pass_1": {
+              "layer_idx": 12,
+              "core_idx": 6,
+              "pass_idx": 1,
+              "n_tokens": 116488,
+              "alpha_mean": [
+                0.603849,
+                0.192513,
+                0.203637
+              ],
+              "alpha_std": [
+                0.002233,
+                0.003521,
+                0.001378
+              ],
+              "entropy": 0.945814
+            },
+            "core_7_pass_1": {
+              "layer_idx": 13,
+              "core_idx": 7,
+              "pass_idx": 1,
+              "n_tokens": 116488,
+              "alpha_mean": [
+                0.597741,
+                0.191771,
+                0.210487
+              ],
+              "alpha_std": [
+                0.00202,
+                0.003308,
+                0.001478
+              ],
+              "entropy": 0.952269
+            },
+            "core_8_pass_1": {
+              "layer_idx": 14,
+              "core_idx": 8,
+              "pass_idx": 1,
+              "n_tokens": 116488,
+              "alpha_mean": [
+                0.648617,
+                0.173065,
+                0.178318
+              ],
+              "alpha_std": [
+                0.001735,
+                0.002685,
+                0.001218
+              ],
+              "entropy": 0.891792
+            },
+            "core_9_pass_1": {
+              "layer_idx": 15,
+              "core_idx": 9,
+              "pass_idx": 1,
+              "n_tokens": 116488,
+              "alpha_mean": [
+                0.605375,
+                0.183736,
+                0.210889
+              ],
+              "alpha_std": [
+                0.001477,
+                0.002567,
+                0.001549
+              ],
+              "entropy": 0.943345
+            },
+            "core_10_pass_1": {
+              "layer_idx": 16,
+              "core_idx": 10,
+              "pass_idx": 1,
+              "n_tokens": 116488,
+              "alpha_mean": [
+                0.580975,
+                0.190685,
+                0.22834
+              ],
+              "alpha_std": [
+                0.001436,
+                0.003267,
+                0.00212
+              ],
+              "entropy": 0.968688
+            },
+            "core_11_pass_1": {
+              "layer_idx": 17,
+              "core_idx": 11,
+              "pass_idx": 1,
+              "n_tokens": 116488,
+              "alpha_mean": [
+                0.610269,
+                0.175866,
+                0.213865
+              ],
+              "alpha_std": [
+                0.001573,
+                0.0033,
+                0.002314
+              ],
+              "entropy": 0.936867
+            },
+            "core_12_pass_1": {
+              "layer_idx": 18,
+              "core_idx": 12,
+              "pass_idx": 1,
+              "n_tokens": 116488,
+              "alpha_mean": [
+                0.603419,
+                0.1785,
+                0.218081
+              ],
+              "alpha_std": [
+                0.001375,
+                0.002902,
+                0.002014
+              ],
+              "entropy": 0.944477
+            },
+            "core_13_pass_1": {
+              "layer_idx": 19,
+              "core_idx": 13,
+              "pass_idx": 1,
+              "n_tokens": 116488,
+              "alpha_mean": [
+                0.682182,
+                0.155304,
+                0.162515
+              ],
+              "alpha_std": [
+                0.001735,
+                0.001668,
+                0.001129
+              ],
+              "entropy": 0.845412
+            },
+            "core_14_pass_1": {
+              "layer_idx": 20,
+              "core_idx": 14,
+              "pass_idx": 1,
+              "n_tokens": 116488,
+              "alpha_mean": [
+                0.689231,
+                0.163189,
+                0.14758
+              ],
+              "alpha_std": [
+                0.001985,
+                0.001613,
+                0.001608
+              ],
+              "entropy": 0.834712
+            },
+            "core_15_pass_1": {
+              "layer_idx": 21,
+              "core_idx": 15,
+              "pass_idx": 1,
+              "n_tokens": 116488,
+              "alpha_mean": [
+                0.693138,
+                0.171097,
+                0.135765
+              ],
+              "alpha_std": [
+                0.001502,
+                0.001565,
+                0.001163
+              ],
+              "entropy": 0.827216
+            }
+          }
+        },
+        "advanced_algebra": {
+          "n_tokens": 154192,
+          "coda_alpha_mean": [
+            0.93609,
+            0.06391
+          ],
+          "coda_alpha_std": [
+            0.000822,
+            0.000822
+          ],
+          "coda_entropy": 0.237586,
+          "layers": {
+            "core_0_pass_1": {
+              "layer_idx": 6,
+              "core_idx": 0,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.209094,
+                0.790906
+              ],
+              "alpha_std": [
+                0.002149,
+                0.002149
+              ],
+              "entropy": 0.51274
+            },
+            "core_1_pass_1": {
+              "layer_idx": 7,
+              "core_idx": 1,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.557012,
+                0.204261,
+                0.238727
+              ],
+              "alpha_std": [
+                0.000709,
+                0.001716,
+                0.00107
+              ],
+              "entropy": 0.992336
+            },
+            "core_2_pass_1": {
+              "layer_idx": 8,
+              "core_idx": 2,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.57207,
+                0.195463,
+                0.232467
+              ],
+              "alpha_std": [
+                0.001498,
+                0.002666,
+                0.001211
+              ],
+              "entropy": 0.977716
+            },
+            "core_3_pass_1": {
+              "layer_idx": 9,
+              "core_idx": 3,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.573481,
+                0.196803,
+                0.229717
+              ],
+              "alpha_std": [
+                0.00202,
+                0.003318,
+                0.00136
+              ],
+              "entropy": 0.976643
+            },
+            "core_4_pass_1": {
+              "layer_idx": 10,
+              "core_idx": 4,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.586268,
+                0.185382,
+                0.22835
+              ],
+              "alpha_std": [
+                0.002749,
+                0.00439,
+                0.001699
+              ],
+              "entropy": 0.962665
+            },
+            "core_5_pass_1": {
+              "layer_idx": 11,
+              "core_idx": 5,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.607837,
+                0.177514,
+                0.214649
+              ],
+              "alpha_std": [
+                0.002915,
+                0.004698,
+                0.00184
+              ],
+              "entropy": 0.939695
+            },
+            "core_6_pass_1": {
+              "layer_idx": 12,
+              "core_idx": 6,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.586088,
+                0.187183,
+                0.226729
+              ],
+              "alpha_std": [
+                0.002991,
+                0.005122,
+                0.002227
+              ],
+              "entropy": 0.963172
+            },
+            "core_7_pass_1": {
+              "layer_idx": 13,
+              "core_idx": 7,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.600218,
+                0.180952,
+                0.218829
+              ],
+              "alpha_std": [
+                0.002492,
+                0.004582,
+                0.002278
+              ],
+              "entropy": 0.948158
+            },
+            "core_8_pass_1": {
+              "layer_idx": 14,
+              "core_idx": 8,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.637901,
+                0.166788,
+                0.195312
+              ],
+              "alpha_std": [
+                0.00246,
+                0.004333,
+                0.002039
+              ],
+              "entropy": 0.904408
+            },
+            "core_9_pass_1": {
+              "layer_idx": 15,
+              "core_idx": 9,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.588576,
+                0.183247,
+                0.228176
+              ],
+              "alpha_std": [
+                0.002127,
+                0.004277,
+                0.002476
+              ],
+              "entropy": 0.960024
+            },
+            "core_10_pass_1": {
+              "layer_idx": 16,
+              "core_idx": 10,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.562975,
+                0.186117,
+                0.250908
+              ],
+              "alpha_std": [
+                0.001844,
+                0.004165,
+                0.003082
+              ],
+              "entropy": 0.983228
+            },
+            "core_11_pass_1": {
+              "layer_idx": 17,
+              "core_idx": 11,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.608487,
+                0.170879,
+                0.220635
+              ],
+              "alpha_std": [
+                0.002887,
+                0.005261,
+                0.003123
+              ],
+              "entropy": 0.937516
+            },
+            "core_12_pass_1": {
+              "layer_idx": 18,
+              "core_idx": 12,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.62539,
+                0.162189,
+                0.212421
+              ],
+              "alpha_std": [
+                0.003087,
+                0.004419,
+                0.002398
+              ],
+              "entropy": 0.917564
+            },
+            "core_13_pass_1": {
+              "layer_idx": 19,
+              "core_idx": 13,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.675273,
+                0.155331,
+                0.169396
+              ],
+              "alpha_std": [
+                0.002854,
+                0.003234,
+                0.001339
+              ],
+              "entropy": 0.855116
+            },
+            "core_14_pass_1": {
+              "layer_idx": 20,
+              "core_idx": 14,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.700572,
+                0.15452,
+                0.144908
+              ],
+              "alpha_std": [
+                0.002771,
+                0.002274,
+                0.00192
+              ],
+              "entropy": 0.817737
+            },
+            "core_15_pass_1": {
+              "layer_idx": 21,
+              "core_idx": 15,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.662448,
+                0.172073,
+                0.165479
+              ],
+              "alpha_std": [
+                0.002106,
+                0.001902,
+                0.001947
+              ],
+              "entropy": 0.873282
+            }
+          }
+        },
+        "discrete_geom": {
+          "n_tokens": 53723,
+          "coda_alpha_mean": [
+            0.940326,
+            0.059674
+          ],
+          "coda_alpha_std": [
+            0.00043,
+            0.00043
+          ],
+          "coda_entropy": 0.226069,
+          "layers": {
+            "core_0_pass_1": {
+              "layer_idx": 6,
+              "core_idx": 0,
+              "pass_idx": 1,
+              "n_tokens": 53723,
+              "alpha_mean": [
+                0.186895,
+                0.813105
+              ],
+              "alpha_std": [
+                0.001312,
+                0.001312
+              ],
+              "entropy": 0.481683
+            },
+            "core_1_pass_1": {
+              "layer_idx": 7,
+              "core_idx": 1,
+              "pass_idx": 1,
+              "n_tokens": 53723,
+              "alpha_mean": [
+                0.569354,
+                0.212397,
+                0.218249
+              ],
+              "alpha_std": [
+                0.000527,
+                0.001231,
+                0.000761
+              ],
+              "entropy": 0.981952
+            },
+            "core_2_pass_1": {
+              "layer_idx": 8,
+              "core_idx": 2,
+              "pass_idx": 1,
+              "n_tokens": 53723,
+              "alpha_mean": [
+                0.594639,
+                0.197028,
+                0.208333
+              ],
+              "alpha_std": [
+                0.001004,
+                0.00182,
+                0.000885
+              ],
+              "entropy": 0.955932
+            },
+            "core_3_pass_1": {
+              "layer_idx": 9,
+              "core_idx": 3,
+              "pass_idx": 1,
+              "n_tokens": 53723,
+              "alpha_mean": [
+                0.596161,
+                0.198698,
+                0.20514
+              ],
+              "alpha_std": [
+                0.001692,
+                0.002789,
+                0.001127
+              ],
+              "entropy": 0.954381
+            },
+            "core_4_pass_1": {
+              "layer_idx": 10,
+              "core_idx": 4,
+              "pass_idx": 1,
+              "n_tokens": 53723,
+              "alpha_mean": [
+                0.609292,
+                0.191703,
+                0.199005
+              ],
+              "alpha_std": [
+                0.002344,
+                0.003594,
+                0.001316
+              ],
+              "entropy": 0.939771
+            },
+            "core_5_pass_1": {
+              "layer_idx": 11,
+              "core_idx": 5,
+              "pass_idx": 1,
+              "n_tokens": 53723,
+              "alpha_mean": [
+                0.619448,
+                0.189103,
+                0.191449
+              ],
+              "alpha_std": [
+                0.002345,
+                0.003592,
+                0.001294
+              ],
+              "entropy": 0.928062
+            },
+            "core_6_pass_1": {
+              "layer_idx": 12,
+              "core_idx": 6,
+              "pass_idx": 1,
+              "n_tokens": 53723,
+              "alpha_mean": [
+                0.599772,
+                0.198708,
+                0.20152
+              ],
+              "alpha_std": [
+                0.002641,
+                0.003868,
+                0.001354
+              ],
+              "entropy": 0.950463
+            },
+            "core_7_pass_1": {
+              "layer_idx": 13,
+              "core_idx": 7,
+              "pass_idx": 1,
+              "n_tokens": 53723,
+              "alpha_mean": [
+                0.623639,
+                0.19147,
+                0.184891
+              ],
+              "alpha_std": [
+                0.002059,
+                0.003125,
+                0.001232
+              ],
+              "entropy": 0.923038
+            },
+            "core_8_pass_1": {
+              "layer_idx": 14,
+              "core_idx": 8,
+              "pass_idx": 1,
+              "n_tokens": 53723,
+              "alpha_mean": [
+                0.644793,
+                0.183332,
+                0.171876
+              ],
+              "alpha_std": [
+                0.002148,
+                0.003018,
+                0.001076
+              ],
+              "entropy": 0.896605
+            },
+            "core_9_pass_1": {
+              "layer_idx": 15,
+              "core_idx": 9,
+              "pass_idx": 1,
+              "n_tokens": 53723,
+              "alpha_mean": [
+                0.617917,
+                0.190509,
+                0.191574
+              ],
+              "alpha_std": [
+                0.001628,
+                0.002688,
+                0.001284
+              ],
+              "entropy": 0.929887
+            },
+            "core_10_pass_1": {
+              "layer_idx": 16,
+              "core_idx": 10,
+              "pass_idx": 1,
+              "n_tokens": 53723,
+              "alpha_mean": [
+                0.583769,
+                0.196979,
+                0.219253
+              ],
+              "alpha_std": [
+                0.001248,
+                0.002733,
+                0.001701
+              ],
+              "entropy": 0.966933
+            },
+            "core_11_pass_1": {
+              "layer_idx": 17,
+              "core_idx": 11,
+              "pass_idx": 1,
+              "n_tokens": 53723,
+              "alpha_mean": [
+                0.61226,
+                0.180383,
+                0.207357
+              ],
+              "alpha_std": [
+                0.001706,
+                0.00281,
+                0.002075
+              ],
+              "entropy": 0.935514
+            },
+            "core_12_pass_1": {
+              "layer_idx": 18,
+              "core_idx": 12,
+              "pass_idx": 1,
+              "n_tokens": 53723,
+              "alpha_mean": [
+                0.625879,
+                0.169197,
+                0.204924
+              ],
+              "alpha_std": [
+                0.001564,
+                0.002907,
+                0.001763
+              ],
+              "entropy": 0.918691
+            },
+            "core_13_pass_1": {
+              "layer_idx": 19,
+              "core_idx": 13,
+              "pass_idx": 1,
+              "n_tokens": 53723,
+              "alpha_mean": [
+                0.702473,
+                0.157964,
+                0.139563
+              ],
+              "alpha_std": [
+                0.003483,
+                0.002716,
+                0.001474
+              ],
+              "entropy": 0.814376
+            },
+            "core_14_pass_1": {
+              "layer_idx": 20,
+              "core_idx": 14,
+              "pass_idx": 1,
+              "n_tokens": 53723,
+              "alpha_mean": [
+                0.701153,
+                0.160087,
+                0.13876
+              ],
+              "alpha_std": [
+                0.003614,
+                0.00262,
+                0.001511
+              ],
+              "entropy": 0.816228
+            },
+            "core_15_pass_1": {
+              "layer_idx": 21,
+              "core_idx": 15,
+              "pass_idx": 1,
+              "n_tokens": 53723,
+              "alpha_mean": [
+                0.676618,
+                0.175182,
+                0.1482
+              ],
+              "alpha_std": [
+                0.001735,
+                0.001121,
+                0.001223
+              ],
+              "entropy": 0.852405
+            }
+          }
+        }
+      }
+    },
+    "loopres_T3_routed": {
+      "n_tokens": 341211,
+      "coda_alpha_mean": [
+        0.887689,
+        0.059787,
+        0.052524
+      ],
+      "mean_alpha_std": 0.000716,
+      "coda_entropy": 0.4289,
+      "per_skill": {
+        "algebra": {
+          "n_tokens": 132552,
+          "coda_alpha_mean": [
+            0.886275,
+            0.060031,
+            0.053694
+          ],
+          "coda_alpha_std": [
+            0.000658,
+            0.000388,
+            0.000272
+          ],
+          "coda_entropy": 0.432882,
+          "layers": {
+            "core_0_pass_1": {
+              "layer_idx": 6,
+              "core_idx": 0,
+              "pass_idx": 1,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.203789,
+                0.796211
+              ],
+              "alpha_std": [
+                0.00224,
+                0.00224
+              ],
+              "entropy": 0.505595
+            },
+            "core_0_pass_2": {
+              "layer_idx": 6,
+              "core_idx": 0,
+              "pass_idx": 2,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.169864,
+                0.673806,
+                0.15633
+              ],
+              "alpha_std": [
+                0.000679,
+                0.001007,
+                0.001578
+              ],
+              "entropy": 0.857259
+            },
+            "core_1_pass_1": {
+              "layer_idx": 7,
+              "core_idx": 1,
+              "pass_idx": 1,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.561363,
+                0.206426,
+                0.232211
+              ],
+              "alpha_std": [
+                0.000776,
+                0.001689,
+                0.000982
+              ],
+              "entropy": 0.98887
+            },
+            "core_1_pass_2": {
+              "layer_idx": 7,
+              "core_idx": 1,
+              "pass_idx": 2,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.392518,
+                0.145907,
+                0.148382,
+                0.161899,
+                0.151293
+              ],
+              "alpha_std": [
+                0.000498,
+                0.000214,
+                0.001449,
+                0.000448,
+                0.000395
+              ],
+              "entropy": 1.511517
+            },
+            "core_2_pass_1": {
+              "layer_idx": 8,
+              "core_idx": 2,
+              "pass_idx": 1,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.572449,
+                0.201723,
+                0.225828
+              ],
+              "alpha_std": [
+                0.001301,
+                0.002321,
+                0.001077
+              ],
+              "entropy": 0.978271
+            },
+            "core_2_pass_2": {
+              "layer_idx": 8,
+              "core_idx": 2,
+              "pass_idx": 2,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.401039,
+                0.14313,
+                0.147201,
+                0.15793,
+                0.150698
+              ],
+              "alpha_std": [
+                0.000765,
+                0.000237,
+                0.001925,
+                0.00056,
+                0.000474
+              ],
+              "entropy": 1.503358
+            },
+            "core_3_pass_1": {
+              "layer_idx": 9,
+              "core_idx": 3,
+              "pass_idx": 1,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.587103,
+                0.194977,
+                0.21792
+              ],
+              "alpha_std": [
+                0.001848,
+                0.003034,
+                0.00122
+              ],
+              "entropy": 0.963426
+            },
+            "core_3_pass_2": {
+              "layer_idx": 9,
+              "core_idx": 3,
+              "pass_idx": 2,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.414361,
+                0.139433,
+                0.145391,
+                0.153687,
+                0.147128
+              ],
+              "alpha_std": [
+                0.001102,
+                0.000293,
+                0.002511,
+                0.000641,
+                0.000565
+              ],
+              "entropy": 1.489896
+            },
+            "core_4_pass_1": {
+              "layer_idx": 10,
+              "core_idx": 4,
+              "pass_idx": 1,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.602754,
+                0.187765,
+                0.209481
+              ],
+              "alpha_std": [
+                0.002495,
+                0.003693,
+                0.001259
+              ],
+              "entropy": 0.94659
+            },
+            "core_4_pass_2": {
+              "layer_idx": 10,
+              "core_idx": 4,
+              "pass_idx": 2,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.429104,
+                0.136029,
+                0.139705,
+                0.149018,
+                0.146144
+              ],
+              "alpha_std": [
+                0.001474,
+                0.000338,
+                0.002993,
+                0.000694,
+                0.000608
+              ],
+              "entropy": 1.474083
+            },
+            "core_5_pass_1": {
+              "layer_idx": 11,
+              "core_idx": 5,
+              "pass_idx": 1,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.612374,
+                0.186732,
+                0.200894
+              ],
+              "alpha_std": [
+                0.002309,
+                0.003769,
+                0.001529
+              ],
+              "entropy": 0.936049
+            },
+            "core_5_pass_2": {
+              "layer_idx": 11,
+              "core_idx": 5,
+              "pass_idx": 2,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.435043,
+                0.13516,
+                0.139237,
+                0.142643,
+                0.147918
+              ],
+              "alpha_std": [
+                0.001379,
+                0.00026,
+                0.003147,
+                0.000888,
+                0.000753
+              ],
+              "entropy": 1.467529
+            },
+            "core_6_pass_1": {
+              "layer_idx": 12,
+              "core_idx": 6,
+              "pass_idx": 1,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.603675,
+                0.192748,
+                0.203576
+              ],
+              "alpha_std": [
+                0.002165,
+                0.003375,
+                0.00131
+              ],
+              "entropy": 0.946019
+            },
+            "core_6_pass_2": {
+              "layer_idx": 12,
+              "core_idx": 6,
+              "pass_idx": 2,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.429895,
+                0.140242,
+                0.140495,
+                0.144838,
+                0.14453
+              ],
+              "alpha_std": [
+                0.001327,
+                0.000266,
+                0.002755,
+                0.000772,
+                0.000618
+              ],
+              "entropy": 1.47352
+            },
+            "core_7_pass_1": {
+              "layer_idx": 13,
+              "core_idx": 7,
+              "pass_idx": 1,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.597553,
+                0.192007,
+                0.210441
+              ],
+              "alpha_std": [
+                0.002008,
+                0.003185,
+                0.001398
+              ],
+              "entropy": 0.95249
+            },
+            "core_7_pass_2": {
+              "layer_idx": 13,
+              "core_idx": 7,
+              "pass_idx": 2,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.422014,
+                0.139055,
+                0.142391,
+                0.148549,
+                0.147991
+              ],
+              "alpha_std": [
+                0.001244,
+                0.00028,
+                0.002633,
+                0.00079,
+                0.000672
+              ],
+              "entropy": 1.481945
+            },
+            "core_8_pass_1": {
+              "layer_idx": 14,
+              "core_idx": 8,
+              "pass_idx": 1,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.648388,
+                0.173344,
+                0.178268
+              ],
+              "alpha_std": [
+                0.001836,
+                0.002677,
+                0.001169
+              ],
+              "entropy": 0.892096
+            },
+            "core_8_pass_2": {
+              "layer_idx": 14,
+              "core_idx": 8,
+              "pass_idx": 2,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.467272,
+                0.129164,
+                0.134707,
+                0.128456,
+                0.140401
+              ],
+              "alpha_std": [
+                0.001199,
+                0.000279,
+                0.002328,
+                0.000723,
+                0.000598
+              ],
+              "entropy": 1.429149
+            },
+            "core_9_pass_1": {
+              "layer_idx": 15,
+              "core_idx": 9,
+              "pass_idx": 1,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.605194,
+                0.184005,
+                0.210801
+              ],
+              "alpha_std": [
+                0.001581,
+                0.002579,
+                0.001482
+              ],
+              "entropy": 0.943573
+            },
+            "core_9_pass_2": {
+              "layer_idx": 15,
+              "core_idx": 9,
+              "pass_idx": 2,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.427136,
+                0.134475,
+                0.141009,
+                0.1486,
+                0.148779
+              ],
+              "alpha_std": [
+                0.000948,
+                0.000312,
+                0.002236,
+                0.000922,
+                0.000686
+              ],
+              "entropy": 1.476129
+            },
+            "core_10_pass_1": {
+              "layer_idx": 16,
+              "core_idx": 10,
+              "pass_idx": 1,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.58075,
+                0.191144,
+                0.228106
+              ],
+              "alpha_std": [
+                0.001526,
+                0.003333,
+                0.002089
+              ],
+              "entropy": 0.968978
+            },
+            "core_10_pass_2": {
+              "layer_idx": 16,
+              "core_idx": 10,
+              "pass_idx": 2,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.407202,
+                0.138096,
+                0.14607,
+                0.159299,
+                0.149333
+              ],
+              "alpha_std": [
+                0.001013,
+                0.000246,
+                0.002937,
+                0.001291,
+                0.000947
+              ],
+              "entropy": 1.4968
+            },
+            "core_11_pass_1": {
+              "layer_idx": 17,
+              "core_idx": 11,
+              "pass_idx": 1,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.610038,
+                0.176282,
+                0.21368
+              ],
+              "alpha_std": [
+                0.001689,
+                0.003309,
+                0.002224
+              ],
+              "entropy": 0.937191
+            },
+            "core_11_pass_2": {
+              "layer_idx": 17,
+              "core_idx": 11,
+              "pass_idx": 2,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.431276,
+                0.128043,
+                0.144077,
+                0.15092,
+                0.145685
+              ],
+              "alpha_std": [
+                0.001276,
+                0.000266,
+                0.00314,
+                0.001419,
+                0.001013
+              ],
+              "entropy": 1.470997
+            },
+            "core_12_pass_1": {
+              "layer_idx": 18,
+              "core_idx": 12,
+              "pass_idx": 1,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.603345,
+                0.178801,
+                0.217853
+              ],
+              "alpha_std": [
+                0.001356,
+                0.002852,
+                0.001986
+              ],
+              "entropy": 0.944613
+            },
+            "core_12_pass_2": {
+              "layer_idx": 18,
+              "core_idx": 12,
+              "pass_idx": 2,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.425788,
+                0.128894,
+                0.143929,
+                0.153641,
+                0.147749
+              ],
+              "alpha_std": [
+                0.001043,
+                0.000213,
+                0.002693,
+                0.001315,
+                0.000925
+              ],
+              "entropy": 1.4769
+            },
+            "core_13_pass_1": {
+              "layer_idx": 19,
+              "core_idx": 13,
+              "pass_idx": 1,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.681974,
+                0.155473,
+                0.162553
+              ],
+              "alpha_std": [
+                0.001857,
+                0.001696,
+                0.001096
+              ],
+              "entropy": 0.845718
+            },
+            "core_13_pass_2": {
+              "layer_idx": 19,
+              "core_idx": 13,
+              "pass_idx": 2,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.492861,
+                0.116648,
+                0.135178,
+                0.118233,
+                0.137079
+              ],
+              "alpha_std": [
+                0.001577,
+                0.000277,
+                0.001617,
+                0.000645,
+                0.000691
+              ],
+              "entropy": 1.394683
+            },
+            "core_14_pass_1": {
+              "layer_idx": 20,
+              "core_idx": 14,
+              "pass_idx": 1,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.689052,
+                0.163393,
+                0.147555
+              ],
+              "alpha_std": [
+                0.001983,
+                0.001617,
+                0.001548
+              ],
+              "entropy": 0.834967
+            },
+            "core_14_pass_2": {
+              "layer_idx": 20,
+              "core_idx": 14,
+              "pass_idx": 2,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.500548,
+                0.121507,
+                0.13625,
+                0.108285,
+                0.13341
+              ],
+              "alpha_std": [
+                0.001767,
+                0.000337,
+                0.001576,
+                0.000933,
+                0.001099
+              ],
+              "entropy": 1.383524
+            },
+            "core_15_pass_1": {
+              "layer_idx": 21,
+              "core_idx": 15,
+              "pass_idx": 1,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.692877,
+                0.171317,
+                0.135806
+              ],
+              "alpha_std": [
+                0.001606,
+                0.001595,
+                0.001122
+              ],
+              "entropy": 0.827589
+            },
+            "core_15_pass_2": {
+              "layer_idx": 21,
+              "core_idx": 15,
+              "pass_idx": 2,
+              "n_tokens": 132552,
+              "alpha_mean": [
+                0.506283,
+                0.126398,
+                0.128093,
+                0.100246,
+                0.13898
+              ],
+              "alpha_std": [
+                0.001631,
+                0.000302,
+                0.001484,
+                0.000721,
+                0.000956
+              ],
+              "entropy": 1.374097
+            }
+          }
+        },
+        "advanced_algebra": {
+          "n_tokens": 154192,
+          "coda_alpha_mean": [
+            0.887645,
+            0.060687,
+            0.051668
+          ],
+          "coda_alpha_std": [
+            0.001505,
+            0.000888,
+            0.000619
+          ],
+          "coda_entropy": 0.428915,
+          "layers": {
+            "core_0_pass_1": {
+              "layer_idx": 6,
+              "core_idx": 0,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.209036,
+                0.790964
+              ],
+              "alpha_std": [
+                0.002127,
+                0.002127
+              ],
+              "entropy": 0.512663
+            },
+            "core_0_pass_2": {
+              "layer_idx": 6,
+              "core_idx": 0,
+              "pass_idx": 2,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.172922,
+                0.667245,
+                0.159832
+              ],
+              "alpha_std": [
+                0.000737,
+                0.000827,
+                0.001513
+              ],
+              "entropy": 0.866493
+            },
+            "core_1_pass_1": {
+              "layer_idx": 7,
+              "core_idx": 1,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.556994,
+                0.204309,
+                0.238697
+              ],
+              "alpha_std": [
+                0.000701,
+                0.0017,
+                0.001061
+              ],
+              "entropy": 0.992359
+            },
+            "core_1_pass_2": {
+              "layer_idx": 7,
+              "core_idx": 1,
+              "pass_idx": 2,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.389215,
+                0.145139,
+                0.148405,
+                0.166247,
+                0.150994
+              ],
+              "alpha_std": [
+                0.00047,
+                0.000181,
+                0.001516,
+                0.000592,
+                0.000389
+              ],
+              "entropy": 1.514269
+            },
+            "core_2_pass_1": {
+              "layer_idx": 8,
+              "core_idx": 2,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.572028,
+                0.195544,
+                0.232428
+              ],
+              "alpha_std": [
+                0.001481,
+                0.002637,
+                0.001199
+              ],
+              "entropy": 0.977768
+            },
+            "core_2_pass_2": {
+              "layer_idx": 8,
+              "core_idx": 2,
+              "pass_idx": 2,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.400235,
+                0.139986,
+                0.144068,
+                0.16227,
+                0.153441
+              ],
+              "alpha_std": [
+                0.000903,
+                0.000223,
+                0.002222,
+                0.00068,
+                0.000495
+              ],
+              "entropy": 1.503548
+            },
+            "core_3_pass_1": {
+              "layer_idx": 9,
+              "core_idx": 3,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.573416,
+                0.196913,
+                0.229671
+              ],
+              "alpha_std": [
+                0.001988,
+                0.003274,
+                0.001347
+              ],
+              "entropy": 0.97672
+            },
+            "core_3_pass_2": {
+              "layer_idx": 9,
+              "core_idx": 3,
+              "pass_idx": 2,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.400799,
+                0.141504,
+                0.146265,
+                0.160244,
+                0.151187
+              ],
+              "alpha_std": [
+                0.001236,
+                0.000276,
+                0.002755,
+                0.000812,
+                0.00057
+              ],
+              "entropy": 1.503333
+            },
+            "core_4_pass_1": {
+              "layer_idx": 10,
+              "core_idx": 4,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.586163,
+                0.185541,
+                0.228296
+              ],
+              "alpha_std": [
+                0.002755,
+                0.00439,
+                0.001693
+              ],
+              "entropy": 0.962797
+            },
+            "core_4_pass_2": {
+              "layer_idx": 10,
+              "core_idx": 4,
+              "pass_idx": 2,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.412436,
+                0.134809,
+                0.144606,
+                0.160402,
+                0.147747
+              ],
+              "alpha_std": [
+                0.001803,
+                0.000335,
+                0.003809,
+                0.001091,
+                0.00071
+              ],
+              "entropy": 1.491075
+            },
+            "core_5_pass_1": {
+              "layer_idx": 11,
+              "core_idx": 5,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.607718,
+                0.177685,
+                0.214597
+              ],
+              "alpha_std": [
+                0.002904,
+                0.004673,
+                0.001826
+              ],
+              "entropy": 0.939851
+            },
+            "core_5_pass_2": {
+              "layer_idx": 11,
+              "core_idx": 5,
+              "pass_idx": 2,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.429873,
+                0.129361,
+                0.140765,
+                0.15162,
+                0.148381
+              ],
+              "alpha_std": [
+                0.00192,
+                0.000295,
+                0.004133,
+                0.00126,
+                0.000818
+              ],
+              "entropy": 1.472529
+            },
+            "core_6_pass_1": {
+              "layer_idx": 12,
+              "core_idx": 6,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.585977,
+                0.187359,
+                0.226664
+              ],
+              "alpha_std": [
+                0.002955,
+                0.005073,
+                0.002213
+              ],
+              "entropy": 0.963313
+            },
+            "core_6_pass_2": {
+              "layer_idx": 12,
+              "core_idx": 6,
+              "pass_idx": 2,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.412458,
+                0.135804,
+                0.141295,
+                0.159374,
+                0.15107
+              ],
+              "alpha_std": [
+                0.001847,
+                0.000322,
+                0.004313,
+                0.001415,
+                0.000954
+              ],
+              "entropy": 1.491055
+            },
+            "core_7_pass_1": {
+              "layer_idx": 13,
+              "core_idx": 7,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.600182,
+                0.181052,
+                0.218765
+              ],
+              "alpha_std": [
+                0.002444,
+                0.004505,
+                0.00225
+              ],
+              "entropy": 0.948216
+            },
+            "core_7_pass_2": {
+              "layer_idx": 13,
+              "core_idx": 7,
+              "pass_idx": 2,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.42435,
+                0.132619,
+                0.140029,
+                0.154554,
+                0.148448
+              ],
+              "alpha_std": [
+                0.001576,
+                0.000284,
+                0.003975,
+                0.001448,
+                0.000987
+              ],
+              "entropy": 1.478645
+            },
+            "core_8_pass_1": {
+              "layer_idx": 14,
+              "core_idx": 8,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.637853,
+                0.166885,
+                0.195262
+              ],
+              "alpha_std": [
+                0.002411,
+                0.004256,
+                0.002008
+              ],
+              "entropy": 0.904482
+            },
+            "core_8_pass_2": {
+              "layer_idx": 14,
+              "core_idx": 8,
+              "pass_idx": 2,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.456249,
+                0.124383,
+                0.13795,
+                0.139663,
+                0.141755
+              ],
+              "alpha_std": [
+                0.001826,
+                0.000259,
+                0.004012,
+                0.001343,
+                0.000948
+              ],
+              "entropy": 1.442347
+            },
+            "core_9_pass_1": {
+              "layer_idx": 15,
+              "core_idx": 9,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.588503,
+                0.18336,
+                0.228137
+              ],
+              "alpha_std": [
+                0.002107,
+                0.004215,
+                0.002446
+              ],
+              "entropy": 0.96012
+            },
+            "core_9_pass_2": {
+              "layer_idx": 15,
+              "core_idx": 9,
+              "pass_idx": 2,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.41707,
+                0.134405,
+                0.136494,
+                0.161356,
+                0.150675
+              ],
+              "alpha_std": [
+                0.001311,
+                0.000267,
+                0.003659,
+                0.001548,
+                0.001049
+              ],
+              "entropy": 1.485735
+            },
+            "core_10_pass_1": {
+              "layer_idx": 16,
+              "core_idx": 10,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.562923,
+                0.186219,
+                0.250858
+              ],
+              "alpha_std": [
+                0.001841,
+                0.004107,
+                0.003045
+              ],
+              "entropy": 0.983302
+            },
+            "core_10_pass_2": {
+              "layer_idx": 16,
+              "core_idx": 10,
+              "pass_idx": 2,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.391313,
+                0.134014,
+                0.147532,
+                0.173807,
+                0.153335
+              ],
+              "alpha_std": [
+                0.001376,
+                0.000234,
+                0.00381,
+                0.001733,
+                0.00131
+              ],
+              "entropy": 1.51041
+            },
+            "core_11_pass_1": {
+              "layer_idx": 17,
+              "core_idx": 11,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.608491,
+                0.170967,
+                0.220541
+              ],
+              "alpha_std": [
+                0.002875,
+                0.005192,
+                0.00309
+              ],
+              "entropy": 0.937537
+            },
+            "core_11_pass_2": {
+              "layer_idx": 17,
+              "core_idx": 11,
+              "pass_idx": 2,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.432427,
+                0.127004,
+                0.137474,
+                0.156882,
+                0.146213
+              ],
+              "alpha_std": [
+                0.002206,
+                0.000308,
+                0.004827,
+                0.002064,
+                0.001315
+              ],
+              "entropy": 1.46899
+            },
+            "core_12_pass_1": {
+              "layer_idx": 18,
+              "core_idx": 12,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.625397,
+                0.16226,
+                0.212342
+              ],
+              "alpha_std": [
+                0.003085,
+                0.004369,
+                0.002359
+              ],
+              "entropy": 0.917577
+            },
+            "core_12_pass_2": {
+              "layer_idx": 18,
+              "core_idx": 12,
+              "pass_idx": 2,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.442924,
+                0.119274,
+                0.139595,
+                0.150476,
+                0.14773
+              ],
+              "alpha_std": [
+                0.002425,
+                0.000286,
+                0.004201,
+                0.001723,
+                0.001109
+              ],
+              "entropy": 1.456603
+            },
+            "core_13_pass_1": {
+              "layer_idx": 19,
+              "core_idx": 13,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.675272,
+                0.155367,
+                0.169361
+              ],
+              "alpha_std": [
+                0.002851,
+                0.003206,
+                0.001319
+              ],
+              "entropy": 0.85512
+            },
+            "core_13_pass_2": {
+              "layer_idx": 19,
+              "core_idx": 13,
+              "pass_idx": 2,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.489513,
+                0.116744,
+                0.136594,
+                0.123507,
+                0.133642
+              ],
+              "alpha_std": [
+                0.002288,
+                0.000298,
+                0.003031,
+                0.000944,
+                0.000785
+              ],
+              "entropy": 1.399575
+            },
+            "core_14_pass_1": {
+              "layer_idx": 20,
+              "core_idx": 14,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.700606,
+                0.15454,
+                0.144855
+              ],
+              "alpha_std": [
+                0.002788,
+                0.002257,
+                0.001925
+              ],
+              "entropy": 0.817683
+            },
+            "core_14_pass_2": {
+              "layer_idx": 20,
+              "core_idx": 14,
+              "pass_idx": 2,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.512155,
+                0.116315,
+                0.131023,
+                0.106785,
+                0.133722
+              ],
+              "alpha_std": [
+                0.002917,
+                0.00041,
+                0.002343,
+                0.001194,
+                0.001548
+              ],
+              "entropy": 1.367105
+            },
+            "core_15_pass_1": {
+              "layer_idx": 21,
+              "core_idx": 15,
+              "pass_idx": 1,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.662446,
+                0.172136,
+                0.165418
+              ],
+              "alpha_std": [
+                0.002113,
+                0.001902,
+                0.001963
+              ],
+              "entropy": 0.873282
+            },
+            "core_15_pass_2": {
+              "layer_idx": 21,
+              "core_idx": 15,
+              "pass_idx": 2,
+              "n_tokens": 154192,
+              "alpha_mean": [
+                0.476381,
+                0.125743,
+                0.141001,
+                0.120024,
+                0.136852
+              ],
+              "alpha_std": [
+                0.002115,
+                0.000338,
+                0.001937,
+                0.001235,
+                0.001425
+              ],
+              "entropy": 1.416808
+            }
+          }
+        },
+        "discrete_geom": {
+          "n_tokens": 54467,
+          "coda_alpha_mean": [
+            0.891253,
+            0.056646,
+            0.0521
+          ],
+          "coda_alpha_std": [
+            0.000865,
+            0.000505,
+            0.000361
+          ],
+          "coda_entropy": 0.419165,
+          "layers": {
+            "core_0_pass_1": {
+              "layer_idx": 6,
+              "core_idx": 0,
+              "pass_idx": 1,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.186968,
+                0.813032
+              ],
+              "alpha_std": [
+                0.001325,
+                0.001325
+              ],
+              "entropy": 0.481791
+            },
+            "core_0_pass_2": {
+              "layer_idx": 6,
+              "core_idx": 0,
+              "pass_idx": 2,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.157382,
+                0.687856,
+                0.154763
+              ],
+              "alpha_std": [
+                0.000424,
+                0.00056,
+                0.000952
+              ],
+              "entropy": 0.837153
+            },
+            "core_1_pass_1": {
+              "layer_idx": 7,
+              "core_idx": 1,
+              "pass_idx": 1,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.569383,
+                0.212322,
+                0.218295
+              ],
+              "alpha_std": [
+                0.000525,
+                0.001235,
+                0.000768
+              ],
+              "entropy": 0.981923
+            },
+            "core_1_pass_2": {
+              "layer_idx": 7,
+              "core_idx": 1,
+              "pass_idx": 2,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.399167,
+                0.149396,
+                0.148987,
+                0.152835,
+                0.149614
+              ],
+              "alpha_std": [
+                0.000327,
+                0.000141,
+                0.001066,
+                0.000347,
+                0.000322
+              ],
+              "entropy": 1.505568
+            },
+            "core_2_pass_1": {
+              "layer_idx": 8,
+              "core_idx": 2,
+              "pass_idx": 1,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.594676,
+                0.196925,
+                0.208399
+              ],
+              "alpha_std": [
+                0.001003,
+                0.001825,
+                0.00089
+              ],
+              "entropy": 0.955887
+            },
+            "core_2_pass_2": {
+              "layer_idx": 8,
+              "core_idx": 2,
+              "pass_idx": 2,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.421965,
+                0.140797,
+                0.143593,
+                0.147765,
+                0.145881
+              ],
+              "alpha_std": [
+                0.000614,
+                0.000153,
+                0.001542,
+                0.00045,
+                0.000403
+              ],
+              "entropy": 1.482141
+            },
+            "core_3_pass_1": {
+              "layer_idx": 9,
+              "core_idx": 3,
+              "pass_idx": 1,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.596284,
+                0.198482,
+                0.205234
+              ],
+              "alpha_std": [
+                0.001678,
+                0.002781,
+                0.001134
+              ],
+              "entropy": 0.954243
+            },
+            "core_3_pass_2": {
+              "layer_idx": 9,
+              "core_idx": 3,
+              "pass_idx": 2,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.422227,
+                0.141367,
+                0.143291,
+                0.145286,
+                0.147829
+              ],
+              "alpha_std": [
+                0.001001,
+                0.000239,
+                0.002263,
+                0.000534,
+                0.000552
+              ],
+              "entropy": 1.481863
+            },
+            "core_4_pass_1": {
+              "layer_idx": 10,
+              "core_idx": 4,
+              "pass_idx": 1,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.609473,
+                0.191403,
+                0.199123
+              ],
+              "alpha_std": [
+                0.002303,
+                0.003563,
+                0.001328
+              ],
+              "entropy": 0.939557
+            },
+            "core_4_pass_2": {
+              "layer_idx": 10,
+              "core_idx": 4,
+              "pass_idx": 2,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.436134,
+                0.138307,
+                0.140598,
+                0.142425,
+                0.142536
+              ],
+              "alpha_std": [
+                0.001432,
+                0.00028,
+                0.002924,
+                0.00073,
+                0.000628
+              ],
+              "entropy": 1.466573
+            },
+            "core_5_pass_1": {
+              "layer_idx": 11,
+              "core_idx": 5,
+              "pass_idx": 1,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.619626,
+                0.18883,
+                0.191543
+              ],
+              "alpha_std": [
+                0.002328,
+                0.00358,
+                0.001299
+              ],
+              "entropy": 0.927849
+            },
+            "core_5_pass_2": {
+              "layer_idx": 11,
+              "core_idx": 5,
+              "pass_idx": 2,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.441237,
+                0.136148,
+                0.14128,
+                0.136272,
+                0.145063
+              ],
+              "alpha_std": [
+                0.001423,
+                0.000258,
+                0.00298,
+                0.000731,
+                0.000674
+              ],
+              "entropy": 1.460599
+            },
+            "core_6_pass_1": {
+              "layer_idx": 12,
+              "core_idx": 6,
+              "pass_idx": 1,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.599982,
+                0.198425,
+                0.201593
+              ],
+              "alpha_std": [
+                0.002637,
+                0.003881,
+                0.001371
+              ],
+              "entropy": 0.950229
+            },
+            "core_6_pass_2": {
+              "layer_idx": 12,
+              "core_idx": 6,
+              "pass_idx": 2,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.425137,
+                0.141675,
+                0.143576,
+                0.1426,
+                0.147013
+              ],
+              "alpha_std": [
+                0.001502,
+                0.000333,
+                0.003096,
+                0.000773,
+                0.000708
+              ],
+              "entropy": 1.478729
+            },
+            "core_7_pass_1": {
+              "layer_idx": 13,
+              "core_idx": 7,
+              "pass_idx": 1,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.623776,
+                0.191282,
+                0.184942
+              ],
+              "alpha_std": [
+                0.002091,
+                0.003168,
+                0.001247
+              ],
+              "entropy": 0.922876
+            },
+            "core_7_pass_2": {
+              "layer_idx": 13,
+              "core_idx": 7,
+              "pass_idx": 2,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.447449,
+                0.138882,
+                0.137921,
+                0.132568,
+                0.143179
+              ],
+              "alpha_std": [
+                0.00129,
+                0.000262,
+                0.002557,
+                0.00068,
+                0.000707
+              ],
+              "entropy": 1.453376
+            },
+            "core_8_pass_1": {
+              "layer_idx": 14,
+              "core_idx": 8,
+              "pass_idx": 1,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.644995,
+                0.183068,
+                0.171937
+              ],
+              "alpha_std": [
+                0.002212,
+                0.0031,
+                0.001094
+              ],
+              "entropy": 0.896353
+            },
+            "core_8_pass_2": {
+              "layer_idx": 14,
+              "core_idx": 8,
+              "pass_idx": 2,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.470988,
+                0.135618,
+                0.134421,
+                0.125481,
+                0.133492
+              ],
+              "alpha_std": [
+                0.001434,
+                0.000216,
+                0.002534,
+                0.000662,
+                0.00057
+              ],
+              "entropy": 1.424558
+            },
+            "core_9_pass_1": {
+              "layer_idx": 15,
+              "core_idx": 9,
+              "pass_idx": 1,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.618038,
+                0.190299,
+                0.191663
+              ],
+              "alpha_std": [
+                0.001683,
+                0.002769,
+                0.001312
+              ],
+              "entropy": 0.929743
+            },
+            "core_9_pass_2": {
+              "layer_idx": 15,
+              "core_idx": 9,
+              "pass_idx": 2,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.440003,
+                0.137224,
+                0.142942,
+                0.136317,
+                0.143513
+              ],
+              "alpha_std": [
+                0.001065,
+                0.000262,
+                0.002373,
+                0.000808,
+                0.000671
+              ],
+              "entropy": 1.462075
+            },
+            "core_10_pass_1": {
+              "layer_idx": 16,
+              "core_idx": 10,
+              "pass_idx": 1,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.583823,
+                0.196835,
+                0.219342
+              ],
+              "alpha_std": [
+                0.001277,
+                0.002792,
+                0.001725
+              ],
+              "entropy": 0.966863
+            },
+            "core_10_pass_2": {
+              "layer_idx": 16,
+              "core_idx": 10,
+              "pass_idx": 2,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.410947,
+                0.141094,
+                0.144674,
+                0.153878,
+                0.149406
+              ],
+              "alpha_std": [
+                0.000911,
+                0.000246,
+                0.002459,
+                0.001104,
+                0.00077
+              ],
+              "entropy": 1.493458
+            },
+            "core_11_pass_1": {
+              "layer_idx": 17,
+              "core_idx": 11,
+              "pass_idx": 1,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.612225,
+                0.180324,
+                0.207451
+              ],
+              "alpha_std": [
+                0.001722,
+                0.002884,
+                0.002097
+              ],
+              "entropy": 0.935542
+            },
+            "core_11_pass_2": {
+              "layer_idx": 17,
+              "core_idx": 11,
+              "pass_idx": 2,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.435105,
+                0.132388,
+                0.137206,
+                0.147288,
+                0.148013
+              ],
+              "alpha_std": [
+                0.001367,
+                0.000325,
+                0.002682,
+                0.001386,
+                0.000948
+              ],
+              "entropy": 1.467144
+            },
+            "core_12_pass_1": {
+              "layer_idx": 18,
+              "core_idx": 12,
+              "pass_idx": 1,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.626025,
+                0.169094,
+                0.204881
+              ],
+              "alpha_std": [
+                0.001644,
+                0.002905,
+                0.001734
+              ],
+              "entropy": 0.918508
+            },
+            "core_12_pass_2": {
+              "layer_idx": 18,
+              "core_idx": 12,
+              "pass_idx": 2,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.448652,
+                0.124152,
+                0.137635,
+                0.146645,
+                0.142916
+              ],
+              "alpha_std": [
+                0.001409,
+                0.000236,
+                0.002808,
+                0.001278,
+                0.000771
+              ],
+              "entropy": 1.451085
+            },
+            "core_13_pass_1": {
+              "layer_idx": 19,
+              "core_idx": 13,
+              "pass_idx": 1,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.70252,
+                0.158016,
+                0.139464
+              ],
+              "alpha_std": [
+                0.00354,
+                0.002726,
+                0.00154
+              ],
+              "entropy": 0.814291
+            },
+            "core_13_pass_2": {
+              "layer_idx": 19,
+              "core_idx": 13,
+              "pass_idx": 2,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.516497,
+                0.121251,
+                0.133953,
+                0.103381,
+                0.124918
+              ],
+              "alpha_std": [
+                0.00316,
+                0.000284,
+                0.002371,
+                0.000721,
+                0.001234
+              ],
+              "entropy": 1.360759
+            },
+            "core_14_pass_1": {
+              "layer_idx": 20,
+              "core_idx": 14,
+              "pass_idx": 1,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.701169,
+                0.16009,
+                0.13874
+              ],
+              "alpha_std": [
+                0.003622,
+                0.002644,
+                0.001523
+              ],
+              "entropy": 0.816201
+            },
+            "core_14_pass_2": {
+              "layer_idx": 20,
+              "core_idx": 14,
+              "pass_idx": 2,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.514267,
+                0.120882,
+                0.136293,
+                0.102641,
+                0.125916
+              ],
+              "alpha_std": [
+                0.003364,
+                0.000253,
+                0.002365,
+                0.000742,
+                0.001267
+              ],
+              "entropy": 1.363575
+            },
+            "core_15_pass_1": {
+              "layer_idx": 21,
+              "core_idx": 15,
+              "pass_idx": 1,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.676696,
+                0.175138,
+                0.148166
+              ],
+              "alpha_std": [
+                0.001785,
+                0.001151,
+                0.001264
+              ],
+              "entropy": 0.852295
+            },
+            "core_15_pass_2": {
+              "layer_idx": 21,
+              "core_idx": 15,
+              "pass_idx": 2,
+              "n_tokens": 54467,
+              "alpha_mean": [
+                0.492113,
+                0.129298,
+                0.135771,
+                0.108912,
+                0.133906
+              ],
+              "alpha_std": [
+                0.001811,
+                0.00021,
+                0.001059,
+                0.000703,
+                0.001026
+              ],
+              "entropy": 1.395235
+            }
+          }
+        }
+      }
+    }
+  },
+  "math500_arms": {
+    "base": {
+      "accuracy": 0.47,
+      "n_correct": 94,
+      "n_total": 200,
+      "truncated_rate": 0.065,
+      "loop_killed_rate": 0.0,
+      "median_tokens": 460.0,
+      "mean_tokens": 577.2,
+      "per_domain": {
+        "algebra": 0.6024,
+        "advanced_algebra": 0.3443,
+        "discrete_geom": 0.4107
+      },
+      "per_level": {
+        "L1": 0.8333,
+        "L2": 0.6944,
+        "L3": 0.5122,
+        "L4": 0.4118,
+        "L5": 0.2222
+      },
+      "teacher_solved_subset_acc": 0.5772,
+      "teacher_gap_recovered": 0.0
+    },
+    "teacher": {
+      "accuracy": 0.745,
+      "n_correct": 149,
+      "n_total": 200,
+      "truncated_rate": 0.11,
+      "loop_killed_rate": 0.0,
+      "median_tokens": 491.0,
+      "mean_tokens": 684.8,
+      "per_domain": {
+        "algebra": 0.8554,
+        "advanced_algebra": 0.5574,
+        "discrete_geom": 0.7857
+      },
+      "per_level": {
+        "L1": 0.8889,
+        "L2": 0.8611,
+        "L3": 0.9268,
+        "L4": 0.7059,
+        "L5": 0.5185
+      },
+      "teacher_solved_subset_acc": 1.0,
+      "teacher_gap_recovered": null
+    },
+    "lora_1x_routed": {
+      "accuracy": 0.455,
+      "n_correct": 91,
+      "n_total": 200,
+      "truncated_rate": 0.165,
+      "loop_killed_rate": 0.0,
+      "median_tokens": 568.0,
+      "mean_tokens": 743.1,
+      "per_domain": {
+        "algebra": 0.6145,
+        "advanced_algebra": 0.2295,
+        "discrete_geom": 0.4643
+      },
+      "per_level": {
+        "L1": 0.7778,
+        "L2": 0.75,
+        "L3": 0.4634,
+        "L4": 0.4118,
+        "L5": 0.1852
+      },
+      "teacher_solved_subset_acc": 0.5839,
+      "teacher_gap_recovered": -0.0545
+    },
+    "loopres_T2_routed": {
+      "accuracy": 0.5,
+      "n_correct": 100,
+      "n_total": 200,
+      "truncated_rate": 0.135,
+      "loop_killed_rate": 0.0,
+      "median_tokens": 539.0,
+      "mean_tokens": 730.2,
+      "per_domain": {
+        "algebra": 0.6747,
+        "advanced_algebra": 0.2623,
+        "discrete_geom": 0.5
+      },
+      "per_level": {
+        "L1": 0.8333,
+        "L2": 0.7222,
+        "L3": 0.6098,
+        "L4": 0.451,
+        "L5": 0.2037
+      },
+      "teacher_solved_subset_acc": 0.6443,
+      "teacher_gap_recovered": 0.1091
+    },
+    "loopres_T3_routed": {
+      "accuracy": 0.465,
+      "n_correct": 93,
+      "n_total": 200,
+      "truncated_rate": 0.16,
+      "loop_killed_rate": 0.0,
+      "median_tokens": 538.0,
+      "mean_tokens": 731.8,
+      "per_domain": {
+        "algebra": 0.6265,
+        "advanced_algebra": 0.2459,
+        "discrete_geom": 0.4643
+      },
+      "per_level": {
+        "L1": 0.8333,
+        "L2": 0.6389,
+        "L3": 0.5854,
+        "L4": 0.451,
+        "L5": 0.1481
+      },
+      "teacher_solved_subset_acc": 0.5973,
+      "teacher_gap_recovered": -0.0182
+    }
+  },
+  "mmlu_arms": {
+    "base": {
+      "all_400": {
+        "n_total": 200,
+        "n_correct": 53,
+        "accuracy": 0.265,
+        "mean_abcd_prob_mass": 0.6847,
+        "router_fire_rate": 0.0,
+        "router_fired_count": 0
+      },
+      "non_math": {
+        "n_total": 184,
+        "n_correct": 48,
+        "accuracy": 0.2609,
+        "mean_abcd_prob_mass": 0.743,
+        "router_fire_rate": 0.0,
+        "router_fired_count": 0
+      },
+      "router_fire_rate": 0.0,
+      "accuracy": 0.265,
+      "n_correct": 53,
+      "n_total": 200
+    },
+    "lora_1x_routed": {
+      "all_400": {
+        "n_total": 200,
+        "n_correct": 53,
+        "accuracy": 0.265,
+        "mean_abcd_prob_mass": 0.6846,
+        "router_fire_rate": 0.01,
+        "router_fired_count": 2,
+        "delta_vs_base": 0.0,
+        "ci95_vs_base": [
+          0.0,
+          0.0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "exact_pred_match_vs_base": 1.0,
+        "mean_choice_kl": 0.000363,
+        "paired_vs_base": {
+          "n": 200,
+          "acc_a": 0.265,
+          "acc_b": 0.265,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "both_correct": 53,
+          "net": 0
+        }
+      },
+      "non_math": {
+        "n_total": 184,
+        "n_correct": 48,
+        "accuracy": 0.2609,
+        "mean_abcd_prob_mass": 0.743,
+        "router_fire_rate": 0.0,
+        "router_fired_count": 0,
+        "delta_vs_base": 0.0,
+        "ci95_vs_base": [
+          0.0,
+          0.0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "exact_pred_match_vs_base": 1.0,
+        "mean_choice_kl": 0.0,
+        "paired_vs_base": {
+          "n": 184,
+          "acc_a": 0.2609,
+          "acc_b": 0.2609,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "both_correct": 48,
+          "net": 0
+        }
+      },
+      "router_fire_rate": 0.01,
+      "accuracy": 0.265,
+      "n_correct": 53,
+      "n_total": 200,
+      "delta_vs_base": 0.0,
+      "mean_choice_kl": 0.000363,
+      "exact_pred_match_vs_base": 1.0,
+      "paired_vs_base": {
+        "n": 200,
+        "acc_a": 0.265,
+        "acc_b": 0.265,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "both_correct": 53,
+        "net": 0
+      }
+    },
+    "loopres_T2_routed": {
+      "all_400": {
+        "n_total": 200,
+        "n_correct": 53,
+        "accuracy": 0.265,
+        "mean_abcd_prob_mass": 0.6846,
+        "router_fire_rate": 0.01,
+        "router_fired_count": 2,
+        "delta_vs_base": 0.0,
+        "ci95_vs_base": [
+          0.0,
+          0.0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "exact_pred_match_vs_base": 1.0,
+        "mean_choice_kl": 0.000367,
+        "paired_vs_base": {
+          "n": 200,
+          "acc_a": 0.265,
+          "acc_b": 0.265,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "both_correct": 53,
+          "net": 0
+        }
+      },
+      "non_math": {
+        "n_total": 184,
+        "n_correct": 48,
+        "accuracy": 0.2609,
+        "mean_abcd_prob_mass": 0.743,
+        "router_fire_rate": 0.0,
+        "router_fired_count": 0,
+        "delta_vs_base": 0.0,
+        "ci95_vs_base": [
+          0.0,
+          0.0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "exact_pred_match_vs_base": 1.0,
+        "mean_choice_kl": 0.0,
+        "paired_vs_base": {
+          "n": 184,
+          "acc_a": 0.2609,
+          "acc_b": 0.2609,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "both_correct": 48,
+          "net": 0
+        }
+      },
+      "router_fire_rate": 0.01,
+      "accuracy": 0.265,
+      "n_correct": 53,
+      "n_total": 200,
+      "delta_vs_base": 0.0,
+      "mean_choice_kl": 0.000367,
+      "exact_pred_match_vs_base": 1.0,
+      "paired_vs_base": {
+        "n": 200,
+        "acc_a": 0.265,
+        "acc_b": 0.265,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "both_correct": 53,
+        "net": 0
+      }
+    },
+    "loopres_T3_routed": {
+      "all_400": {
+        "n_total": 200,
+        "n_correct": 53,
+        "accuracy": 0.265,
+        "mean_abcd_prob_mass": 0.6846,
+        "router_fire_rate": 0.01,
+        "router_fired_count": 2,
+        "delta_vs_base": 0.0,
+        "ci95_vs_base": [
+          0.0,
+          0.0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "exact_pred_match_vs_base": 1.0,
+        "mean_choice_kl": 0.000383,
+        "paired_vs_base": {
+          "n": 200,
+          "acc_a": 0.265,
+          "acc_b": 0.265,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "both_correct": 53,
+          "net": 0
+        }
+      },
+      "non_math": {
+        "n_total": 184,
+        "n_correct": 48,
+        "accuracy": 0.2609,
+        "mean_abcd_prob_mass": 0.743,
+        "router_fire_rate": 0.0,
+        "router_fired_count": 0,
+        "delta_vs_base": 0.0,
+        "ci95_vs_base": [
+          0.0,
+          0.0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "exact_pred_match_vs_base": 1.0,
+        "mean_choice_kl": 0.0,
+        "paired_vs_base": {
+          "n": 184,
+          "acc_a": 0.2609,
+          "acc_b": 0.2609,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "both_correct": 48,
+          "net": 0
+        }
+      },
+      "router_fire_rate": 0.01,
+      "accuracy": 0.265,
+      "n_correct": 53,
+      "n_total": 200,
+      "delta_vs_base": 0.0,
+      "mean_choice_kl": 0.000383,
+      "exact_pred_match_vs_base": 1.0,
+      "paired_vs_base": {
+        "n": 200,
+        "acc_a": 0.265,
+        "acc_b": 0.265,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "both_correct": 53,
+        "net": 0
+      }
+    }
+  },
+  "paired_math500": {
+    "lora_1x_vs_base": {
+      "n": 200,
+      "acc_a": 0.455,
+      "acc_b": 0.47,
+      "diff": -0.015,
+      "ci95": [
+        -0.08,
+        0.045
+      ],
+      "wins": 19,
+      "losses": 22,
+      "both_correct": 72,
+      "net": -3
+    },
+    "loopres_T2_routed_vs_base": {
+      "n": 200,
+      "acc_a": 0.5,
+      "acc_b": 0.47,
+      "diff": 0.03,
+      "ci95": [
+        -0.04,
+        0.1
+      ],
+      "wins": 29,
+      "losses": 23,
+      "both_correct": 71,
+      "net": 6
+    },
+    "loopres_T2_routed_vs_lora_1x": {
+      "n": 200,
+      "acc_a": 0.5,
+      "acc_b": 0.455,
+      "diff": 0.045,
+      "ci95": [
+        -0.005,
+        0.095
+      ],
+      "wins": 18,
+      "losses": 9,
+      "both_correct": 82,
+      "net": 9
+    },
+    "loopres_T2_vs_base": {
+      "n": 200,
+      "acc_a": 0.5,
+      "acc_b": 0.47,
+      "diff": 0.03,
+      "ci95": [
+        -0.04,
+        0.1
+      ],
+      "wins": 29,
+      "losses": 23,
+      "both_correct": 71,
+      "net": 6
+    },
+    "loopres_T2_vs_lora_1x": {
+      "n": 200,
+      "acc_a": 0.5,
+      "acc_b": 0.455,
+      "diff": 0.045,
+      "ci95": [
+        -0.005,
+        0.095
+      ],
+      "wins": 18,
+      "losses": 9,
+      "both_correct": 82,
+      "net": 9
+    },
+    "loopres_T3_vs_base": {
+      "n": 200,
+      "acc_a": 0.465,
+      "acc_b": 0.47,
+      "diff": -0.005,
+      "ci95": [
+        -0.07,
+        0.06
+      ],
+      "wins": 23,
+      "losses": 24,
+      "both_correct": 70,
+      "net": -1
+    },
+    "loopres_T3_vs_lora_1x": {
+      "n": 200,
+      "acc_a": 0.465,
+      "acc_b": 0.455,
+      "diff": 0.01,
+      "ci95": [
+        -0.05,
+        0.065
+      ],
+      "wins": 18,
+      "losses": 16,
+      "both_correct": 75,
+      "net": 2
+    },
+    "loopres_T3_vs_T2": {
+      "n": 200,
+      "acc_a": 0.465,
+      "acc_b": 0.5,
+      "diff": -0.035,
+      "ci95": [
+        -0.09,
+        0.015
+      ],
+      "wins": 11,
+      "losses": 18,
+      "both_correct": 82,
+      "net": -7
+    }
+  },
+  "best_routed_arm_name": "loopres_T2_routed"
+}

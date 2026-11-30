@@ -1,0 +1,117 @@
+{
+  "status": "pilot_only",
+  "teacher_model": "Qwen/Qwen3.5-4B",
+  "student_model": "Qwen/Qwen3.5-0.8B",
+  "dtype": "torch.bfloat16",
+  "backend": "vllm",
+  "n_math_train": 300,
+  "n_math_test": 200,
+  "pilot_n": 40,
+  "max_new_tokens_nothink": 2048,
+  "max_new_tokens_think": 16384,
+  "timing_s": {
+    "phase0_pilot_s": 1531.09,
+    "total_s": 1541.95
+  },
+  "pilot_report": {
+    "pilot_n": 40,
+    "max_new_tokens_think": 16384,
+    "teacher_nothink_acc": 0.65,
+    "teacher_think_acc": 0.725,
+    "think_minus_nothink": 0.075,
+    "closed_think_rate": 0.75,
+    "truncated_rate": 0.25,
+    "loop_killed_rate": 0.0,
+    "think_only_solved_n": 6,
+    "nothink_only_solved_n": 3,
+    "both_solved_n": 23,
+    "mean_think_tokens": 8111.9,
+    "median_think_tokens": 6206.5,
+    "mean_answer_tokens": 547.4,
+    "correct_total_tokens_p50": 4473.0,
+    "correct_total_tokens_p90": 13108.0,
+    "correct_total_tokens_p95": 13618.0,
+    "budget_curve": {
+      "1024": {
+        "acc": 0.0,
+        "n_correct": 0,
+        "closed_rate": 0.0
+      },
+      "2048": {
+        "acc": 0.075,
+        "n_correct": 3,
+        "closed_rate": 0.075
+      },
+      "4096": {
+        "acc": 0.325,
+        "n_correct": 13,
+        "closed_rate": 0.35
+      },
+      "6144": {
+        "acc": 0.425,
+        "n_correct": 17,
+        "closed_rate": 0.45
+      },
+      "8192": {
+        "acc": 0.525,
+        "n_correct": 21,
+        "closed_rate": 0.55
+      },
+      "10240": {
+        "acc": 0.575,
+        "n_correct": 23,
+        "closed_rate": 0.6
+      },
+      "12288": {
+        "acc": 0.575,
+        "n_correct": 23,
+        "closed_rate": 0.6
+      },
+      "16384": {
+        "acc": 0.725,
+        "n_correct": 29,
+        "closed_rate": 0.75
+      }
+    },
+    "recommended_max_tokens_think": 16384,
+    "per_level": {
+      "1": {
+        "n": 4,
+        "nothink_acc": 0.75,
+        "think_acc": 0.75,
+        "think_minus_nothink": 0.0,
+        "closed_rate": 0.75
+      },
+      "2": {
+        "n": 7,
+        "nothink_acc": 0.8571,
+        "think_acc": 0.8571,
+        "think_minus_nothink": 0.0,
+        "closed_rate": 0.8571
+      },
+      "3": {
+        "n": 8,
+        "nothink_acc": 0.75,
+        "think_acc": 0.75,
+        "think_minus_nothink": 0.0,
+        "closed_rate": 0.75
+      },
+      "4": {
+        "n": 10,
+        "nothink_acc": 0.4,
+        "think_acc": 0.8,
+        "think_minus_nothink": 0.4,
+        "closed_rate": 0.9
+      },
+      "5": {
+        "n": 11,
+        "nothink_acc": 0.6364,
+        "think_acc": 0.5455,
+        "think_minus_nothink": -0.0909,
+        "closed_rate": 0.5455
+      }
+    },
+    "gate_reasons": [],
+    "gate_passed": true
+  }
+}

@@ -1,0 +1,185 @@
+{
+ "settings": "capture_compact defaults: resid int8, head int8, group 64, hadamard 64",
+ "seqs": [
+  {
+   "prompt_tokens": 61,
+   "gen_tokens": 700,
+   "loop_onset": null,
+   "regions": {
+    "prompt": {
+     "tokens": 60,
+     "C1_attn_write_rel_err_median": 0.00724,
+     "C1_attn_write_rel_err_p99": 0.01264,
+     "C1_mlp_write_rel_err_median": 0.02063,
+     "C1_mlp_write_rel_err_p99": 0.04312,
+     "C2_err_vs_residual_p99": 0.00992,
+     "C3_share_absdiff_p99": 0.00176,
+     "C3_share_absdiff_max": 0.00482
+    },
+    "reasoning": {
+     "tokens": 700,
+     "C1_attn_write_rel_err_median": 0.00766,
+     "C1_attn_write_rel_err_p99": 0.01374,
+     "C1_mlp_write_rel_err_median": 0.01956,
+     "C1_mlp_write_rel_err_p99": 0.03702,
+     "C2_err_vs_residual_p99": 0.01021,
+     "C3_share_absdiff_p99": 0.00188,
+     "C3_share_absdiff_max": 0.00776
+    }
+   },
+   "worst_writers_median_rel_err": [
+    [
+     "M20",
+     0.0288
+    ],
+    [
+     "M21",
+     0.0287
+    ],
+    [
+     "M19",
+     0.0251
+    ],
+    [
+     "M22",
+     0.0242
+    ],
+    [
+     "M17",
+     0.0241
+    ]
+   ],
+   "C3_mean_matrix_corr": 1.0,
+   "C4_local_err_spearman_trace_vs_fp32": 1.0,
+   "C4_local_err_max_rel_diff": 0.0003,
+   "C3_overall_share_absdiff_p99": 0.00187
+  },
+  {
+   "prompt_tokens": 114,
+   "gen_tokens": 700,
+   "loop_onset": 614,
+   "regions": {
+    "prompt": {
+     "tokens": 113,
+     "C1_attn_write_rel_err_median": 0.0072,
+     "C1_attn_write_rel_err_p99": 0.01298,
+     "C1_mlp_write_rel_err_median": 0.02168,
+     "C1_mlp_write_rel_err_p99": 0.04406,
+     "C2_err_vs_residual_p99": 0.00984,
+     "C3_share_absdiff_p99": 0.00173,
+     "C3_share_absdiff_max": 0.0054
+    },
+    "reasoning": {
+     "tokens": 614,
+     "C1_attn_write_rel_err_median": 0.00764,
+     "C1_attn_write_rel_err_p99": 0.01421,
+     "C1_mlp_write_rel_err_median": 0.0211,
+     "C1_mlp_write_rel_err_p99": 0.04185,
+     "C2_err_vs_residual_p99": 0.01018,
+     "C3_share_absdiff_p99": 0.00189,
+     "C3_share_absdiff_max": 0.00617
+    },
+    "loop": {
+     "tokens": 86,
+     "C1_attn_write_rel_err_median": 0.00768,
+     "C1_attn_write_rel_err_p99": 0.01374,
+     "C1_mlp_write_rel_err_median": 0.02196,
+     "C1_mlp_write_rel_err_p99": 0.04412,
+     "C2_err_vs_residual_p99": 0.01021,
+     "C3_share_absdiff_p99": 0.00198,
+     "C3_share_absdiff_max": 0.00569
+    }
+   },
+   "worst_writers_median_rel_err": [
+    [
+     "M20",
+     0.035
+    ],
+    [
+     "M21",
+     0.0347
+    ],
+    [
+     "M17",
+     0.0285
+    ],
+    [
+     "M19",
+     0.0283
+    ],
+    [
+     "M16",
+     0.0258
+    ]
+   ],
+   "C3_mean_matrix_corr": 1.0,
+   "C4_local_err_spearman_trace_vs_fp32": 1.0,
+   "C4_local_err_max_rel_diff": 0.0006,
+   "C3_overall_share_absdiff_p99": 0.00188
+  },
+  {
+   "prompt_tokens": 75,
+   "gen_tokens": 700,
+   "loop_onset": 603,
+   "regions": {
+    "prompt": {
+     "tokens": 74,
+     "C1_attn_write_rel_err_median": 0.00722,
+     "C1_attn_write_rel_err_p99": 0.01334,
+     "C1_mlp_write_rel_err_median": 0.02136,
+     "C1_mlp_write_rel_err_p99": 0.04369,
+     "C2_err_vs_residual_p99": 0.00988,
+     "C3_share_absdiff_p99": 0.00172,
+     "C3_share_absdiff_max": 0.00419
+    },
+    "reasoning": {
+     "tokens": 603,
+     "C1_attn_write_rel_err_median": 0.00769,
+     "C1_attn_write_rel_err_p99": 0.0144,
+     "C1_mlp_write_rel_err_median": 0.02141,
+     "C1_mlp_write_rel_err_p99": 0.04294,
+     "C2_err_vs_residual_p99": 0.0102,
+     "C3_share_absdiff_p99": 0.0019,
+     "C3_share_absdiff_max": 0.00686
+    },
+    "loop": {
+     "tokens": 97,
+     "C1_attn_write_rel_err_median": 0.00789,
+     "C1_attn_write_rel_err_p99": 0.01354,
+     "C1_mlp_write_rel_err_median": 0.02247,
+     "C1_mlp_write_rel_err_p99": 0.04752,
+     "C2_err_vs_residual_p99": 0.00991,
+     "C3_share_absdiff_p99": 0.00207,
+     "C3_share_absdiff_max": 0.00697
+    }
+   },
+   "worst_writers_median_rel_err": [
+    [
+     "M20",
+     0.0356
+    ],
+    [
+     "M21",
+     0.0351
+    ],
+    [
+     "M19",
+     0.0283
+    ],
+    [
+     "M17",
+     0.0281
+    ],
+    [
+     "M18",
+     0.027
+    ]
+   ],
+   "C3_mean_matrix_corr": 1.0,
+   "C4_local_err_spearman_trace_vs_fp32": 1.0,
+   "C4_local_err_max_rel_diff": 0.0006,
+   "C3_overall_share_absdiff_p99": 0.00191
+  }
+ ],
+ "seconds": 368.7
+}

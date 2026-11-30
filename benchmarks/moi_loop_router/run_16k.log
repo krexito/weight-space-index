@@ -1,0 +1,6 @@
+W1116 12:12:05.367000 23996 site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 11140.90it/s]
+p50c payload: {15: (1024, 64), 19: (1024, 64)} 131072 deltas
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297054 > 262144). Running this sequence through the model will result in indexing errors
+    step 128: alloc 1.84 GB, reserved 3.22 GB -> 2.25 GB, rows still writing 24

@@ -1,0 +1,278 @@
+{
+ "model": "models/qwen35-0.8b-full",
+ "base_nll": {
+  "gsm8k_test": 1.3916,
+  "wikitext": 2.7225
+ },
+ "spearman_vs_damage_all_pairs": {
+  "wsi_attn": 0.55,
+  "wsi_all": 0.521,
+  "cos_skip": 0.603,
+  "rel_norm": 0.518
+ },
+ "spearman_vs_damage_middle_pairs": {
+  "wsi_attn": 0.316,
+  "wsi_all": 0.243,
+  "cos_skip": 0.654,
+  "rel_norm": 0.539
+ },
+ "least_damaging_pairs": [
+  [
+   "12|13",
+   0.0196
+  ],
+  [
+   "8|9",
+   0.0238
+  ],
+  [
+   "9|10",
+   0.0255
+  ],
+  [
+   "19|20",
+   0.0406
+  ],
+  [
+   "16|17",
+   0.0408
+  ],
+  [
+   "11|12",
+   0.0426
+  ]
+ ],
+ "pairs": [
+  {
+   "pair": "0|1",
+   "dnll_gsm8k_test": 2.1903,
+   "dnll_wikitext": 1.9052,
+   "dnll_mean": 2.0478,
+   "wsi_attn": 0.9848,
+   "wsi_all": 1.5924,
+   "cos_skip": 0.9152,
+   "rel_norm": 1.8957
+  },
+  {
+   "pair": "1|2",
+   "dnll_gsm8k_test": 0.096,
+   "dnll_wikitext": 0.2079,
+   "dnll_mean": 0.152,
+   "wsi_attn": 0.3688,
+   "wsi_all": 0.6098,
+   "cos_skip": 0.1768,
+   "rel_norm": 0.7336
+  },
+  {
+   "pair": "2|3",
+   "dnll_gsm8k_test": 0.2454,
+   "dnll_wikitext": 0.2381,
+   "dnll_mean": 0.2418,
+   "wsi_attn": 0.4508,
+   "wsi_all": 0.7574,
+   "cos_skip": 0.1971,
+   "rel_norm": 0.6671
+  },
+  {
+   "pair": "3|4",
+   "dnll_gsm8k_test": 0.0692,
+   "dnll_wikitext": 0.1562,
+   "dnll_mean": 0.1127,
+   "wsi_attn": 0.1073,
+   "wsi_all": 0.2605,
+   "cos_skip": 0.1868,
+   "rel_norm": 0.6366
+  },
+  {
+   "pair": "4|5",
+   "dnll_gsm8k_test": 0.061,
+   "dnll_wikitext": 0.0992,
+   "dnll_mean": 0.0801,
+   "wsi_attn": 0.145,
+   "wsi_all": 0.3544,
+   "cos_skip": 0.1708,
+   "rel_norm": 0.5929
+  },
+  {
+   "pair": "5|6",
+   "dnll_gsm8k_test": 0.071,
+   "dnll_wikitext": 0.0621,
+   "dnll_mean": 0.0665,
+   "wsi_attn": 0.183,
+   "wsi_all": 0.405,
+   "cos_skip": 0.1436,
+   "rel_norm": 0.5404
+  },
+  {
+   "pair": "6|7",
+   "dnll_gsm8k_test": 0.1083,
+   "dnll_wikitext": 0.1339,
+   "dnll_mean": 0.1211,
+   "wsi_attn": 0.3577,
+   "wsi_all": 0.4807,
+   "cos_skip": 0.1411,
+   "rel_norm": 0.5773
+  },
+  {
+   "pair": "7|8",
+   "dnll_gsm8k_test": 0.0816,
+   "dnll_wikitext": 0.0526,
+   "dnll_mean": 0.0671,
+   "wsi_attn": 0.078,
+   "wsi_all": 0.1893,
+   "cos_skip": 0.1343,
+   "rel_norm": 0.5087
+  },
+  {
+   "pair": "8|9",
+   "dnll_gsm8k_test": 0.0446,
+   "dnll_wikitext": 0.0031,
+   "dnll_mean": 0.0238,
+   "wsi_attn": 0.062,
+   "wsi_all": 0.1669,
+   "cos_skip": 0.0937,
+   "rel_norm": 0.4256
+  },
+  {
+   "pair": "9|10",
+   "dnll_gsm8k_test": 0.0478,
+   "dnll_wikitext": 0.0032,
+   "dnll_mean": 0.0255,
+   "wsi_attn": 0.0965,
+   "wsi_all": 0.2294,
+   "cos_skip": 0.0821,
+   "rel_norm": 0.4196
+  },
+  {
+   "pair": "10|11",
+   "dnll_gsm8k_test": 0.1927,
+   "dnll_wikitext": 0.165,
+   "dnll_mean": 0.1789,
+   "wsi_attn": 0.2159,
+   "wsi_all": 0.3364,
+   "cos_skip": 0.1017,
+   "rel_norm": 0.4513
+  },
+  {
+   "pair": "11|12",
+   "dnll_gsm8k_test": 0.0325,
+   "dnll_wikitext": 0.0526,
+   "dnll_mean": 0.0426,
+   "wsi_attn": 0.2158,
+   "wsi_all": 0.3999,
+   "cos_skip": 0.1205,
+   "rel_norm": 0.5131
+  },
+  {
+   "pair": "12|13",
+   "dnll_gsm8k_test": 0.0062,
+   "dnll_wikitext": 0.033,
+   "dnll_mean": 0.0196,
+   "wsi_attn": 0.1583,
+   "wsi_all": 0.272,
+   "cos_skip": 0.0893,
+   "rel_norm": 0.4534
+  },
+  {
+   "pair": "13|14",
+   "dnll_gsm8k_test": 0.0633,
+   "dnll_wikitext": 0.0384,
+   "dnll_mean": 0.0508,
+   "wsi_attn": 0.1932,
+   "wsi_all": 0.3554,
+   "cos_skip": 0.1018,
+   "rel_norm": 0.5076
+  },
+  {
+   "pair": "14|15",
+   "dnll_gsm8k_test": 0.1578,
+   "dnll_wikitext": 0.1926,
+   "dnll_mean": 0.1752,
+   "wsi_attn": 0.2276,
+   "wsi_all": 0.2994,
+   "cos_skip": 0.1408,
+   "rel_norm": 0.6144
+  },
+  {
+   "pair": "15|16",
+   "dnll_gsm8k_test": 0.0268,
+   "dnll_wikitext": 0.092,
+   "dnll_mean": 0.0594,
+   "wsi_attn": 0.3916,
+   "wsi_all": 0.723,
+   "cos_skip": 0.1751,
+   "rel_norm": 0.7165
+  },
+  {
+   "pair": "16|17",
+   "dnll_gsm8k_test": 0.0264,
+   "dnll_wikitext": 0.0553,
+   "dnll_mean": 0.0408,
+   "wsi_attn": 0.1557,
+   "wsi_all": 0.2943,
+   "cos_skip": 0.0936,
+   "rel_norm": 0.4913
+  },
+  {
+   "pair": "17|18",
+   "dnll_gsm8k_test": 0.0269,
+   "dnll_wikitext": 0.0592,
+   "dnll_mean": 0.0431,
+   "wsi_attn": 0.1758,
+   "wsi_all": 0.3298,
+   "cos_skip": 0.0731,
+   "rel_norm": 0.4185
+  },
+  {
+   "pair": "18|19",
+   "dnll_gsm8k_test": 0.0096,
+   "dnll_wikitext": 0.0773,
+   "dnll_mean": 0.0434,
+   "wsi_attn": 0.1527,
+   "wsi_all": 0.2044,
+   "cos_skip": 0.0784,
+   "rel_norm": 0.4522
+  },
+  {
+   "pair": "19|20",
+   "dnll_gsm8k_test": 0.0227,
+   "dnll_wikitext": 0.0584,
+   "dnll_mean": 0.0406,
+   "wsi_attn": 0.3165,
+   "wsi_all": 0.581,
+   "cos_skip": 0.0961,
+   "rel_norm": 0.5117
+  },
+  {
+   "pair": "20|21",
+   "dnll_gsm8k_test": 0.0224,
+   "dnll_wikitext": 0.0666,
+   "dnll_mean": 0.0445,
+   "wsi_attn": 0.1679,
+   "wsi_all": 0.3446,
+   "cos_skip": 0.0562,
+   "rel_norm": 0.3859
+  },
+  {
+   "pair": "21|22",
+   "dnll_gsm8k_test": 0.026,
+   "dnll_wikitext": 0.0686,
+   "dnll_mean": 0.0473,
+   "wsi_attn": 0.1459,
+   "wsi_all": 0.2589,
+   "cos_skip": 0.0506,
+   "rel_norm": 0.3733
+  },
+  {
+   "pair": "22|23",
+   "dnll_gsm8k_test": 0.3537,
+   "dnll_wikitext": 0.4364,
+   "dnll_mean": 0.3951,
+   "wsi_attn": 0.2806,
+   "wsi_all": 0.5775,
+   "cos_skip": 0.0846,
+   "rel_norm": 0.4251
+  }
+ ],
+ "seconds": 156.2
+}

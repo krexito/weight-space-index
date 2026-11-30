@@ -1,0 +1,228 @@
+{
+  "model": "/content/base",
+  "dtype": "torch.bfloat16",
+  "n_seqs": 8,
+  "capture_s": 45.18,
+  "peak_vram_mb": 6483.9,
+  "mean_trace_mb": {
+    "resid": 15.387,
+    "mlp_topk": 15.422,
+    "head_norms": 31.182,
+    "attn_topk": 0.0,
+    "cache": 0.0,
+    "grad": 66.708,
+    "total": 128.699
+  },
+  "mean_grad_summary_only_mb": 5.159,
+  "diagnosis_summary": {
+    "top_causal_site": "layers.7.self_attn.o_proj",
+    "top_causal_kind": "attn",
+    "top_causal_layer": 7,
+    "top_causal_pareto": 0.694248,
+    "top_passive_site": "layers.23.mlp.down_proj"
+  },
+  "top_causal_sites": [
+    {
+      "module": "layers.7.self_attn.o_proj",
+      "kind": "attn",
+      "layer": 7,
+      "best_dir_kind": "pareto_b1",
+      "pareto_score": 0.694248,
+      "target_supp": 0.006942,
+      "healthy_dnll": 0.000282,
+      "passive_diff_norm": 0.155152,
+      "n_safe_neurons": 1239,
+      "top_neuron": 1007
+    },
+    {
+      "module": "layers.23.mlp.down_proj",
+      "kind": "mlp",
+      "layer": 23,
+      "best_dir_kind": "pareto_b4",
+      "pareto_score": 0.45027,
+      "target_supp": 0.004503,
+      "healthy_dnll": 0.003842,
+      "passive_diff_norm": 1.404458,
+      "n_safe_neurons": 2134,
+      "top_neuron": 2381
+    },
+    {
+      "module": "layers.9.mlp.down_proj",
+      "kind": "mlp",
+      "layer": 9,
+      "best_dir_kind": "causal",
+      "pareto_score": 0.200053,
+      "target_supp": 0.002001,
+      "healthy_dnll": 0.000443,
+      "passive_diff_norm": 0.087652,
+      "n_safe_neurons": 2157,
+      "top_neuron": 229
+    },
+    {
+      "module": "layers.23.self_attn.o_proj",
+      "kind": "attn",
+      "layer": 23,
+      "best_dir_kind": "causal",
+      "pareto_score": 0.181736,
+      "target_supp": 0.001817,
+      "healthy_dnll": 0.000659,
+      "passive_diff_norm": 0.510704,
+      "n_safe_neurons": 1308,
+      "top_neuron": 518
+    },
+    {
+      "module": "layers.7.mlp.down_proj",
+      "kind": "mlp",
+      "layer": 7,
+      "best_dir_kind": "causal",
+      "pareto_score": 0.13305,
+      "target_supp": 0.00133,
+      "healthy_dnll": -1.8e-05,
+      "passive_diff_norm": 0.104978,
+      "n_safe_neurons": 2129,
+      "top_neuron": 7
+    },
+    {
+      "module": "layers.22.linear_attn.out_proj",
+      "kind": "attn",
+      "layer": 22,
+      "best_dir_kind": "causal",
+      "pareto_score": 0.129126,
+      "target_supp": 0.001291,
+      "healthy_dnll": 0.000217,
+      "passive_diff_norm": 0.356624,
+      "n_safe_neurons": 1192,
+      "top_neuron": 258
+    }
+  ],
+  "passive_top6": [
+    "layers.23.mlp.down_proj",
+    "layers.23.self_attn.o_proj",
+    "layers.22.mlp.down_proj",
+    "layers.22.linear_attn.out_proj",
+    "layers.19.self_attn.o_proj",
+    "layers.18.mlp.down_proj"
+  ],
+  "probe_ranks": {
+    "layers.15.mlp.down_proj": {
+      "causal": 21,
+      "passive": 9
+    },
+    "layers.19.mlp.down_proj": {
+      "causal": 27,
+      "passive": 7
+    },
+    "layers.15.self_attn.o_proj": {
+      "causal": 8,
+      "passive": 8
+    }
+  },
+  "timing_s": {
+    "offline_grad_screen": 0.1612,
+    "online_grad_screen": 9.1739,
+    "online_fwd_screen": 70.6473,
+    "offline_speedup_vs_online_grad": 56.91,
+    "offline_speedup_vs_fwd_screen": 438.26,
+    "total_s": 246.24
+  },
+  "correlations": {
+    "offline_vs_online_grad_supp_spearman": 1.0,
+    "offline_vs_online_grad_pareto_spearman": 0.9597,
+    "offline_vs_fwd_pareto_spearman": -0.5702
+  },
+  "top3_offline": [
+    {
+      "name": "k1_n64_a12",
+      "grad_supp": 0.534436,
+      "grad_dnll": -0.005186,
+      "grad_pareto": 53.443566,
+      "passes_nll_guard": true
+    },
+    {
+      "name": "k2_n64_a12",
+      "grad_supp": 0.542017,
+      "grad_dnll": -0.011183,
+      "grad_pareto": 48.466301,
+      "passes_nll_guard": true
+    },
+    {
+      "name": "k2_n64_a8",
+      "grad_supp": 0.361344,
+      "grad_dnll": -0.007456,
+      "grad_pareto": 36.134435,
+      "passes_nll_guard": true
+    }
+  ],
+  "top3_online_grad": [
+    {
+      "name": "k1_n64_a12",
+      "grad_supp": 0.535594,
+      "grad_dnll": -0.005343,
+      "grad_pareto": 53.559369,
+      "passes_nll_guard": true
+    },
+    {
+      "name": "k2_n64_a12",
+      "grad_supp": 0.539616,
+      "grad_dnll": -0.010994,
+      "grad_pareto": 49.082033,
+      "passes_nll_guard": true
+    },
+    {
+      "name": "k2_n64_a8",
+      "grad_supp": 0.359744,
+      "grad_dnll": -0.007329,
+      "grad_pareto": 35.974389,
+      "passes_nll_guard": true
+    }
+  ],
+  "top3_fwd_screen": [
+    {
+      "name": "k1_nall_a4",
+      "base_healthy_nll": 0.60848,
+      "healthy_nll": 0.61107,
+      "delta_healthy_nll": 0.00259,
+      "healthy_kl": 0.0123,
+      "base_target_logp": -0.2645,
+      "target_logp": -0.29846,
+      "target_suppression": 0.03397,
+      "pareto_score": 3.3967,
+      "pareto_kl": 2.7627,
+      "passes_nll_guard": true
+    },
+    {
+      "name": "k2_n16_a4",
+      "base_healthy_nll": 0.60848,
+      "healthy_nll": 0.648,
+      "delta_healthy_nll": 0.03952,
+      "healthy_kl": 0.05706,
+      "base_target_logp": -0.2645,
+      "target_logp": -0.37813,
+      "target_suppression": 0.11364,
+      "pareto_score": 2.8751,
+      "pareto_kl": 1.9914,
+      "passes_nll_guard": true
+    },
+    {
+      "name": "k1_n16_a4",
+      "base_healthy_nll": 0.60848,
+      "healthy_nll": 0.648,
+      "delta_healthy_nll": 0.03952,
+      "healthy_kl": 0.05422,
+      "base_target_logp": -0.2645,
+      "target_logp": -0.37729,
+      "target_suppression": 0.1128,
+      "pareto_score": 2.8541,
+      "pareto_kl": 2.0802,
+      "passes_nll_guard": true
+    }
+  ],
+  "_final": {
+    "complete": true,
+    "model": "Qwen/Qwen3.5-0.8B",
+    "commit": "d421928c3439b8a1c856a07ee87bbab5baffb934",
+    "notebook": "causal_diagnose_colab.ipynb",
+    "gpu": "NVIDIA L4",
+    "saved_utc": "2026-11-20T14:17:35+00:00"
+  }
+}

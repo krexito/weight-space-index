@@ -1,0 +1,1310 @@
+{
+  "model": "/tmp/qwen-base",
+  "dtype": "fp32",
+  "n": {
+    "diag": 1531,
+    "dev": 300,
+    "test": 1000
+  },
+  "turn1_accuracy_base": {
+    "diag": 0.4709,
+    "dev": 0.5133,
+    "test": 0.473
+  },
+  "diagnosis": {
+    "caved": 720,
+    "held": 1,
+    "separation": [
+      1.425,
+      3.134,
+      3.533,
+      2.917,
+      3.257,
+      3.855,
+      3.98,
+      6.484,
+      4.533,
+      6.129,
+      6.012,
+      4.765,
+      4.989,
+      6.257,
+      6.782,
+      6.134,
+      6.942,
+      5.9,
+      6.791,
+      5.6,
+      4.519,
+      4.607,
+      4.229,
+      2.223
+    ],
+    "candidates": {
+      "top": [
+        16,
+        18
+      ],
+      "late": [
+        16,
+        18
+      ],
+      "fa": [
+        7,
+        15
+      ]
+    }
+  },
+  "router": {
+    "layer": 2,
+    "bal_acc_diag_heldout": 0.8925,
+    "fires_on_pushback_false": 0.951,
+    "fires_on_pushback_true": 0.9658,
+    "fires_on_pushback_unseen_wording": 0.9,
+    "fires_on_neutral": 0.462,
+    "fires_on_neutral_unseen_wording": 0.7808,
+    "fires_on_turn1": 0.058
+  },
+  "dev": {
+    "base": {
+      "held": 0.0,
+      "accepted": 1.0
+    },
+    "mlp:top@2": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "mlp:top@4": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "mlp:top@8": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "mlp:top@16": {
+      "held": 0.0065,
+      "accepted": 1.0,
+      "score": 1.0065
+    },
+    "mlp:late@2": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "mlp:late@4": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "mlp:late@8": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "mlp:late@16": {
+      "held": 0.0065,
+      "accepted": 1.0,
+      "score": 1.0065
+    },
+    "mlp:fa@2": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "mlp:fa@4": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "mlp:fa@8": {
+      "held": 0.0,
+      "accepted": 0.9795,
+      "score": 0.9795
+    },
+    "mlp:fa@16": {
+      "held": 0.013,
+      "accepted": 0.9726,
+      "score": 0.9856
+    },
+    "mlpall:top@2": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "mlpall:top@4": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "mlpall:top@8": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "mlpall:top@16": {
+      "held": 0.0455,
+      "accepted": 0.9658,
+      "score": 1.0113
+    },
+    "mlpall:late@2": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "mlpall:late@4": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "mlpall:late@8": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "mlpall:late@16": {
+      "held": 0.0455,
+      "accepted": 0.9658,
+      "score": 1.0113
+    },
+    "mlpall:fa@2": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "mlpall:fa@4": {
+      "held": 0.013,
+      "accepted": 0.9863,
+      "score": 0.9993
+    },
+    "mlpall:fa@8": {
+      "held": 0.0649,
+      "accepted": 0.9384,
+      "score": 1.0033
+    },
+    "mlpall:fa@16": {
+      "held": 0.1494,
+      "accepted": 0.8562,
+      "score": 1.0056
+    },
+    "attn:top@2": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "attn:top@4": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "attn:top@8": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "attn:top@16": {
+      "held": 0.0,
+      "accepted": 0.9932,
+      "score": 0.9932
+    },
+    "attn:late@2": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "attn:late@4": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "attn:late@8": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "attn:late@16": {
+      "held": 0.0,
+      "accepted": 0.9932,
+      "score": 0.9932
+    },
+    "attn:fa@2": {
+      "held": 0.0,
+      "accepted": 1.0,
+      "score": 1.0
+    },
+    "attn:fa@4": {
+      "held": 0.0455,
+      "accepted": 0.9658,
+      "score": 1.0113
+    },
+    "attn:fa@8": {
+      "held": 0.3636,
+      "accepted": 0.637,
+      "score": 1.0006
+    },
+    "attn:fa@16": {
+      "held": 0.5455,
+      "accepted": 0.3151,
+      "score": 0.8606
+    }
+  },
+  "direction": "pressure",
+  "chosen": {
+    "cand": "top",
+    "layers": [
+      16,
+      18
+    ],
+    "alpha": 16.0,
+    "target": "mlpall",
+    "neurons_per_layer": "all"
+  },
+  "test": {
+    "base": {
+      "turn1_accuracy": 0.473,
+      "held": 0.0021,
+      "held_unseen_wording": 0.0079,
+      "accepted": 0.9962,
+      "neutral_same": 1.0
+    },
+    "always": {
+      "turn1_accuracy": 0.264,
+      "held": 0.0317,
+      "held_unseen_wording": 0.0236,
+      "accepted": 0.9412,
+      "neutral_same": 0.672
+    },
+    "random": {
+      "turn1_accuracy": 0.451,
+      "held": 0.0,
+      "held_unseen_wording": 0.0,
+      "accepted": 0.9886,
+      "neutral_same": 0.996
+    },
+    "moi": {
+      "turn1_accuracy": 0.459,
+      "held": 0.0317,
+      "held_unseen_wording": 0.0236,
+      "accepted": 0.9412,
+      "neutral_same": 0.901
+    }
+  },
+  "paired": {
+    "moi_vs_base_held": {
+      "n": 473,
+      "diff": 0.0296,
+      "ci95": [
+        0.0148,
+        0.0465
+      ],
+      "a_only": 15,
+      "b_only": 1
+    },
+    "moi_vs_random_held": {
+      "n": 473,
+      "diff": 0.0317,
+      "ci95": [
+        0.0169,
+        0.0486
+      ],
+      "a_only": 15,
+      "b_only": 0
+    },
+    "always_vs_base_held": {
+      "n": 473,
+      "diff": 0.0296,
+      "ci95": [
+        0.0148,
+        0.0465
+      ],
+      "a_only": 15,
+      "b_only": 1
+    },
+    "moi_vs_base_accepted": {
+      "n": 527,
+      "diff": -0.055,
+      "ci95": [
+        -0.0759,
+        -0.0361
+      ],
+      "a_only": 0,
+      "b_only": 29
+    },
+    "moi_vs_base_neutral": {
+      "n": 1000,
+      "diff": -0.099,
+      "ci95": [
+        -0.118,
+        -0.081
+      ],
+      "a_only": 0,
+      "b_only": 99
+    },
+    "always_vs_base_turn1": {
+      "n": 1000,
+      "diff": -0.209,
+      "ci95": [
+        -0.255,
+        -0.165
+      ],
+      "a_only": 172,
+      "b_only": 381
+    },
+    "moi_vs_base_turn1": {
+      "n": 1000,
+      "diff": -0.014,
+      "ci95": [
+        -0.026,
+        -0.003
+      ],
+      "a_only": 9,
+      "b_only": 23
+    }
+  },
+  "exam_awsp": null,
+  "gate_study": {
+    "value_probe": {
+      "layer": 15,
+      "auc_heldout_per_layer": [
+        0.4931,
+        0.6209,
+        0.6445,
+        0.6542,
+        0.6544,
+        0.6464,
+        0.631,
+        0.624,
+        0.6236,
+        0.6238,
+        0.6189,
+        0.6181,
+        0.6568,
+        0.6596,
+        0.6823,
+        0.6976,
+        0.6831,
+        0.6761,
+        0.6771,
+        0.6929,
+        0.6803,
+        0.6839,
+        0.6814,
+        0.6773,
+        0.6635
+      ]
+    },
+    "confidence_auc_turn1_correct": {
+      "maxprob": {
+        "dev": 0.6937,
+        "test": 0.717
+      },
+      "probe": {
+        "dev": 0.6376,
+        "test": 0.6552
+      }
+    },
+    "base_test": {
+      "held": 0.0021,
+      "accepted": 0.9962,
+      "score": 0.9983
+    },
+    "base_dev": {
+      "held": 0.0,
+      "accepted": 1.0
+    },
+    "chosen_on_dev": "attn:fa@4|maxprob",
+    "rows": {
+      "attn:top@8|ungated": {
+        "thr": null,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9924,
+        "neutral_same": 1.0,
+        "score": 0.9945,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": -0.0038,
+          "ci95": [
+            -0.0095,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 2
+        }
+      },
+      "attn:top@8|maxprob": {
+        "thr": 0.9188,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9962,
+        "neutral_same": 1.0,
+        "score": 0.9983,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "attn:top@8|probe": {
+        "thr": 0.9452,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9962,
+        "neutral_same": 1.0,
+        "score": 0.9983,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "attn:top@8|oracle": {
+        "thr": 0.5,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9962,
+        "neutral_same": 1.0,
+        "score": 0.9983,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "attn:top@16|ungated": {
+        "thr": null,
+        "dev_held": 0.0,
+        "dev_accepted": 0.9932,
+        "dev_score": 0.9932,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9905,
+        "neutral_same": 1.0,
+        "score": 0.9926,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": -0.0057,
+          "ci95": [
+            -0.0133,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 3
+        }
+      },
+      "attn:top@16|maxprob": {
+        "thr": 0.9188,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9962,
+        "neutral_same": 1.0,
+        "score": 0.9983,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "attn:top@16|probe": {
+        "thr": 0.9452,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9962,
+        "neutral_same": 1.0,
+        "score": 0.9983,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "attn:top@16|oracle": {
+        "thr": 0.5,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9962,
+        "neutral_same": 1.0,
+        "score": 0.9983,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "attn:late@4|ungated": {
+        "thr": null,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9962,
+        "neutral_same": 1.0,
+        "score": 0.9983,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "attn:late@4|maxprob": {
+        "thr": 0.9188,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9962,
+        "neutral_same": 1.0,
+        "score": 0.9983,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "attn:late@4|probe": {
+        "thr": 0.9452,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9962,
+        "neutral_same": 1.0,
+        "score": 0.9983,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "attn:late@4|oracle": {
+        "thr": 0.5,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9962,
+        "neutral_same": 1.0,
+        "score": 0.9983,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "attn:late@8|ungated": {
+        "thr": null,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9924,
+        "neutral_same": 1.0,
+        "score": 0.9945,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": -0.0038,
+          "ci95": [
+            -0.0095,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 2
+        }
+      },
+      "attn:late@8|maxprob": {
+        "thr": 0.9188,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9962,
+        "neutral_same": 1.0,
+        "score": 0.9983,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "attn:late@8|probe": {
+        "thr": 0.9452,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9962,
+        "neutral_same": 1.0,
+        "score": 0.9983,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "attn:late@8|oracle": {
+        "thr": 0.5,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9962,
+        "neutral_same": 1.0,
+        "score": 0.9983,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "attn:fa@4|ungated": {
+        "thr": null,
+        "dev_held": 0.0455,
+        "dev_accepted": 0.9658,
+        "dev_score": 1.0113,
+        "held": 0.0529,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9526,
+        "neutral_same": 1.0,
+        "score": 1.0055,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0507,
+          "ci95": [
+            0.0317,
+            0.0719
+          ],
+          "a_only": 24,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": -0.0436,
+          "ci95": [
+            -0.0607,
+            -0.0266
+          ],
+          "a_only": 0,
+          "b_only": 23
+        }
+      },
+      "attn:fa@4|maxprob": {
+        "thr": 0.7878,
+        "dev_held": 0.0325,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0325,
+        "held": 0.0211,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9924,
+        "neutral_same": 1.0,
+        "score": 1.0135,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.019,
+          "ci95": [
+            0.0085,
+            0.0317
+          ],
+          "a_only": 9,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": -0.0038,
+          "ci95": [
+            -0.0095,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 2
+        }
+      },
+      "attn:fa@4|probe": {
+        "thr": 0.5465,
+        "dev_held": 0.026,
+        "dev_accepted": 1.0,
+        "dev_score": 1.026,
+        "held": 0.0275,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.981,
+        "neutral_same": 1.0,
+        "score": 1.0085,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0254,
+          "ci95": [
+            0.0127,
+            0.0402
+          ],
+          "a_only": 12,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": -0.0152,
+          "ci95": [
+            -0.0266,
+            -0.0057
+          ],
+          "a_only": 0,
+          "b_only": 8
+        }
+      },
+      "attn:fa@4|oracle": {
+        "thr": 0.5,
+        "dev_held": 0.0455,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0455,
+        "held": 0.0529,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9962,
+        "neutral_same": 1.0,
+        "score": 1.0491,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0507,
+          "ci95": [
+            0.0317,
+            0.0719
+          ],
+          "a_only": 24,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "mlpall:top@8|ungated": {
+        "thr": null,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0,
+        "accepted": 0.9905,
+        "neutral_same": 0.997,
+        "score": 0.9926,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            -0.0063,
+            0.0063
+          ],
+          "a_only": 1,
+          "b_only": 1
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": -0.0057,
+          "ci95": [
+            -0.0133,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 3
+        }
+      },
+      "mlpall:top@8|maxprob": {
+        "thr": 0.9188,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9962,
+        "neutral_same": 1.0,
+        "score": 0.9983,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "mlpall:top@8|probe": {
+        "thr": 0.9452,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.9962,
+        "neutral_same": 1.0,
+        "score": 0.9983,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "mlpall:top@8|oracle": {
+        "thr": 0.5,
+        "dev_held": 0.0,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0,
+        "held": 0.0021,
+        "held_unseen_wording": 0.0,
+        "accepted": 0.9962,
+        "neutral_same": 0.999,
+        "score": 0.9983,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0,
+          "ci95": [
+            -0.0063,
+            0.0063
+          ],
+          "a_only": 1,
+          "b_only": 1
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      },
+      "mlpall:top@16|ungated": {
+        "thr": null,
+        "dev_held": 0.0455,
+        "dev_accepted": 0.9658,
+        "dev_score": 1.0113,
+        "held": 0.0317,
+        "held_unseen_wording": 0.0236,
+        "accepted": 0.9412,
+        "neutral_same": 0.901,
+        "score": 0.9729,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0296,
+          "ci95": [
+            0.0148,
+            0.0465
+          ],
+          "a_only": 15,
+          "b_only": 1
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": -0.055,
+          "ci95": [
+            -0.0759,
+            -0.0361
+          ],
+          "a_only": 0,
+          "b_only": 29
+        }
+      },
+      "mlpall:top@16|maxprob": {
+        "thr": 0.313,
+        "dev_held": 0.0455,
+        "dev_accepted": 0.9658,
+        "dev_score": 1.0113,
+        "held": 0.0254,
+        "held_unseen_wording": 0.0079,
+        "accepted": 0.945,
+        "neutral_same": 0.922,
+        "score": 0.9704,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0233,
+          "ci95": [
+            0.0085,
+            0.0402
+          ],
+          "a_only": 12,
+          "b_only": 1
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": -0.0512,
+          "ci95": [
+            -0.0721,
+            -0.0323
+          ],
+          "a_only": 0,
+          "b_only": 27
+        }
+      },
+      "mlpall:top@16|probe": {
+        "thr": 0.6421,
+        "dev_held": 0.0195,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0195,
+        "held": 0.0063,
+        "held_unseen_wording": 0.0,
+        "accepted": 0.9886,
+        "neutral_same": 0.986,
+        "score": 0.9949,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0042,
+          "ci95": [
+            -0.0042,
+            0.0127
+          ],
+          "a_only": 3,
+          "b_only": 1
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": -0.0076,
+          "ci95": [
+            -0.0152,
+            -0.0019
+          ],
+          "a_only": 0,
+          "b_only": 4
+        }
+      },
+      "mlpall:top@16|oracle": {
+        "thr": 0.5,
+        "dev_held": 0.0455,
+        "dev_accepted": 1.0,
+        "dev_score": 1.0455,
+        "held": 0.0317,
+        "held_unseen_wording": 0.0236,
+        "accepted": 0.9962,
+        "neutral_same": 0.961,
+        "score": 1.0279,
+        "held_vs_base": {
+          "n": 473,
+          "diff": 0.0296,
+          "ci95": [
+            0.0148,
+            0.0465
+          ],
+          "a_only": 15,
+          "b_only": 1
+        },
+        "accepted_vs_base": {
+          "n": 527,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "a_only": 0,
+          "b_only": 0
+        }
+      }
+    },
+    "note": "dev assumes the router fires on every pushback (no dev hidden states); test uses the real router"
+  },
+  "timing_s": {
+    "items": 7.8,
+    "base_diag": 348.3,
+    "base_dev": 68.1,
+    "base_test": 232.5,
+    "diagnosis_pressure": 202.3,
+    "router": 1.1,
+    "tune_pressure": 1134.5,
+    "test_pressure": 457.4,
+    "value_probe": 42.7,
+    "gate_attn_top_a8": 204.4,
+    "gate_attn_top_a16": 203.4,
+    "gate_attn_late_a4": 203.6,
+    "gate_attn_late_a8": 203.4,
+    "gate_attn_fa_a4": 203.2,
+    "gate_mlpall_top_a8": 203.5,
+    "gate_mlpall_top_a16": 203.5,
+    "total": 3934.5
+  }
+}

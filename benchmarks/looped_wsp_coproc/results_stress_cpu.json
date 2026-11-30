@@ -1,0 +1,557 @@
+{
+  "repo_dir": "work\\LoopedWSP",
+  "elapsed_s": 105.44,
+  "dataset_sizes": {
+    "maze_9x9": 10,
+    "hanoi_3_to_6": 4,
+    "graph_10node": 15
+  },
+  "maze_size_1k_note": "maze_size_1k (928 params, 136 NNZ) hardcodes 30x30 newline stride & R=1415 loops (~70s/instance on CPU); stress sweep uses size-agnostic maze (19,936 params), hanoi (427,654 total / 3,686 NNZ), and graph (6,966 params).",
+  "precision_cliff": {
+    "fp64": {
+      "maze": {
+        "accuracy": 1.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "hanoi": {
+        "accuracy": 1.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "graph": {
+        "accuracy": 1.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "mean_accuracy": 1.0
+    },
+    "fp32": {
+      "maze": {
+        "accuracy": 1.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "hanoi": {
+        "accuracy": 1.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "graph": {
+        "accuracy": 1.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "mean_accuracy": 1.0
+    },
+    "fp16": {
+      "maze": {
+        "accuracy": 1.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "hanoi": {
+        "accuracy": 0.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "graph": {
+        "accuracy": 0.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "mean_accuracy": 0.3333
+    },
+    "bf16_weights_only": {
+      "maze": {
+        "accuracy": 1.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "hanoi": {
+        "accuracy": 1.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "graph": {
+        "accuracy": 0.6667,
+        "fixed_point_2R_survival": 1.0
+      },
+      "mean_accuracy": 0.8889
+    },
+    "bf16_acts_only": {
+      "maze": {
+        "accuracy": 1.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "hanoi": {
+        "accuracy": 0.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "graph": {
+        "accuracy": 0.6,
+        "fixed_point_2R_survival": 1.0
+      },
+      "mean_accuracy": 0.5333
+    },
+    "bf16_both": {
+      "maze": {
+        "accuracy": 1.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "hanoi": {
+        "accuracy": 0.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "graph": {
+        "accuracy": 0.6667,
+        "fixed_point_2R_survival": 1.0
+      },
+      "mean_accuracy": 0.5556
+    }
+  },
+  "gaussian_noise_cliff": {
+    "init_only": [
+      {
+        "sigma": 0.0,
+        "maze": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": 1.0
+        },
+        "hanoi": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": 1.0
+        },
+        "graph": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": 1.0
+        },
+        "mean_accuracy": 1.0
+      },
+      {
+        "sigma": 0.0001,
+        "maze": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": null
+        },
+        "hanoi": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": null
+        },
+        "graph": {
+          "accuracy": 0.2667,
+          "fixed_point_2R_survival": null
+        },
+        "mean_accuracy": 0.7556
+      },
+      {
+        "sigma": 0.001,
+        "maze": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": 1.0
+        },
+        "hanoi": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": 1.0
+        },
+        "graph": {
+          "accuracy": 0.2,
+          "fixed_point_2R_survival": 1.0
+        },
+        "mean_accuracy": 0.7333
+      },
+      {
+        "sigma": 0.003,
+        "maze": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": null
+        },
+        "hanoi": {
+          "accuracy": 0.75,
+          "fixed_point_2R_survival": null
+        },
+        "graph": {
+          "accuracy": 0.0667,
+          "fixed_point_2R_survival": null
+        },
+        "mean_accuracy": 0.6056
+      },
+      {
+        "sigma": 0.01,
+        "maze": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": 1.0
+        },
+        "hanoi": {
+          "accuracy": 0.25,
+          "fixed_point_2R_survival": 0.3333
+        },
+        "graph": {
+          "accuracy": 0.0667,
+          "fixed_point_2R_survival": 1.0
+        },
+        "mean_accuracy": 0.4389
+      },
+      {
+        "sigma": 0.03,
+        "maze": {
+          "accuracy": 0.0,
+          "fixed_point_2R_survival": null
+        },
+        "hanoi": {
+          "accuracy": 0.0,
+          "fixed_point_2R_survival": null
+        },
+        "graph": {
+          "accuracy": 0.0,
+          "fixed_point_2R_survival": null
+        },
+        "mean_accuracy": 0.0
+      },
+      {
+        "sigma": 0.1,
+        "maze": {
+          "accuracy": 0.0,
+          "fixed_point_2R_survival": 0.9
+        },
+        "hanoi": {
+          "accuracy": 0.0,
+          "fixed_point_2R_survival": 0.0
+        },
+        "graph": {
+          "accuracy": 0.0667,
+          "fixed_point_2R_survival": 0.8667
+        },
+        "mean_accuracy": 0.0222
+      }
+    ],
+    "per_loop": [
+      {
+        "sigma": 0.0,
+        "maze": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": 1.0
+        },
+        "hanoi": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": 1.0
+        },
+        "graph": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": 1.0
+        },
+        "mean_accuracy": 1.0
+      },
+      {
+        "sigma": 0.0001,
+        "maze": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": null
+        },
+        "hanoi": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": null
+        },
+        "graph": {
+          "accuracy": 0.2,
+          "fixed_point_2R_survival": null
+        },
+        "mean_accuracy": 0.7333
+      },
+      {
+        "sigma": 0.001,
+        "maze": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": 0.6
+        },
+        "hanoi": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": 1.0
+        },
+        "graph": {
+          "accuracy": 0.1333,
+          "fixed_point_2R_survival": 0.2667
+        },
+        "mean_accuracy": 0.7111
+      },
+      {
+        "sigma": 0.003,
+        "maze": {
+          "accuracy": 0.0,
+          "fixed_point_2R_survival": null
+        },
+        "hanoi": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": null
+        },
+        "graph": {
+          "accuracy": 0.0,
+          "fixed_point_2R_survival": null
+        },
+        "mean_accuracy": 0.3333
+      },
+      {
+        "sigma": 0.01,
+        "maze": {
+          "accuracy": 0.0,
+          "fixed_point_2R_survival": 0.0
+        },
+        "hanoi": {
+          "accuracy": 1.0,
+          "fixed_point_2R_survival": 0.0
+        },
+        "graph": {
+          "accuracy": 0.0667,
+          "fixed_point_2R_survival": 0.5333
+        },
+        "mean_accuracy": 0.3556
+      },
+      {
+        "sigma": 0.03,
+        "maze": {
+          "accuracy": 0.0,
+          "fixed_point_2R_survival": null
+        },
+        "hanoi": {
+          "accuracy": 0.75,
+          "fixed_point_2R_survival": null
+        },
+        "graph": {
+          "accuracy": 0.0667,
+          "fixed_point_2R_survival": null
+        },
+        "mean_accuracy": 0.2722
+      },
+      {
+        "sigma": 0.1,
+        "maze": {
+          "accuracy": 0.0,
+          "fixed_point_2R_survival": 1.0
+        },
+        "hanoi": {
+          "accuracy": 0.0,
+          "fixed_point_2R_survival": 0.0
+        },
+        "graph": {
+          "accuracy": 0.0667,
+          "fixed_point_2R_survival": 0.7333
+        },
+        "mean_accuracy": 0.0222
+      }
+    ]
+  },
+  "rmsnorm_injection": {
+    "none": {
+      "maze": {
+        "accuracy": 1.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "hanoi": {
+        "accuracy": 1.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "graph": {
+        "accuracy": 1.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "mean_accuracy": 1.0
+    },
+    "pre_block": {
+      "maze": {
+        "accuracy": 0.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "hanoi": {
+        "accuracy": 0.0,
+        "fixed_point_2R_survival": 0.0
+      },
+      "graph": {
+        "accuracy": 0.6667,
+        "fixed_point_2R_survival": 1.0
+      },
+      "mean_accuracy": 0.2222
+    },
+    "post_block": {
+      "maze": {
+        "accuracy": 0.0,
+        "fixed_point_2R_survival": 1.0
+      },
+      "hanoi": {
+        "accuracy": 0.0,
+        "fixed_point_2R_survival": 0.0
+      },
+      "graph": {
+        "accuracy": 0.6667,
+        "fixed_point_2R_survival": 1.0
+      },
+      "mean_accuracy": 0.2222
+    }
+  },
+  "linear_projection_interface_D1024": [
+    {
+      "eta": 0.0,
+      "D": 1024,
+      "maze": {
+        "accuracy": 1.0,
+        "rmse": 0.0,
+        "snr_db": 202.74
+      },
+      "hanoi": {
+        "accuracy": 0.5,
+        "rmse": 0.01607,
+        "snr_db": 8.65
+      },
+      "graph": {
+        "accuracy": 1.0,
+        "rmse": 0.0,
+        "snr_db": 237.84
+      },
+      "mean_accuracy": 0.8333,
+      "mean_rmse": 0.00536,
+      "mean_snr_db": 149.74
+    },
+    {
+      "eta": 0.01,
+      "D": 1024,
+      "maze": {
+        "accuracy": 0.9,
+        "rmse": 0.00565,
+        "snr_db": 64.33
+      },
+      "hanoi": {
+        "accuracy": 0.5,
+        "rmse": 0.01621,
+        "snr_db": 8.58
+      },
+      "graph": {
+        "accuracy": 0.0,
+        "rmse": 0.00795,
+        "snr_db": 96.52
+      },
+      "mean_accuracy": 0.4667,
+      "mean_rmse": 0.00994,
+      "mean_snr_db": 56.47
+    },
+    {
+      "eta": 0.05,
+      "D": 1024,
+      "maze": {
+        "accuracy": 0.0,
+        "rmse": 0.0281,
+        "snr_db": 50.39
+      },
+      "hanoi": {
+        "accuracy": 0.5,
+        "rmse": 0.01841,
+        "snr_db": 7.47
+      },
+      "graph": {
+        "accuracy": 0.0,
+        "rmse": 0.03933,
+        "snr_db": 82.63
+      },
+      "mean_accuracy": 0.1667,
+      "mean_rmse": 0.02861,
+      "mean_snr_db": 46.83
+    },
+    {
+      "eta": 0.1,
+      "D": 1024,
+      "maze": {
+        "accuracy": 0.0,
+        "rmse": 0.05338,
+        "snr_db": 44.82
+      },
+      "hanoi": {
+        "accuracy": 0.0,
+        "rmse": 0.02392,
+        "snr_db": 5.2
+      },
+      "graph": {
+        "accuracy": 0.2667,
+        "rmse": 0.07787,
+        "snr_db": 76.7
+      },
+      "mean_accuracy": 0.0889,
+      "mean_rmse": 0.05172,
+      "mean_snr_db": 42.24
+    },
+    {
+      "eta": 0.25,
+      "D": 1024,
+      "maze": {
+        "accuracy": 0.0,
+        "rmse": 0.11684,
+        "snr_db": 38.01
+      },
+      "hanoi": {
+        "accuracy": 0.0,
+        "rmse": 0.04126,
+        "snr_db": 0.46
+      },
+      "graph": {
+        "accuracy": 0.3333,
+        "rmse": 0.18146,
+        "snr_db": 69.35
+      },
+      "mean_accuracy": 0.1111,
+      "mean_rmse": 0.11318,
+      "mean_snr_db": 35.94
+    },
+    {
+      "eta": 0.5,
+      "D": 1024,
+      "maze": {
+        "accuracy": 0.0,
+        "rmse": 0.21072,
+        "snr_db": 32.89
+      },
+      "hanoi": {
+        "accuracy": 0.0,
+        "rmse": 0.0529,
+        "snr_db": -1.7
+      },
+      "graph": {
+        "accuracy": 0.2667,
+        "rmse": 0.34693,
+        "snr_db": 63.72
+      },
+      "mean_accuracy": 0.0889,
+      "mean_rmse": 0.20352,
+      "mean_snr_db": 31.64
+    },
+    {
+      "eta": 1.0,
+      "D": 1024,
+      "maze": {
+        "accuracy": 0.0,
+        "rmse": 0.35956,
+        "snr_db": 28.25
+      },
+      "hanoi": {
+        "accuracy": 0.0,
+        "rmse": 0.05386,
+        "snr_db": -1.85
+      },
+      "graph": {
+        "accuracy": 0.5333,
+        "rmse": 0.61381,
+        "snr_db": 58.77
+      },
+      "mean_accuracy": 0.1778,
+      "mean_rmse": 0.34241,
+      "mean_snr_db": 28.39
+    },
+    {
+      "eta": 2.0,
+      "D": 1024,
+      "maze": {
+        "accuracy": 0.0,
+        "rmse": 0.6132,
+        "snr_db": 23.61
+      },
+      "hanoi": {
+        "accuracy": 0.0,
+        "rmse": 0.05963,
+        "snr_db": -2.74
+      },
+      "graph": {
+        "accuracy": 0.4667,
+        "rmse": 1.2109,
+        "snr_db": 52.86
+      },
+      "mean_accuracy": 0.1556,
+      "mean_rmse": 0.62791,
+      "mean_snr_db": 24.58
+    }
+  ]
+}

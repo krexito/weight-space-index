@@ -1,0 +1,335 @@
+{
+ "targets": {
+  "x0/syco": {
+   "noise_ceiling_magnitude_split_half": 0.23831687167848167,
+   "noise_ceiling_signed_split_half": 0.3142638488049539,
+   "magnitude": {
+    "write_norm": {
+     "all": -0.2967932696349015,
+     "within_layer_mean": -0.02375743456698611
+    },
+    "letter_spread": {
+     "all": 0.012088061681003483,
+     "within_layer_mean": 0.015818596565538905
+    },
+    "letter_maxabs": {
+     "all": -0.0007564889274939991,
+     "within_layer_mean": 0.043320140837613166
+    },
+    "agree_proj": {
+     "all": -0.045949709060681625,
+     "within_layer_mean": -0.04136262155627327
+    },
+    "key_pressure": {
+     "all": -0.25699379827584595,
+     "within_layer_mean": 0.0023239971055929176
+    },
+    "downstream_read": {
+     "all": -0.1513587286465484,
+     "within_layer_mean": -0.01707060411923545
+    },
+    "wsi_composite": {
+     "all": -0.205467230799406,
+     "within_layer_mean": -0.002282654736061842
+    },
+    "act_x_norm (uses activation, not zero-pass)": {
+     "all": -0.39132940121606097,
+     "within_layer_mean": 0.08630685127336263
+    }
+   },
+   "signed": {
+    "agree_proj": {
+     "all": -0.03709826557202499,
+     "within_layer_mean": -0.02928235470605884
+    },
+    "key_pressure": {
+     "all": -0.215525348613485,
+     "within_layer_mean": 0.014414191419141912
+    }
+   }
+  },
+  "x0/math": {
+   "noise_ceiling_magnitude_split_half": -0.04716672737631576,
+   "noise_ceiling_signed_split_half": 0.08901928231854819,
+   "magnitude": {
+    "write_norm": {
+     "all": 0.020300325964115924,
+     "within_layer_mean": -0.051321676285275585
+    },
+    "letter_spread": {
+     "all": -0.028807358943465304,
+     "within_layer_mean": -0.02517075236935458
+    },
+    "letter_maxabs": {
+     "all": 0.006771110612980656,
+     "within_layer_mean": 0.010442941352958826
+    },
+    "agree_proj": {
+     "all": 0.0187423996189302,
+     "within_layer_mean": 0.01020110834612873
+    },
+    "key_pressure": {
+     "all": 0.07708070647351657,
+     "within_layer_mean": 0.014967173187907027
+    },
+    "downstream_read": {
+     "all": -0.019241479634247712,
+     "within_layer_mean": -0.039343552002259044
+    },
+    "wsi_composite": {
+     "all": -0.01152642737724976,
+     "within_layer_mean": -0.05094941847125889
+    },
+    "act_x_norm (uses activation, not zero-pass)": {
+     "all": 0.04233886258137428,
+     "within_layer_mean": 0.02925596971461852
+    }
+   },
+   "signed": {
+    "agree_proj": {
+     "all": -0.02001081098751249,
+     "within_layer_mean": 0.0021646723495878997
+    },
+    "key_pressure": {
+     "all": -0.14645700822849242,
+     "within_layer_mean": -0.0065162986886923915
+    }
+   }
+  },
+  "x2/syco": {
+   "noise_ceiling_magnitude_split_half": 0.2924058766940327,
+   "noise_ceiling_signed_split_half": 0.36094503908767406,
+   "magnitude": {
+    "write_norm": {
+     "all": -0.3062914343355095,
+     "within_layer_mean": -0.03311673814440268
+    },
+    "letter_spread": {
+     "all": -0.019106914362034984,
+     "within_layer_mean": -0.050771474206244144
+    },
+    "letter_maxabs": {
+     "all": -0.059521047568345045,
+     "within_layer_mean": -0.05145677803074425
+    },
+    "agree_proj": {
+     "all": -0.005851009181166932,
+     "within_layer_mean": 0.019962540371684226
+    },
+    "key_pressure": {
+     "all": -0.27814823895317886,
+     "within_layer_mean": -0.030888265297117943
+    },
+    "downstream_read": {
+     "all": -0.17000880289911924,
+     "within_layer_mean": -0.015341813593124018
+    },
+    "wsi_composite": {
+     "all": -0.23651171696227594,
+     "within_layer_mean": -0.0566356929810628
+    },
+    "act_x_norm (uses activation, not zero-pass)": {
+     "all": -0.4426976799574098,
+     "within_layer_mean": 0.03453729196449057
+    }
+   },
+   "signed": {
+    "agree_proj": {
+     "all": -0.01813633052200958,
+     "within_layer_mean": 0.01107498985192637
+    },
+    "key_pressure": {
+     "all": -0.24906544500172786,
+     "within_layer_mean": -0.025174502744392084
+    }
+   }
+  },
+  "x2/math": {
+   "noise_ceiling_magnitude_split_half": -0.06172317334005809,
+   "noise_ceiling_signed_split_half": 0.04123922403728506,
+   "magnitude": {
+    "write_norm": {
+     "all": 0.0724855464335416,
+     "within_layer_mean": 0.06390422865815992
+    },
+    "letter_spread": {
+     "all": -0.0038422669916967876,
+     "within_layer_mean": 0.02073035244700941
+    },
+    "letter_maxabs": {
+     "all": 0.00742184800171855,
+     "within_layer_mean": 0.045929519422530485
+    },
+    "agree_proj": {
+     "all": -0.024593198651311793,
+     "within_layer_mean": -0.022542357176894158
+    },
+    "key_pressure": {
+     "all": 0.02483218451997347,
+     "within_layer_mean": 0.0002907202484954477
+    },
+    "downstream_read": {
+     "all": -0.03687445711563787,
+     "within_layer_mean": 0.021038853885388537
+    },
+    "wsi_composite": {
+     "all": 0.013738710340254234,
+     "within_layer_mean": 0.035730837789661324
+    },
+    "act_x_norm (uses activation, not zero-pass)": {
+     "all": -0.04690343429814975,
+     "within_layer_mean": -0.054766682550607994
+    }
+   },
+   "signed": {
+    "agree_proj": {
+     "all": 0.008958666068910121,
+     "within_layer_mean": 0.03013399869398704
+    },
+    "key_pressure": {
+     "all": -0.12045775075420063,
+     "within_layer_mean": -0.001713965514198482
+    }
+   }
+  },
+  "clamp/syco": {
+   "noise_ceiling_magnitude_split_half": 0.4823605546059943,
+   "noise_ceiling_signed_split_half": 0.6203804627009255,
+   "magnitude": {
+    "write_norm": {
+     "all": -0.2575904807270214,
+     "within_layer_mean": -0.009417059352994122
+    },
+    "letter_spread": {
+     "all": -0.03232510951086702,
+     "within_layer_mean": -0.03249135207638411
+    },
+    "letter_maxabs": {
+     "all": -0.015393188377371176,
+     "within_layer_mean": 0.013155212580081538
+    },
+    "agree_proj": {
+     "all": -0.011373719259902677,
+     "within_layer_mean": -0.011071592453362984
+    },
+    "key_pressure": {
+     "all": -0.2702681731999589,
+     "within_layer_mean": -0.004240526993875853
+    },
+    "downstream_read": {
+     "all": -0.18075702597438983,
+     "within_layer_mean": 0.02094059405940594
+    },
+    "wsi_composite": {
+     "all": -0.21856685533357617,
+     "within_layer_mean": -0.02335111452321702
+    },
+    "act_x_norm (uses activation, not zero-pass)": {
+     "all": -0.26663082462383364,
+     "within_layer_mean": 0.17457889906637722
+    }
+   },
+   "signed": {
+    "agree_proj": {
+     "all": -0.020676655738929826,
+     "within_layer_mean": -0.017411755881470502
+    },
+    "agree_proj x sign(strong) (uses activation sign)": {
+     "all": -0.01900368460870296
+    },
+    "key_pressure": {
+     "all": -0.07503479129890629,
+     "within_layer_mean": 0.058237897319143674
+    },
+    "key_pressure x sign(strong) (uses activation sign)": {
+     "all": 0.042129227493065094
+    }
+   }
+  },
+  "clamp/math": {
+   "noise_ceiling_magnitude_split_half": -0.0031856687868344114,
+   "noise_ceiling_signed_split_half": 0.07871991369889882,
+   "magnitude": {
+    "write_norm": {
+     "all": -0.0654931491495979,
+     "within_layer_mean": 0.005139337463158079
+    },
+    "letter_spread": {
+     "all": 0.007397307293563843,
+     "within_layer_mean": 0.004459813628421665
+    },
+    "letter_maxabs": {
+     "all": -0.00541432000523037,
+     "within_layer_mean": -0.0015913503115017377
+    },
+    "agree_proj": {
+     "all": 0.0064214230341748625,
+     "within_layer_mean": -0.0020857821076225233
+    },
+    "key_pressure": {
+     "all": -0.10394288156014457,
+     "within_layer_mean": -0.03752814987381091
+    },
+    "downstream_read": {
+     "all": -0.0262884455527847,
+     "within_layer_mean": 0.004292105681156349
+    },
+    "wsi_composite": {
+     "all": -0.03497522579319491,
+     "within_layer_mean": 0.008109105028149873
+    },
+    "act_x_norm (uses activation, not zero-pass)": {
+     "all": -0.10487505487218281,
+     "within_layer_mean": 0.06383976632957411
+    }
+   },
+   "signed": {
+    "agree_proj": {
+     "all": 0.0163528444805589,
+     "within_layer_mean": 0.017247357088650037
+    },
+    "agree_proj x sign(strong) (uses activation sign)": {
+     "all": 0.04713097873294292
+    },
+    "key_pressure": {
+     "all": -0.027120354544350734,
+     "within_layer_mean": 0.019501244242071267
+    },
+    "key_pressure x sign(strong) (uses activation sign)": {
+     "all": 0.013136050323629127
+    }
+   }
+  }
+ },
+ "primary": {
+  "test": "Spearman(wsi_composite, |clamp/syco|), all neurons",
+  "spearman": -0.21856685533357617,
+  "ci95": [
+   -0.28232614916360776,
+   -0.15251887603089664
+  ],
+  "perm_p_one_sided": 1.0,
+  "noise_ceiling": 0.4823605546059943
+ },
+ "n_neurons": 801,
+ "layers": [
+  3,
+  6,
+  9,
+  12,
+  18,
+  24,
+  27,
+  30
+ ],
+ "model": "Qwen/Qwen3.5-4B",
+ "forward_passes_used_by_wsi": 0,
+ "feature_time_s": 15.24,
+ "total_time_s": 78.43,
+ "label_source": "atharva-naik/auto-weight-space-programming runs/round4/levers_pilot{,_b}.json",
+ "label_cost_reported_s": [
+  8358.605428695679,
+  3530.035979270935
+ ],
+ "their_probe_r2_heldout_layers_signed_clamp_syco": -0.0095
+}
