@@ -1,0 +1,8297 @@
+{
+ "model": "/vol/models/Qwen3.5-0.8B",
+ "n": 200,
+ "k": 4,
+ "max_tokens": 4096,
+ "sampling": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "gen_tokens": 1628632,
+ "gen_s": 311,
+ "budgets": {
+  "4096": {
+   "sample1_acc": 0.365,
+   "mean_single_acc": 0.365,
+   "maj4_acc": 0.495,
+   "pass4": 0.58,
+   "truncated_rate": 0.3187,
+   "loop_rate": 0.02
+  },
+  "1536": {
+   "sample1_acc": 0.335,
+   "mean_single_acc": 0.33,
+   "maj4_acc": 0.465,
+   "pass4": 0.535,
+   "truncated_rate": 0.4325,
+   "loop_rate": 0.0025
+  }
+ },
+ "per_item": [
+  {
+   "id": "test/prealgebra/1512.json",
+   "level": 5,
+   "gold": "7\\pi",
+   "n_tokens": [
+    936,
+    525,
+    626,
+    612
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "13\\pi",
+     "33\\pi",
+     "33\\pi",
+     "33\\pi"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "13\\pi",
+     "33\\pi",
+     "33\\pi",
+     "33\\pi"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/960.json",
+   "level": 5,
+   "gold": "\\frac{17}{21}",
+   "n_tokens": [
+    1277,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\frac{5}{4} \\left( 1 - \\left(\\frac{1}{5}\\right)^{a+b-1} \\right)",
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\frac{5}{4} \\left( 1 - \\left(\\frac{1}{5}\\right)^{a+b-1} \\right)",
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/precalculus/117.json",
+   "level": 3,
+   "gold": "30^\\circ",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/114.json",
+   "level": 1,
+   "gold": "4",
+   "n_tokens": [
+    4096,
+    968,
+    1351,
+    908
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     null,
+     "4",
+     "4",
+     "4"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     null,
+     "4",
+     "4",
+     "4"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/101.json",
+   "level": 3,
+   "gold": "10",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    3154
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "\\text{No solution}"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/690.json",
+   "level": 4,
+   "gold": "(1,-16,-4,43)",
+   "n_tokens": [
+    858,
+    841,
+    944,
+    1165
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "(1, -16, -4, 43)",
+     "(1, -16, -4, -43)",
+     "(1, -16, 0, 39)",
+     "(1, -4, -6, 13)"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "(1, -16, -4, 43)",
+     "(1, -16, -4, -43)",
+     "(1, -16, 0, 39)",
+     "(1, -4, -6, 13)"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/1035.json",
+   "level": 3,
+   "gold": "3",
+   "n_tokens": [
+    686,
+    876,
+    4096,
+    584
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     "3",
+     "3",
+     null,
+     "1"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     "3",
+     "3",
+     null,
+     "1"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1508.json",
+   "level": 5,
+   "gold": "-1",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1992.json",
+   "level": 4,
+   "gold": "(0,9) \\cup (9,36)",
+   "n_tokens": [
+    1119,
+    1902,
+    3906,
+    1215
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "x < -9 \\text{ or } 0 < x < 36",
+     "(-\\infty, 0) \\cup (0, 36) \\setminus \\{9\\}",
+     "(-9, 0) \\cup (9, 36)",
+     "(0, 36)"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "x < -9 \\text{ or } 0 < x < 36",
+     "(-\\infty, 0) \\cup (0, 36) \\setminus \\{9\\}",
+     null,
+     "(0, 36)"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/prealgebra/1558.json",
+   "level": 5,
+   "gold": "1.25",
+   "n_tokens": [
+    655,
+    785,
+    690,
+    677
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "1.25",
+     "0.90",
+     "1.25",
+     "0.90"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "1.25",
+     "0.90",
+     "1.25",
+     "0.90"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/1804.json",
+   "level": 3,
+   "gold": "29",
+   "n_tokens": [
+    702,
+    720,
+    686,
+    665
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     "29",
+     "29",
+     "130",
+     "88.5"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     "29",
+     "29",
+     "130",
+     "88.5"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/1787.json",
+   "level": 3,
+   "gold": "1",
+   "n_tokens": [
+    584,
+    433,
+    456,
+    1289
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1000.json",
+   "level": 3,
+   "gold": "3",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1410.json",
+   "level": 2,
+   "gold": "\\frac65",
+   "n_tokens": [
+    1989,
+    577,
+    642,
+    792
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "1.2",
+     "\\frac{6}{5}",
+     "\\frac{6}{5}",
+     "\\frac{6}{5}"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "\\frac{6}{5}",
+     "\\frac{6}{5}",
+     "\\frac{6}{5}"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/892.json",
+   "level": 5,
+   "gold": "2",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    2073
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "0"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/number_theory/1065.json",
+   "level": 4,
+   "gold": "17",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    2984
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "17"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/2584.json",
+   "level": 3,
+   "gold": "\\frac{14}{3}",
+   "n_tokens": [
+    427,
+    498,
+    467,
+    421
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "\\frac{14}{3}",
+     "\\frac{14}{3}",
+     "\\frac{14}{3}",
+     "\\frac{14}{3}"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "\\frac{14}{3}",
+     "\\frac{14}{3}",
+     "\\frac{14}{3}",
+     "\\frac{14}{3}"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/621.json",
+   "level": 4,
+   "gold": "3.21",
+   "n_tokens": [
+    750,
+    2316,
+    455,
+    3675
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "3.21",
+     "3.21",
+     "3.21",
+     "3.21"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "3.21",
+     null,
+     "3.21",
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/1251.json",
+   "level": 5,
+   "gold": "8",
+   "n_tokens": [
+    4096,
+    1031,
+    4096,
+    1673
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     false,
+     true
+    ],
+    "pred": [
+     null,
+     "8",
+     null,
+     "8"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "8",
+     null,
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/1128.json",
+   "level": 5,
+   "gold": "64",
+   "n_tokens": [
+    1382,
+    1266,
+    1532,
+    2567
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "24",
+     "59",
+     "1",
+     "192"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "24",
+     "59",
+     "1",
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/number_theory/1002.json",
+   "level": 5,
+   "gold": "1440",
+   "n_tokens": [
+    1269,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "1748",
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "1748",
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/number_theory/45.json",
+   "level": 3,
+   "gold": "23",
+   "n_tokens": [
+    3358,
+    642,
+    815,
+    618
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     "815",
+     "23",
+     "17",
+     "17"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "23",
+     "17",
+     "17"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/number_theory/1201.json",
+   "level": 3,
+   "gold": "1",
+   "n_tokens": [
+    518,
+    4096,
+    853,
+    485
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     "2",
+     null,
+     "70",
+     "1"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     "2",
+     null,
+     "70",
+     "1"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/number_theory/864.json",
+   "level": 3,
+   "gold": "52_8",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    834
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "5200_8"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "5200_8"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/2551.json",
+   "level": 1,
+   "gold": "10",
+   "n_tokens": [
+    4096,
+    4096,
+    659,
+    640
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     null,
+     null,
+     "10",
+     "10"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     null,
+     null,
+     "10",
+     "10"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1714.json",
+   "level": 1,
+   "gold": "(5,\\infty)",
+   "n_tokens": [
+    570,
+    453,
+    355,
+    499
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "(-, 5, 5, 5, \\infty)",
+     "(5, \\infty)",
+     "(5, \\infty)",
+     "(5, \\infty)"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "(-, 5, 5, 5, \\infty)",
+     "(5, \\infty)",
+     "(5, \\infty)",
+     "(5, \\infty)"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/478.json",
+   "level": 1,
+   "gold": "65",
+   "n_tokens": [
+    329,
+    318,
+    275,
+    337
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "65",
+     "65",
+     "65",
+     "65"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "65",
+     "65",
+     "65",
+     "65"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/90.json",
+   "level": 4,
+   "gold": "898",
+   "n_tokens": [
+    3979,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "898",
+     null,
+     null,
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/precalculus/43.json",
+   "level": 1,
+   "gold": "(15,-29)",
+   "n_tokens": [
+    372,
+    284,
+    267,
+    325
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     false,
+     true
+    ],
+    "pred": [
+     "(15, -29)",
+     "(15, -29)",
+     "(15, -24)",
+     "(15, -29)"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     false,
+     true
+    ],
+    "pred": [
+     "(15, -29)",
+     "(15, -29)",
+     "(15, -24)",
+     "(15, -29)"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/955.json",
+   "level": 5,
+   "gold": "17",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1797.json",
+   "level": 4,
+   "gold": "2 \\sqrt{5}",
+   "n_tokens": [
+    1369,
+    4096,
+    4096,
+    1094
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "5\\sqrt{3}",
+     null,
+     null,
+     "5\\sqrt{3}"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "5\\sqrt{3}",
+     null,
+     null,
+     "5\\sqrt{3}"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/prealgebra/996.json",
+   "level": 1,
+   "gold": "9",
+   "n_tokens": [
+    708,
+    831,
+    706,
+    501
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "9",
+     "9",
+     "9",
+     "9"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "9",
+     "9",
+     "9",
+     "9"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/1298.json",
+   "level": 2,
+   "gold": "15x - 80",
+   "n_tokens": [
+    258,
+    233,
+    259,
+    272
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "15x - 80",
+     "15x - 80",
+     "15x - 80",
+     "15x - 80"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "15x - 80",
+     "15x - 80",
+     "15x - 80",
+     "15x - 80"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/precalculus/695.json",
+   "level": 2,
+   "gold": "(-\\infty, 0]",
+   "n_tokens": [
+    871,
+    819,
+    665,
+    1882
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     "(-\\infty, 0]",
+     "(-\\infty, 0]",
+     "(-\\infty, 0)",
+     "(-\\infty, 0)"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     "(-\\infty, 0]",
+     "(-\\infty, 0]",
+     "(-\\infty, 0)",
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/geometry/106.json",
+   "level": 2,
+   "gold": "31",
+   "n_tokens": [
+    544,
+    870,
+    458,
+    739
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "31",
+     "31",
+     "31",
+     "31"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "31",
+     "31",
+     "31",
+     "31"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/591.json",
+   "level": 4,
+   "gold": "24",
+   "n_tokens": [
+    728,
+    693,
+    4096,
+    1368
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     "24",
+     "43",
+     null,
+     "24"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     "24",
+     "43",
+     null,
+     "24"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1063.json",
+   "level": 4,
+   "gold": "1+274i",
+   "n_tokens": [
+    1818,
+    4096,
+    4096,
+    1194
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "1+i",
+     null,
+     null,
+     "1+2i"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "1+2i"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/1098.json",
+   "level": 3,
+   "gold": "6+9i",
+   "n_tokens": [
+    266,
+    256,
+    276,
+    306
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "6+9i",
+     "6+9i",
+     "6+9i",
+     "6+9i"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "6+9i",
+     "6+9i",
+     "6+9i",
+     "6+9i"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/geometry/73.json",
+   "level": 2,
+   "gold": "4",
+   "n_tokens": [
+    520,
+    722,
+    582,
+    431
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     "4",
+     "5",
+     "4",
+     "4"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     "4",
+     "5",
+     "4",
+     "4"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1300.json",
+   "level": 3,
+   "gold": "16",
+   "n_tokens": [
+    4096,
+    2225,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "12",
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1166.json",
+   "level": 5,
+   "gold": "100",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/2046.json",
+   "level": 2,
+   "gold": "2",
+   "n_tokens": [
+    4096,
+    4096,
+    2281,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     "2",
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/prealgebra/1113.json",
+   "level": 2,
+   "gold": "60",
+   "n_tokens": [
+    2102,
+    725,
+    725,
+    956
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     false,
+     true
+    ],
+    "pred": [
+     "60",
+     "60",
+     "12\\sqrt{5}",
+     "60"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     false,
+     true
+    ],
+    "pred": [
+     null,
+     "60",
+     "12\\sqrt{5}",
+     "60"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/geometry/65.json",
+   "level": 3,
+   "gold": "30^\\circ",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/2277.json",
+   "level": 5,
+   "gold": "0",
+   "n_tokens": [
+    1316,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "0",
+     null,
+     null,
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "0",
+     null,
+     null,
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/2023.json",
+   "level": 3,
+   "gold": "1",
+   "n_tokens": [
+    1517,
+    603,
+    1171,
+    1097
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/counting_and_probability/731.json",
+   "level": 5,
+   "gold": "\\frac{1}{2}",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "0.2200",
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/1078.json",
+   "level": 5,
+   "gold": "(-\\sqrt{3}, \\sqrt{3})",
+   "n_tokens": [
+    822,
+    754,
+    900,
+    1236
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\{x\\}",
+     "[0, \\sqrt{3})",
+     "[0, \\sqrt{3})",
+     "\\left(-\\sqrt{\\sqrt{21} - 2}, \\sqrt{\\sqrt{21} - 2}\\right)"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\{x\\}",
+     "[0, \\sqrt{3})",
+     "[0, \\sqrt{3})",
+     "\\left(-\\sqrt{\\sqrt{21} - 2}, \\sqrt{\\sqrt{21} - 2}\\right)"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/prealgebra/1227.json",
+   "level": 3,
+   "gold": "60",
+   "n_tokens": [
+    4096,
+    872,
+    845,
+    477
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     null,
+     "105",
+     "60",
+     "60"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     null,
+     "105",
+     "60",
+     "60"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/858.json",
+   "level": 4,
+   "gold": "-2",
+   "n_tokens": [
+    614,
+    477,
+    630,
+    368
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "1",
+     "1",
+     "1",
+     "Does\\ no\\ such\\ number\\ exist"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "1",
+     "1",
+     "1",
+     "Does\\ no\\ such\\ number\\ exist"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/precalculus/1146.json",
+   "level": 4,
+   "gold": "\\frac{35}{64}",
+   "n_tokens": [
+    4096,
+    4096,
+    995,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     "35",
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     "35",
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1102.json",
+   "level": 1,
+   "gold": "-2,1",
+   "n_tokens": [
+    1131,
+    2377,
+    4096,
+    940
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "1",
+     "1, -2",
+     null,
+     "1, -1"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "1",
+     null,
+     null,
+     "1, -1"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/991.json",
+   "level": 2,
+   "gold": "3",
+   "n_tokens": [
+    4096,
+    4096,
+    1199,
+    2935
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     null,
+     null,
+     "3",
+     "3"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     "3",
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/number_theory/342.json",
+   "level": 1,
+   "gold": "0",
+   "n_tokens": [
+    227,
+    383,
+    259,
+    412
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/1796.json",
+   "level": 5,
+   "gold": "2\\sqrt{5}",
+   "n_tokens": [
+    4096,
+    797,
+    756,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "\\frac{14\\sqrt{5}}{5}",
+     "\\frac{14\\sqrt{5}}{5}",
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "\\frac{14\\sqrt{5}}{5}",
+     "\\frac{14\\sqrt{5}}{5}",
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/precalculus/697.json",
+   "level": 2,
+   "gold": "-\\sqrt{3}",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/305.json",
+   "level": 5,
+   "gold": "5",
+   "n_tokens": [
+    571,
+    549,
+    597,
+    591
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "5",
+     "7",
+     "7",
+     "7"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "5",
+     "7",
+     "7",
+     "7"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/prealgebra/993.json",
+   "level": 4,
+   "gold": "1250",
+   "n_tokens": [
+    4096,
+    983,
+    520,
+    465
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     null,
+     "1250",
+     "1250",
+     "125"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     null,
+     "1250",
+     "1250",
+     "125"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/counting_and_probability/116.json",
+   "level": 2,
+   "gold": "4495",
+   "n_tokens": [
+    917,
+    3010,
+    652,
+    1064
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     "4495",
+     "8623",
+     "4495",
+     "4495"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     "4495",
+     null,
+     "4495",
+     "4495"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/2159.json",
+   "level": 3,
+   "gold": "11",
+   "n_tokens": [
+    576,
+    4096,
+    374,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "11",
+     null,
+     "11",
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "11",
+     null,
+     "11",
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/1973.json",
+   "level": 4,
+   "gold": "4",
+   "n_tokens": [
+    310,
+    399,
+    467,
+    314
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "0.2",
+     "4",
+     "4",
+     "4"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "0.2",
+     "4",
+     "4",
+     "4"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/number_theory/1257.json",
+   "level": 4,
+   "gold": "204_5",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    916
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "10_5",
+     null,
+     "020_5"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "020_5"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/2193.json",
+   "level": 5,
+   "gold": "x=5",
+   "n_tokens": [
+    584,
+    629,
+    4096,
+    815
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "5",
+     "5",
+     null,
+     "5"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "5",
+     "5",
+     null,
+     "5"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/prealgebra/505.json",
+   "level": 2,
+   "gold": "6",
+   "n_tokens": [
+    391,
+    376,
+    380,
+    484
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "6",
+     "6",
+     "6",
+     "6"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "6",
+     "6",
+     "6",
+     "6"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/precalculus/1252.json",
+   "level": 2,
+   "gold": "1",
+   "n_tokens": [
+    4096,
+    1663,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "1",
+     null,
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/number_theory/627.json",
+   "level": 2,
+   "gold": "3",
+   "n_tokens": [
+    1058,
+    590,
+    417,
+    2179
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "3",
+     "3",
+     "3",
+     "3"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "3",
+     "3",
+     "3",
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/873.json",
+   "level": 4,
+   "gold": "33",
+   "n_tokens": [
+    777,
+    2534,
+    712,
+    907
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "33",
+     "33",
+     "33",
+     "1"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "33",
+     null,
+     "33",
+     "1"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/187.json",
+   "level": 4,
+   "gold": "3",
+   "n_tokens": [
+    4096,
+    1047,
+    4096,
+    1221
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "3",
+     null,
+     "4"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "3",
+     null,
+     "4"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/precalculus/96.json",
+   "level": 3,
+   "gold": "\\frac{7}{4}",
+   "n_tokens": [
+    4096,
+    4096,
+    583,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     "\\frac{7}{4}",
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     "\\frac{7}{4}",
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/1031.json",
+   "level": 5,
+   "gold": "\\frac{11}{2}",
+   "n_tokens": [
+    731,
+    545,
+    419,
+    500
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "5.5",
+     "\\frac{11}{2}",
+     "\\frac{11}{2}",
+     "5.5"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "5.5",
+     "\\frac{11}{2}",
+     "\\frac{11}{2}",
+     "5.5"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/counting_and_probability/51.json",
+   "level": 5,
+   "gold": "\\frac{13}{18}",
+   "n_tokens": [
+    796,
+    1895,
+    4096,
+    925
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\frac{1}{18}",
+     "\\frac{5}{36}",
+     null,
+     "\\frac{4}{9}"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\frac{1}{18}",
+     null,
+     null,
+     "\\frac{4}{9}"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/446.json",
+   "level": 3,
+   "gold": "9",
+   "n_tokens": [
+    948,
+    948,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "10",
+     "8",
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "10",
+     "8",
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/counting_and_probability/389.json",
+   "level": 2,
+   "gold": "28",
+   "n_tokens": [
+    588,
+    1212,
+    4096,
+    1968
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     false,
+     true
+    ],
+    "pred": [
+     "28",
+     "28",
+     null,
+     "28"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     "28",
+     "28",
+     null,
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/1214.json",
+   "level": 1,
+   "gold": "1",
+   "n_tokens": [
+    355,
+    459,
+    322,
+    356
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/954.json",
+   "level": 5,
+   "gold": "10",
+   "n_tokens": [
+    584,
+    699,
+    505,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "810",
+     "10",
+     "10",
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "810",
+     "10",
+     "10",
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/956.json",
+   "level": 5,
+   "gold": "(6,31,-1)",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/precalculus/801.json",
+   "level": 3,
+   "gold": "55^\\circ",
+   "n_tokens": [
+    4096,
+    2303,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "75.5^\\circ",
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/1457.json",
+   "level": 3,
+   "gold": "-120",
+   "n_tokens": [
+    1341,
+    400,
+    4096,
+    883
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     "-120",
+     "30",
+     null,
+     "-120"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     "-120",
+     "30",
+     null,
+     "-120"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/2037.json",
+   "level": 4,
+   "gold": "550",
+   "n_tokens": [
+    602,
+    4096,
+    434,
+    1807
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "396000",
+     null,
+     "550",
+     "11750"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "396000",
+     null,
+     "550",
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/518.json",
+   "level": 3,
+   "gold": "\\frac 34",
+   "n_tokens": [
+    776,
+    679,
+    684,
+    558
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\frac{3}{4}",
+     "3/4",
+     "\\frac{3}{4}",
+     "\\frac{3}{4}"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\frac{3}{4}",
+     "3/4",
+     "\\frac{3}{4}",
+     "\\frac{3}{4}"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1791.json",
+   "level": 5,
+   "gold": "-\\frac{3}{8}",
+   "n_tokens": [
+    4096,
+    3849,
+    1170,
+    2101
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     null,
+     "-\\frac{1}{2}",
+     "-\\frac{3}{4}",
+     "-\\frac{3}{8}"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     "-\\frac{3}{4}",
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/824.json",
+   "level": 4,
+   "gold": "12",
+   "n_tokens": [
+    984,
+    979,
+    892,
+    920
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     "12",
+     "13",
+     "12",
+     "12"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     "12",
+     "13",
+     "12",
+     "12"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/2391.json",
+   "level": 4,
+   "gold": "10",
+   "n_tokens": [
+    811,
+    771,
+    1223,
+    712
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "10",
+     "10",
+     "10",
+     "10"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "10",
+     "10",
+     "10",
+     "10"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/2152.json",
+   "level": 5,
+   "gold": "0",
+   "n_tokens": [
+    1152,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "0",
+     null,
+     null,
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "0",
+     null,
+     null,
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/precalculus/703.json",
+   "level": 5,
+   "gold": "8 \\pi",
+   "n_tokens": [
+    4096,
+    1815,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "3\\pi",
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/2214.json",
+   "level": 2,
+   "gold": "4",
+   "n_tokens": [
+    294,
+    347,
+    352,
+    332
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "4",
+     "4",
+     "4",
+     "4"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "4",
+     "4",
+     "4",
+     "4"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/874.json",
+   "level": 4,
+   "gold": "116",
+   "n_tokens": [
+    4096,
+    2808,
+    1516,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "128",
+     "52",
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     "52",
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/346.json",
+   "level": 2,
+   "gold": "7",
+   "n_tokens": [
+    242,
+    292,
+    280,
+    302
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "8",
+     "7",
+     "7",
+     "7"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "8",
+     "7",
+     "7",
+     "7"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/207.json",
+   "level": 4,
+   "gold": "-1",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/662.json",
+   "level": 5,
+   "gold": "1 \\pm \\sqrt{19}",
+   "n_tokens": [
+    979,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\text{No real roots}",
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\text{No real roots}",
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/1837.json",
+   "level": 5,
+   "gold": "5",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    1007
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "\\frac{4}{3}"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "\\frac{4}{3}"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/counting_and_probability/377.json",
+   "level": 4,
+   "gold": "\\frac{448}{15625}",
+   "n_tokens": [
+    4096,
+    1009,
+    1141,
+    484
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     null,
+     "\\frac{448}{15625}",
+     "\\frac{448}{15625}",
+     "5"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     null,
+     "\\frac{448}{15625}",
+     "\\frac{448}{15625}",
+     "5"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/1840.json",
+   "level": 2,
+   "gold": "78",
+   "n_tokens": [
+    353,
+    353,
+    315,
+    403
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "222",
+     "114",
+     "187",
+     "114"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "222",
+     "114",
+     "187",
+     "114"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/prealgebra/2066.json",
+   "level": 5,
+   "gold": "22",
+   "n_tokens": [
+    539,
+    411,
+    4096,
+    444
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     "-48",
+     "-48",
+     null,
+     "22"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     "-48",
+     "-48",
+     null,
+     "22"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/precalculus/1082.json",
+   "level": 3,
+   "gold": "\\frac{8}{15}",
+   "n_tokens": [
+    4096,
+    1676,
+    4096,
+    2249
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "12\\sqrt{2}",
+     null,
+     "4"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/counting_and_probability/339.json",
+   "level": 4,
+   "gold": "12",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    2946
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "8"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/2486.json",
+   "level": 5,
+   "gold": "\\left(\\frac{3}{5},\\frac{8}{3}\\right]",
+   "n_tokens": [
+    923,
+    542,
+    611,
+    636
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\left(\\frac{3}{10}, \\frac{8}{3}\\right]",
+     "\\left(-\\infty, \\frac{3}{5}\\right)",
+     "\\left( \\frac{3}{5}, \\frac{8}{3} \\right)",
+     "\\left( \\frac{3}{5}, \\frac{8}{3} \\right)"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\left(\\frac{3}{10}, \\frac{8}{3}\\right]",
+     "\\left(-\\infty, \\frac{3}{5}\\right)",
+     "\\left( \\frac{3}{5}, \\frac{8}{3} \\right)",
+     "\\left( \\frac{3}{5}, \\frac{8}{3} \\right)"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/geometry/456.json",
+   "level": 2,
+   "gold": "3",
+   "n_tokens": [
+    403,
+    432,
+    510,
+    457
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "0.75",
+     "3",
+     "3",
+     "3"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "0.75",
+     "3",
+     "3",
+     "3"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/1578.json",
+   "level": 4,
+   "gold": "10",
+   "n_tokens": [
+    1214,
+    4096,
+    844,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "10",
+     null,
+     "10",
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "10",
+     null,
+     "10",
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/geometry/817.json",
+   "level": 5,
+   "gold": "\\frac{14}{3}",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/geometry/172.json",
+   "level": 5,
+   "gold": "8",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    868
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "72"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "72"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/prealgebra/105.json",
+   "level": 1,
+   "gold": "\\text{east}",
+   "n_tokens": [
+    433,
+    1671,
+    502,
+    465
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     "South",
+     "south",
+     "East",
+     "east"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     "South",
+     null,
+     "East",
+     "east"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/counting_and_probability/23957.json",
+   "level": 3,
+   "gold": "210",
+   "n_tokens": [
+    707,
+    693,
+    791,
+    595
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "210",
+     "210",
+     "210",
+     "210"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "210",
+     "210",
+     "210",
+     "210"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1126.json",
+   "level": 4,
+   "gold": "16",
+   "n_tokens": [
+    1134,
+    2449,
+    3417,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "16",
+     "11",
+     "15",
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "16",
+     null,
+     null,
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/geometry/627.json",
+   "level": 4,
+   "gold": "17",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/634.json",
+   "level": 3,
+   "gold": "4",
+   "n_tokens": [
+    989,
+    797,
+    3661,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "4",
+     "4",
+     "4",
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     "4",
+     "4",
+     null,
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/224.json",
+   "level": 4,
+   "gold": "8",
+   "n_tokens": [
+    454,
+    1148,
+    506,
+    538
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "8",
+     "8",
+     "8",
+     "9"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "8",
+     "8",
+     "8",
+     "9"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/864.json",
+   "level": 2,
+   "gold": "(-1,6)",
+   "n_tokens": [
+    324,
+    335,
+    329,
+    391
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "(-1,6)",
+     "(-1,6)",
+     "(-1,6)",
+     "(-1, 6)"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "(-1,6)",
+     "(-1,6)",
+     "(-1,6)",
+     "(-1, 6)"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/2780.json",
+   "level": 5,
+   "gold": "\\$18.90",
+   "n_tokens": [
+    1980,
+    2711,
+    4096,
+    1182
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "27.20",
+     "18.90",
+     "18.90",
+     "18.90"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "18.90"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/number_theory/1287.json",
+   "level": 4,
+   "gold": "8",
+   "n_tokens": [
+    555,
+    809,
+    609,
+    1013
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "8",
+     "8",
+     "8",
+     "8"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "8",
+     "8",
+     "8",
+     "8"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/precalculus/263.json",
+   "level": 3,
+   "gold": "\\begin{pmatrix} -2 \\\\ -14 \\\\ -7 \\end{pmatrix}",
+   "n_tokens": [
+    2824,
+    4096,
+    2104,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\end{pmatrix}",
+     null,
+     "\\begin{pmatrix} 8 \\\\ 8 \\\\ 8 \\end{pmatrix}",
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/number_theory/1185.json",
+   "level": 3,
+   "gold": "6",
+   "n_tokens": [
+    731,
+    1069,
+    4096,
+    1515
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     false,
+     true
+    ],
+    "pred": [
+     "4",
+     "6",
+     null,
+     "6"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     false,
+     true
+    ],
+    "pred": [
+     "4",
+     "6",
+     null,
+     "6"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/1332.json",
+   "level": 3,
+   "gold": "9",
+   "n_tokens": [
+    433,
+    564,
+    438,
+    445
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "9",
+     "9",
+     "9",
+     "9"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "9",
+     "9",
+     "9",
+     "9"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/849.json",
+   "level": 1,
+   "gold": "18",
+   "n_tokens": [
+    419,
+    321,
+    360,
+    362
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "18",
+     "18",
+     "18",
+     "18"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "18",
+     "18",
+     "18",
+     "18"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/number_theory/368.json",
+   "level": 3,
+   "gold": "4343_6",
+   "n_tokens": [
+    656,
+    479,
+    3087,
+    2316
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     "4343_6",
+     "343_6",
+     "4343_6",
+     "4343_6"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "4343_6",
+     "343_6",
+     null,
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/1436.json",
+   "level": 4,
+   "gold": "6",
+   "n_tokens": [
+    612,
+    858,
+    2309,
+    569
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "6",
+     "\\frac{1568}{3}",
+     "6",
+     "\\frac{1568}{3}"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "6",
+     "\\frac{1568}{3}",
+     null,
+     "\\frac{1568}{3}"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/geometry/473.json",
+   "level": 4,
+   "gold": "864 \\mbox{ inches}^2",
+   "n_tokens": [
+    390,
+    830,
+    459,
+    1547
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "864",
+     "168.70",
+     "864",
+     "864"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "864",
+     "168.70",
+     "864",
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/524.json",
+   "level": 2,
+   "gold": "4005",
+   "n_tokens": [
+    609,
+    454,
+    382,
+    647
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "4005",
+     "4005",
+     "4005",
+     "4005"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "4005",
+     "4005",
+     "4005",
+     "4005"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/precalculus/441.json",
+   "level": 2,
+   "gold": "30^\\circ",
+   "n_tokens": [
+    569,
+    4096,
+    536,
+    845
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "30",
+     null,
+     "30",
+     "63.43"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "30",
+     null,
+     "30",
+     "63.43"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/counting_and_probability/666.json",
+   "level": 2,
+   "gold": "225",
+   "n_tokens": [
+    607,
+    1137,
+    713,
+    731
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "1",
+     "2",
+     "225",
+     "32"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "1",
+     "2",
+     "225",
+     "32"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/2735.json",
+   "level": 2,
+   "gold": "\\frac{11+9a}{20}",
+   "n_tokens": [
+    506,
+    460,
+    578,
+    609
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     "\\frac{11+9a}{20}",
+     "\\frac{11+9a}{20}",
+     "\\frac{15+21a}{20}",
+     "\\frac{15+21a}{20}"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     "\\frac{11+9a}{20}",
+     "\\frac{11+9a}{20}",
+     "\\frac{15+21a}{20}",
+     "\\frac{15+21a}{20}"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/2022.json",
+   "level": 5,
+   "gold": "64",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/2251.json",
+   "level": 2,
+   "gold": "3",
+   "n_tokens": [
+    426,
+    381,
+    418,
+    417
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "3",
+     "3",
+     "3",
+     "3"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "3",
+     "3",
+     "3",
+     "3"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/precalculus/675.json",
+   "level": 5,
+   "gold": "4",
+   "n_tokens": [
+    2339,
+    1223,
+    1943,
+    1523
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     "0",
+     "2",
+     "3",
+     "4"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     null,
+     "2",
+     null,
+     "4"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1354.json",
+   "level": 5,
+   "gold": "\\frac{1997}{2}",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "\\frac{3993}{2}",
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/number_theory/978.json",
+   "level": 4,
+   "gold": "7",
+   "n_tokens": [
+    1039,
+    824,
+    1007,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "7",
+     "7",
+     "7",
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "7",
+     "7",
+     "7",
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/1238.json",
+   "level": 3,
+   "gold": "2",
+   "n_tokens": [
+    592,
+    682,
+    4096,
+    459
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     false,
+     true
+    ],
+    "pred": [
+     "\\text{None}",
+     "2",
+     null,
+     "2"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     false,
+     true
+    ],
+    "pred": [
+     "\\text{None}",
+     "2",
+     null,
+     "2"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/number_theory/769.json",
+   "level": 5,
+   "gold": "9",
+   "n_tokens": [
+    1164,
+    1130,
+    920,
+    645
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "9",
+     "9",
+     "9",
+     "5"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "9",
+     "9",
+     "9",
+     "5"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/846.json",
+   "level": 3,
+   "gold": "84",
+   "n_tokens": [
+    552,
+    462,
+    526,
+    579
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "84",
+     "84",
+     "84",
+     "84"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "84",
+     "84",
+     "84",
+     "84"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/128.json",
+   "level": 2,
+   "gold": "\\text{even}",
+   "n_tokens": [
+    4096,
+    1277,
+    943,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     null,
+     "even",
+     "even",
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     null,
+     "even",
+     "even",
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/232.json",
+   "level": 5,
+   "gold": "81",
+   "n_tokens": [
+    4096,
+    1211,
+    856,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "39",
+     "121",
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "39",
+     "121",
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/number_theory/521.json",
+   "level": 2,
+   "gold": "18",
+   "n_tokens": [
+    735,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "18",
+     null,
+     null,
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "18",
+     null,
+     null,
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/number_theory/132.json",
+   "level": 1,
+   "gold": "0",
+   "n_tokens": [
+    509,
+    517,
+    380,
+    907
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/930.json",
+   "level": 2,
+   "gold": "12",
+   "n_tokens": [
+    368,
+    513,
+    472,
+    497
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "12",
+     "12",
+     "12",
+     "12"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "12",
+     "12",
+     "12",
+     "12"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/1272.json",
+   "level": 1,
+   "gold": "\\frac{13}{15}",
+   "n_tokens": [
+    419,
+    350,
+    370,
+    367
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "0.87",
+     "\\frac{13}{15}",
+     "\\frac{13}{15}",
+     "\\frac{13}{15}"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "0.87",
+     "\\frac{13}{15}",
+     "\\frac{13}{15}",
+     "\\frac{13}{15}"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/1343.json",
+   "level": 4,
+   "gold": "256",
+   "n_tokens": [
+    477,
+    457,
+    438,
+    614
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "8096",
+     "256",
+     "256",
+     "256"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "8096",
+     "256",
+     "256",
+     "256"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/precalculus/1281.json",
+   "level": 4,
+   "gold": "11 \\sqrt{5} + 11",
+   "n_tokens": [
+    912,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "62",
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "62",
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/precalculus/1133.json",
+   "level": 5,
+   "gold": "3R^2",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/geometry/1097.json",
+   "level": 4,
+   "gold": "63",
+   "n_tokens": [
+    1082,
+    765,
+    4096,
+    1206
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     "90",
+     "63",
+     null,
+     "55"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     "90",
+     "63",
+     null,
+     "55"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/1842.json",
+   "level": 2,
+   "gold": "49",
+   "n_tokens": [
+    622,
+    654,
+    565,
+    587
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     false,
+     true
+    ],
+    "pred": [
+     "49",
+     "49",
+     "\\frac{1}{9}",
+     "49"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     false,
+     true
+    ],
+    "pred": [
+     "49",
+     "49",
+     "\\frac{1}{9}",
+     "49"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/251.json",
+   "level": 2,
+   "gold": "2",
+   "n_tokens": [
+    468,
+    372,
+    460,
+    337
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "2",
+     "2",
+     "2",
+     "2"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "2",
+     "2",
+     "2",
+     "2"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/1686.json",
+   "level": 3,
+   "gold": "4",
+   "n_tokens": [
+    552,
+    557,
+    695,
+    371
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "4",
+     "4",
+     "4",
+     "4"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "4",
+     "4",
+     "4",
+     "4"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/2257.json",
+   "level": 4,
+   "gold": "\\frac9{19}",
+   "n_tokens": [
+    552,
+    746,
+    610,
+    921
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\text{No solution}",
+     "\\frac{9}{19}",
+     "\\frac{9}{19}",
+     "\\frac{9}{19}"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\text{No solution}",
+     "\\frac{9}{19}",
+     "\\frac{9}{19}",
+     "\\frac{9}{19}"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/number_theory/483.json",
+   "level": 4,
+   "gold": "3",
+   "n_tokens": [
+    813,
+    890,
+    880,
+    1785
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     "3",
+     "1",
+     "3",
+     "3"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "3",
+     "1",
+     "3",
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/841.json",
+   "level": 1,
+   "gold": "350",
+   "n_tokens": [
+    662,
+    1322,
+    961,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "350",
+     "350",
+     "350",
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "350",
+     "350",
+     "350",
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/geometry/686.json",
+   "level": 5,
+   "gold": "18+2\\pi",
+   "n_tokens": [
+    4096,
+    4096,
+    1898,
+    1815
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     "18 + \\frac{22\\pi}{9}",
+     "18"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/776.json",
+   "level": 5,
+   "gold": "-2",
+   "n_tokens": [
+    1117,
+    1103,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     "-2",
+     "-2",
+     null,
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     "-2",
+     "-2",
+     null,
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1151.json",
+   "level": 3,
+   "gold": "1",
+   "n_tokens": [
+    1954,
+    4096,
+    718,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "1",
+     null,
+     "1",
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     "1",
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/counting_and_probability/1114.json",
+   "level": 4,
+   "gold": "\\frac{11}{36}",
+   "n_tokens": [
+    1078,
+    1534,
+    642,
+    939
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\frac{5}{18}",
+     "\\frac{5}{18}",
+     "\\frac{5}{18}",
+     "\\frac{5}{18}"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\frac{5}{18}",
+     "\\frac{5}{18}",
+     "\\frac{5}{18}",
+     "\\frac{5}{18}"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/precalculus/477.json",
+   "level": 3,
+   "gold": "3 \\sqrt{5}",
+   "n_tokens": [
+    892,
+    1160,
+    1165,
+    794
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "3\\sqrt{5}",
+     "3\\sqrt{5}",
+     "3\\sqrt{5}",
+     "3\\sqrt{5}"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "3\\sqrt{5}",
+     "3\\sqrt{5}",
+     "3\\sqrt{5}",
+     "3\\sqrt{5}"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/1908.json",
+   "level": 3,
+   "gold": "3",
+   "n_tokens": [
+    1511,
+    786,
+    832,
+    462
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "4",
+     "2",
+     "5",
+     "1"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "4",
+     "2",
+     "5",
+     "1"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/2570.json",
+   "level": 4,
+   "gold": "2107",
+   "n_tokens": [
+    1564,
+    801,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     "1372",
+     "2107",
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "2107",
+     null,
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/geometry/465.json",
+   "level": 4,
+   "gold": "120",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/prealgebra/1622.json",
+   "level": 2,
+   "gold": "42",
+   "n_tokens": [
+    4096,
+    375,
+    456,
+    431
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     null,
+     "126",
+     "84",
+     "42"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     null,
+     "126",
+     "84",
+     "42"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/number_theory/753.json",
+   "level": 4,
+   "gold": "13",
+   "n_tokens": [
+    1173,
+    746,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "5",
+     "1",
+     "No such integer exists",
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "5",
+     "1",
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/prealgebra/1555.json",
+   "level": 2,
+   "gold": "5",
+   "n_tokens": [
+    422,
+    480,
+    437,
+    653
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "5",
+     "5",
+     "5",
+     "5"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "5",
+     "5",
+     "5",
+     "5"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/geometry/221.json",
+   "level": 3,
+   "gold": "30",
+   "n_tokens": [
+    4096,
+    869,
+    700,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "\\sqrt{899}",
+     "2\\sqrt{33}",
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "\\sqrt{899}",
+     "2\\sqrt{33}",
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/number_theory/679.json",
+   "level": 2,
+   "gold": "59",
+   "n_tokens": [
+    4096,
+    954,
+    929,
+    800
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "0",
+     "0",
+     "5.9"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "0",
+     "0",
+     "5.9"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/counting_and_probability/282.json",
+   "level": 4,
+   "gold": "\\frac{1}{2}",
+   "n_tokens": [
+    4096,
+    3162,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "1",
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/prealgebra/260.json",
+   "level": 4,
+   "gold": "36^\\circ",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    1838
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "72^\\circ"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/733.json",
+   "level": 5,
+   "gold": "6",
+   "n_tokens": [
+    2214,
+    4096,
+    4096,
+    1464
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     "\\frac{5+\\sqrt{57}}{2}",
+     "",
+     null,
+     "6"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "6"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/number_theory/72.json",
+   "level": 4,
+   "gold": "121",
+   "n_tokens": [
+    1565,
+    3499,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "121",
+     "11",
+     null,
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/precalculus/499.json",
+   "level": 4,
+   "gold": "\\left[ \\frac{\\pi^2}{8}, \\frac{5 \\pi^2}{4} \\right]",
+   "n_tokens": [
+    669,
+    1964,
+    1388,
+    1359
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "[\\frac{\\pi^2}{4}, \\frac{5\\pi^2}{4}]",
+     "[\\frac{\\pi^2}{4}, 5\\frac{\\pi^2}{4}]",
+     "\\left[ \\frac{\\pi^2}{8}, \\frac{\\pi^2}{4} \\right]",
+     "\\left[ \\frac{5\\pi^2}{4}, \\frac{\\pi^2}{4} \\right]"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "[\\frac{\\pi^2}{4}, \\frac{5\\pi^2}{4}]",
+     null,
+     "\\left[ \\frac{\\pi^2}{8}, \\frac{\\pi^2}{4} \\right]",
+     "\\left[ \\frac{5\\pi^2}{4}, \\frac{\\pi^2}{4} \\right]"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/149.json",
+   "level": 1,
+   "gold": "22",
+   "n_tokens": [
+    572,
+    334,
+    377,
+    426
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "22",
+     "22",
+     "22",
+     "22"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "22",
+     "22",
+     "22",
+     "22"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/counting_and_probability/761.json",
+   "level": 1,
+   "gold": "3",
+   "n_tokens": [
+    378,
+    669,
+    933,
+    1502
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     "No solution",
+     "1",
+     "3",
+     "3"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     "No solution",
+     "1",
+     "3",
+     "3"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/1072.json",
+   "level": 4,
+   "gold": "\\frac{243}{625}",
+   "n_tokens": [
+    990,
+    4096,
+    2743,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "30375",
+     null,
+     "\\frac{243}{625}",
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "30375",
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/counting_and_probability/1009.json",
+   "level": 5,
+   "gold": "28",
+   "n_tokens": [
+    1170,
+    4096,
+    4096,
+    940
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "28",
+     "\\binom{n_1}{6}\\binom{n_2}{6} + 2\\binom{n_2}{6} + \\binom{n_3}{6}",
+     null,
+     "84"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "28",
+     null,
+     null,
+     "84"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/geometry/226.json",
+   "level": 1,
+   "gold": "180^\\circ",
+   "n_tokens": [
+    1040,
+    4096,
+    4096,
+    3599
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "90",
+     "2m\\angle H",
+     null,
+     "180"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "90",
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/precalculus/145.json",
+   "level": 4,
+   "gold": "\\begin{pmatrix} -7 \\\\ 16 \\\\ 5 \\end{pmatrix}",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/geometry/477.json",
+   "level": 3,
+   "gold": "216",
+   "n_tokens": [
+    887,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "76.37",
+     "",
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "76.37",
+     "",
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/2196.json",
+   "level": 5,
+   "gold": "\\frac{1}{4}",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1014.json",
+   "level": 3,
+   "gold": "50",
+   "n_tokens": [
+    4096,
+    592,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "50",
+     null,
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "50",
+     null,
+     null
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/515.json",
+   "level": 2,
+   "gold": "\\frac43",
+   "n_tokens": [
+    789,
+    724,
+    762,
+    637
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\frac{4}{3}",
+     "\\frac{4}{3}",
+     "\\frac{4}{3}",
+     "\\frac{4}{3}"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\frac{4}{3}",
+     "\\frac{4}{3}",
+     "\\frac{4}{3}",
+     "\\frac{4}{3}"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/number_theory/1090.json",
+   "level": 5,
+   "gold": "202",
+   "n_tokens": [
+    2323,
+    1180,
+    874,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "136",
+     "629",
+     "2014",
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "629",
+     "2014",
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1544.json",
+   "level": 5,
+   "gold": "6",
+   "n_tokens": [
+    1060,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "1",
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "1",
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1837.json",
+   "level": 3,
+   "gold": "34",
+   "n_tokens": [
+    3897,
+    866,
+    3199,
+    4057
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     "34",
+     "-64",
+     "34",
+     "34"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "-64",
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/number_theory/149.json",
+   "level": 4,
+   "gold": "66",
+   "n_tokens": [
+    862,
+    1436,
+    4096,
+    1306
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     "21",
+     "45",
+     null,
+     "66"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "pred": [
+     "21",
+     "45",
+     null,
+     "66"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/number_theory/13.json",
+   "level": 5,
+   "gold": "64",
+   "n_tokens": [
+    896,
+    4096,
+    1031,
+    2178
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "74",
+     null,
+     "64",
+     "114"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "pred": [
+     "74",
+     null,
+     "64",
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/precalculus/1172.json",
+   "level": 5,
+   "gold": "7",
+   "n_tokens": [
+    1265,
+    4096,
+    2504,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\frac{79}{89}",
+     null,
+     "\\frac{422\\sqrt{6}}{89}",
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\frac{79}{89}",
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1247.json",
+   "level": 3,
+   "gold": "-256",
+   "n_tokens": [
+    3400,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "-256",
+     null,
+     null,
+     null
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/prealgebra/1784.json",
+   "level": 2,
+   "gold": "326.5",
+   "n_tokens": [
+    249,
+    259,
+    322,
+    343
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     "326.5",
+     "55.15",
+     "326.5",
+     "326.5"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     "326.5",
+     "55.15",
+     "326.5",
+     "326.5"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/153.json",
+   "level": 4,
+   "gold": "\\frac 59",
+   "n_tokens": [
+    531,
+    493,
+    568,
+    664
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\frac{5}{99}",
+     "\\frac{1}{11}",
+     "\\frac{5}{9}",
+     "1"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "\\frac{5}{99}",
+     "\\frac{1}{11}",
+     "\\frac{5}{9}",
+     "1"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/geometry/183.json",
+   "level": 5,
+   "gold": "145^\\circ",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    1457
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "20"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "20"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/counting_and_probability/159.json",
+   "level": 5,
+   "gold": "28800",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/prealgebra/1640.json",
+   "level": 5,
+   "gold": "32",
+   "n_tokens": [
+    1066,
+    1166,
+    872,
+    802
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "8",
+     "32",
+     "32",
+     "16"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "8",
+     "32",
+     "32",
+     "16"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1210.json",
+   "level": 4,
+   "gold": "-13x+3",
+   "n_tokens": [
+    4096,
+    2247,
+    1028,
+    2641
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "-13x + 11",
+     "-10",
+     "9"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     "-10",
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/counting_and_probability/238.json",
+   "level": 4,
+   "gold": "10080",
+   "n_tokens": [
+    3188,
+    4096,
+    4096,
+    1286
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "2",
+     null,
+     null,
+     "8"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     "8"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/geometry/1140.json",
+   "level": 5,
+   "gold": "\\frac{3840}{289}",
+   "n_tokens": [
+    4096,
+    853,
+    2625,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "60",
+     "\\frac{480}{23}",
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     "60",
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/algebra/425.json",
+   "level": 3,
+   "gold": "-128",
+   "n_tokens": [
+    401,
+    414,
+    342,
+    469
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     false,
+     true
+    ],
+    "pred": [
+     "-128",
+     "-128",
+     "1",
+     "-128"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     false,
+     true
+    ],
+    "pred": [
+     "-128",
+     "-128",
+     "1",
+     "-128"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/algebra/2789.json",
+   "level": 1,
+   "gold": "47",
+   "n_tokens": [
+    414,
+    390,
+    367,
+    412
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "47",
+     "47",
+     "47",
+     "47"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "47",
+     "47",
+     "47",
+     "47"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/intermediate_algebra/1510.json",
+   "level": 5,
+   "gold": "0",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/precalculus/1202.json",
+   "level": 5,
+   "gold": "27",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/precalculus/285.json",
+   "level": 2,
+   "gold": "6",
+   "n_tokens": [
+    3935,
+    4096,
+    1288,
+    1395
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "4",
+     null,
+     "4",
+     "12"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     "4",
+     "12"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/prealgebra/2057.json",
+   "level": 4,
+   "gold": "90",
+   "n_tokens": [
+    4096,
+    4096,
+    443,
+    727
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     null,
+     "180",
+     "90",
+     "90"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     null,
+     null,
+     "90",
+     "90"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/number_theory/686.json",
+   "level": 2,
+   "gold": "4",
+   "n_tokens": [
+    539,
+    763,
+    890,
+    1375
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "4",
+     "4",
+     "4",
+     "0"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "pred": [
+     "4",
+     "4",
+     "4",
+     "0"
+    ],
+    "maj": true
+   }
+  },
+  {
+   "id": "test/prealgebra/1044.json",
+   "level": 5,
+   "gold": "5.4 \\text{ cents}",
+   "n_tokens": [
+    1218,
+    701,
+    858,
+    685
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "9.8",
+     "6.0",
+     "6.8",
+     "67.0"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "9.8",
+     "6.0",
+     "6.8",
+     "67.0"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/counting_and_probability/894.json",
+   "level": 5,
+   "gold": "540",
+   "n_tokens": [
+    765,
+    3019,
+    1037,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "120",
+     "6",
+     "720",
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "120",
+     null,
+     "720",
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/precalculus/989.json",
+   "level": 4,
+   "gold": "12",
+   "n_tokens": [
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/number_theory/737.json",
+   "level": 5,
+   "gold": "284",
+   "n_tokens": [
+    1300,
+    1596,
+    4069,
+    907
+   ],
+   "b4096": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "75",
+     "322",
+     "174",
+     "112"
+    ],
+    "maj": false
+   },
+   "b1536": {
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pred": [
+     "75",
+     null,
+     null,
+     "112"
+    ],
+    "maj": false
+   }
+  },
+  {
+   "id": "test/number_theory/572.json",
+   "level": 3,
+   "gold": "9",
+   "n_tokens": [
+    500,
+    2751,
+    834,
+    433
+   ],
+   "b4096": {
+    "correct": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pred": [
+     "9",
+     "9",
+     "9",
+     "9"
+    ],
+    "maj": true
+   },
+   "b1536": {
+    "correct": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "pred": [
+     "9",
+     null,
+     "9",
+     "9"
+    ],
+    "maj": true
+   }
+  }
+ ],
+ "paired": {
+  "sample1_4096_vs_1536": {
+   "diff": 0.03,
+   "ci95": [
+    0.01,
+    0.055
+   ],
+   "wins": 6,
+   "losses": 0
+  },
+  "maj4_4096_vs_1536": {
+   "diff": 0.03,
+   "ci95": [
+    0.0,
+    0.06
+   ],
+   "wins": 8,
+   "losses": 2
+  },
+  "maj4_vs_sample1_4096": {
+   "diff": 0.13,
+   "ci95": [
+    0.085,
+    0.18
+   ],
+   "wins": 27,
+   "losses": 1
+  }
+ },
+ "token_quantiles": {
+  "50": 1165,
+  "75": 4096,
+  "90": 4096,
+  "95": 4096,
+  "99": 4096
+ },
+ "by_level": {
+  "1": {
+   "n": 18,
+   "maj_hi": 0.833,
+   "s1_lo": 0.556
+  },
+  "2": {
+   "n": 36,
+   "maj_hi": 0.75,
+   "s1_lo": 0.556
+  },
+  "3": {
+   "n": 41,
+   "maj_hi": 0.61,
+   "s1_lo": 0.415
+  },
+  "4": {
+   "n": 51,
+   "maj_hi": 0.431,
+   "s1_lo": 0.255
+  },
+  "5": {
+   "n": 54,
+   "maj_hi": 0.185,
+   "s1_lo": 0.13
+  }
+ },
+ "elapsed_s": 468
+}

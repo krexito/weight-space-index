@@ -1,0 +1,724 @@
+{
+  "config": {
+    "student": "/vol/models/Qwen3.5-0.8B",
+    "teacher": "/vol/models/Qwen3.5-4B",
+    "n_test": 200,
+    "n_mmlu_test": 400,
+    "think_max_tokens": 4096,
+    "nothink_max_tokens": 1536,
+    "k_samples": 4,
+    "n_steps": 160,
+    "core_span": [
+      6,
+      18
+    ],
+    "router_layer": 12
+  },
+  "arms": {
+    "base_nothink": {
+      "n_total": 200,
+      "n_correct": 79,
+      "accuracy": 0.395,
+      "loop_killed_rate": 0.0,
+      "truncated_rate": 0.42,
+      "mean_tokens": 0.0
+    },
+    "base_think": {
+      "n_total": 200,
+      "n_correct": 7,
+      "accuracy": 0.035,
+      "loop_killed_rate": 0.48,
+      "truncated_rate": 0.5,
+      "mean_tokens": 4031.5
+    },
+    "base_think_rescue": {
+      "n_total": 200,
+      "n_correct": 8,
+      "accuracy": 0.04,
+      "loop_killed_rate": 0.48,
+      "truncated_rate": 0.5,
+      "mean_tokens": 4031.5
+    },
+    "p50c_think": {
+      "n_total": 200,
+      "n_correct": 10,
+      "accuracy": 0.05,
+      "loop_killed_rate": 0.035,
+      "truncated_rate": 0.945,
+      "mean_tokens": 4056.7
+    },
+    "p50c_think_rescue": {
+      "n_total": 200,
+      "n_correct": 10,
+      "accuracy": 0.05,
+      "loop_killed_rate": 0.035,
+      "truncated_rate": 0.945,
+      "mean_tokens": 4056.7
+    },
+    "telemetry_multi_think": {
+      "n_total": 200,
+      "n_correct": 7,
+      "accuracy": 0.035,
+      "loop_killed_rate": 0.48,
+      "truncated_rate": 0.5,
+      "mean_tokens": 4031.5
+    },
+    "telemetry_multi_rescue": {
+      "n_total": 200,
+      "n_correct": 8,
+      "accuracy": 0.04,
+      "loop_killed_rate": 0.48,
+      "truncated_rate": 0.5,
+      "mean_tokens": 4031.5
+    },
+    "lora_r8_routed": {
+      "n_total": 200,
+      "n_correct": 75,
+      "accuracy": 0.375,
+      "loop_killed_rate": 0.0,
+      "truncated_rate": 0.405,
+      "mean_tokens": 0.0
+    },
+    "lora_r8_s2k_routed": {
+      "n_total": 200,
+      "n_correct": 73,
+      "accuracy": 0.365,
+      "loop_killed_rate": 0.0,
+      "truncated_rate": 0.415,
+      "mean_tokens": 0.0
+    },
+    "loopres_r8_T2_routed": {
+      "n_total": 200,
+      "n_correct": 71,
+      "accuracy": 0.355,
+      "loop_killed_rate": 0.0,
+      "truncated_rate": 0.395,
+      "mean_tokens": 0.0
+    },
+    "loopres_r8_T3_routed": {
+      "n_total": 200,
+      "n_correct": 72,
+      "accuracy": 0.36,
+      "loop_killed_rate": 0.0,
+      "truncated_rate": 0.44,
+      "mean_tokens": 0.0
+    },
+    "max_maj4": {
+      "n_total": 200,
+      "n_correct": 96,
+      "accuracy": 0.48,
+      "loop_killed_rate": 0.0,
+      "truncated_rate": 0.0,
+      "mean_tokens": 0.0
+    },
+    "max_conf_maj4": {
+      "n_total": 200,
+      "n_correct": 96,
+      "accuracy": 0.48,
+      "loop_killed_rate": 0.0,
+      "truncated_rate": 0.0,
+      "mean_tokens": 0.0
+    },
+    "max_pass4_oracle": {
+      "n_total": 200,
+      "n_correct": 106,
+      "accuracy": 0.53,
+      "loop_killed_rate": 0.0,
+      "truncated_rate": 0.0,
+      "mean_tokens": 0.0
+    }
+  },
+  "mmlu": {
+    "base": {
+      "all_400": {
+        "n_total": 400,
+        "n_correct": 204,
+        "accuracy": 0.51,
+        "mean_abcd_prob_mass": 0.9962,
+        "router_fire_rate": 0.0,
+        "router_fired_count": 0
+      },
+      "non_math": {
+        "n_total": 371,
+        "n_correct": 196,
+        "accuracy": 0.5283,
+        "mean_abcd_prob_mass": 0.9972,
+        "router_fire_rate": 0.0,
+        "router_fired_count": 0
+      },
+      "router_fire_rate": 0.0,
+      "accuracy": 0.51,
+      "n_correct": 204,
+      "n_total": 400
+    },
+    "p50c_think": {
+      "all_400": {
+        "n_total": 400,
+        "n_correct": 207,
+        "accuracy": 0.5175,
+        "mean_abcd_prob_mass": 0.9965,
+        "router_fire_rate": 0.0,
+        "router_fired_count": 0,
+        "delta_vs_base": 0.0075,
+        "ci95_vs_base": [
+          -0.005,
+          0.02
+        ],
+        "gained": 5,
+        "lost": 2,
+        "exact_pred_match_vs_base": 0.97,
+        "mean_choice_kl": 0.00388,
+        "paired_vs_base": {
+          "n": 400,
+          "acc_a": 0.5175,
+          "acc_b": 0.51,
+          "diff": 0.0075,
+          "ci95": [
+            -0.005,
+            0.02
+          ],
+          "wins": 5,
+          "losses": 2,
+          "both_correct": 202,
+          "net": 3
+        }
+      },
+      "non_math": {
+        "n_total": 371,
+        "n_correct": 198,
+        "accuracy": 0.5337,
+        "mean_abcd_prob_mass": 0.9974,
+        "router_fire_rate": 0.0,
+        "router_fired_count": 0,
+        "delta_vs_base": 0.0054,
+        "ci95_vs_base": [
+          -0.0081,
+          0.0189
+        ],
+        "gained": 4,
+        "lost": 2,
+        "exact_pred_match_vs_base": 0.973,
+        "mean_choice_kl": 0.003764,
+        "paired_vs_base": {
+          "n": 371,
+          "acc_a": 0.5337,
+          "acc_b": 0.5283,
+          "diff": 0.0054,
+          "ci95": [
+            -0.0081,
+            0.0189
+          ],
+          "wins": 4,
+          "losses": 2,
+          "both_correct": 194,
+          "net": 2
+        }
+      },
+      "router_fire_rate": 0.0,
+      "accuracy": 0.5175,
+      "n_correct": 207,
+      "n_total": 400,
+      "delta_vs_base": 0.0075,
+      "mean_choice_kl": 0.00388,
+      "exact_pred_match_vs_base": 0.97,
+      "paired_vs_base": {
+        "n": 400,
+        "acc_a": 0.5175,
+        "acc_b": 0.51,
+        "diff": 0.0075,
+        "ci95": [
+          -0.005,
+          0.02
+        ],
+        "wins": 5,
+        "losses": 2,
+        "both_correct": 202,
+        "net": 3
+      }
+    },
+    "telemetry_multi_think": {
+      "all_400": {
+        "n_total": 400,
+        "n_correct": 204,
+        "accuracy": 0.51,
+        "mean_abcd_prob_mass": 0.9962,
+        "router_fire_rate": 0.0,
+        "router_fired_count": 0,
+        "delta_vs_base": 0.0,
+        "ci95_vs_base": [
+          0.0,
+          0.0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "exact_pred_match_vs_base": 1.0,
+        "mean_choice_kl": 0.0,
+        "paired_vs_base": {
+          "n": 400,
+          "acc_a": 0.51,
+          "acc_b": 0.51,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "both_correct": 204,
+          "net": 0
+        }
+      },
+      "non_math": {
+        "n_total": 371,
+        "n_correct": 196,
+        "accuracy": 0.5283,
+        "mean_abcd_prob_mass": 0.9972,
+        "router_fire_rate": 0.0,
+        "router_fired_count": 0,
+        "delta_vs_base": 0.0,
+        "ci95_vs_base": [
+          0.0,
+          0.0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "exact_pred_match_vs_base": 1.0,
+        "mean_choice_kl": 0.0,
+        "paired_vs_base": {
+          "n": 371,
+          "acc_a": 0.5283,
+          "acc_b": 0.5283,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "both_correct": 196,
+          "net": 0
+        }
+      },
+      "router_fire_rate": 0.0,
+      "accuracy": 0.51,
+      "n_correct": 204,
+      "n_total": 400,
+      "delta_vs_base": 0.0,
+      "mean_choice_kl": 0.0,
+      "exact_pred_match_vs_base": 1.0,
+      "paired_vs_base": {
+        "n": 400,
+        "acc_a": 0.51,
+        "acc_b": 0.51,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "both_correct": 204,
+        "net": 0
+      }
+    },
+    "lora_r8_routed": {
+      "all_400": {
+        "n_total": 400,
+        "n_correct": 205,
+        "accuracy": 0.5125,
+        "mean_abcd_prob_mass": 0.9908,
+        "router_fire_rate": 0.01,
+        "router_fired_count": 4,
+        "delta_vs_base": 0.0025,
+        "ci95_vs_base": [
+          0.0,
+          0.0075
+        ],
+        "gained": 1,
+        "lost": 0,
+        "exact_pred_match_vs_base": 0.9975,
+        "mean_choice_kl": 0.004064,
+        "paired_vs_base": {
+          "n": 400,
+          "acc_a": 0.5125,
+          "acc_b": 0.51,
+          "diff": 0.0025,
+          "ci95": [
+            0.0,
+            0.0075
+          ],
+          "wins": 1,
+          "losses": 0,
+          "both_correct": 204,
+          "net": 1
+        }
+      },
+      "non_math": {
+        "n_total": 371,
+        "n_correct": 196,
+        "accuracy": 0.5283,
+        "mean_abcd_prob_mass": 0.9972,
+        "router_fire_rate": 0.0,
+        "router_fired_count": 0,
+        "delta_vs_base": 0.0,
+        "ci95_vs_base": [
+          0.0,
+          0.0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "exact_pred_match_vs_base": 1.0,
+        "mean_choice_kl": 0.0,
+        "paired_vs_base": {
+          "n": 371,
+          "acc_a": 0.5283,
+          "acc_b": 0.5283,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "both_correct": 196,
+          "net": 0
+        }
+      },
+      "router_fire_rate": 0.01,
+      "accuracy": 0.5125,
+      "n_correct": 205,
+      "n_total": 400,
+      "delta_vs_base": 0.0025,
+      "mean_choice_kl": 0.004064,
+      "exact_pred_match_vs_base": 0.9975,
+      "paired_vs_base": {
+        "n": 400,
+        "acc_a": 0.5125,
+        "acc_b": 0.51,
+        "diff": 0.0025,
+        "ci95": [
+          0.0,
+          0.0075
+        ],
+        "wins": 1,
+        "losses": 0,
+        "both_correct": 204,
+        "net": 1
+      }
+    },
+    "lora_r8_s2k_routed": {
+      "all_400": {
+        "n_total": 400,
+        "n_correct": 205,
+        "accuracy": 0.5125,
+        "mean_abcd_prob_mass": 0.9904,
+        "router_fire_rate": 0.01,
+        "router_fired_count": 4,
+        "delta_vs_base": 0.0025,
+        "ci95_vs_base": [
+          0.0,
+          0.0075
+        ],
+        "gained": 1,
+        "lost": 0,
+        "exact_pred_match_vs_base": 0.995,
+        "mean_choice_kl": 0.004618,
+        "paired_vs_base": {
+          "n": 400,
+          "acc_a": 0.5125,
+          "acc_b": 0.51,
+          "diff": 0.0025,
+          "ci95": [
+            0.0,
+            0.0075
+          ],
+          "wins": 1,
+          "losses": 0,
+          "both_correct": 204,
+          "net": 1
+        }
+      },
+      "non_math": {
+        "n_total": 371,
+        "n_correct": 196,
+        "accuracy": 0.5283,
+        "mean_abcd_prob_mass": 0.9972,
+        "router_fire_rate": 0.0,
+        "router_fired_count": 0,
+        "delta_vs_base": 0.0,
+        "ci95_vs_base": [
+          0.0,
+          0.0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "exact_pred_match_vs_base": 1.0,
+        "mean_choice_kl": 0.0,
+        "paired_vs_base": {
+          "n": 371,
+          "acc_a": 0.5283,
+          "acc_b": 0.5283,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "both_correct": 196,
+          "net": 0
+        }
+      },
+      "router_fire_rate": 0.01,
+      "accuracy": 0.5125,
+      "n_correct": 205,
+      "n_total": 400,
+      "delta_vs_base": 0.0025,
+      "mean_choice_kl": 0.004618,
+      "exact_pred_match_vs_base": 0.995,
+      "paired_vs_base": {
+        "n": 400,
+        "acc_a": 0.5125,
+        "acc_b": 0.51,
+        "diff": 0.0025,
+        "ci95": [
+          0.0,
+          0.0075
+        ],
+        "wins": 1,
+        "losses": 0,
+        "both_correct": 204,
+        "net": 1
+      }
+    },
+    "loopres_r8_T2_routed": {
+      "all_400": {
+        "n_total": 400,
+        "n_correct": 206,
+        "accuracy": 0.515,
+        "mean_abcd_prob_mass": 0.9916,
+        "router_fire_rate": 0.01,
+        "router_fired_count": 4,
+        "delta_vs_base": 0.005,
+        "ci95_vs_base": [
+          0.0,
+          0.0125
+        ],
+        "gained": 2,
+        "lost": 0,
+        "exact_pred_match_vs_base": 0.995,
+        "mean_choice_kl": 0.003882,
+        "paired_vs_base": {
+          "n": 400,
+          "acc_a": 0.515,
+          "acc_b": 0.51,
+          "diff": 0.005,
+          "ci95": [
+            0.0,
+            0.0125
+          ],
+          "wins": 2,
+          "losses": 0,
+          "both_correct": 204,
+          "net": 2
+        }
+      },
+      "non_math": {
+        "n_total": 371,
+        "n_correct": 196,
+        "accuracy": 0.5283,
+        "mean_abcd_prob_mass": 0.9972,
+        "router_fire_rate": 0.0,
+        "router_fired_count": 0,
+        "delta_vs_base": 0.0,
+        "ci95_vs_base": [
+          0.0,
+          0.0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "exact_pred_match_vs_base": 1.0,
+        "mean_choice_kl": 0.0,
+        "paired_vs_base": {
+          "n": 371,
+          "acc_a": 0.5283,
+          "acc_b": 0.5283,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "both_correct": 196,
+          "net": 0
+        }
+      },
+      "router_fire_rate": 0.01,
+      "accuracy": 0.515,
+      "n_correct": 206,
+      "n_total": 400,
+      "delta_vs_base": 0.005,
+      "mean_choice_kl": 0.003882,
+      "exact_pred_match_vs_base": 0.995,
+      "paired_vs_base": {
+        "n": 400,
+        "acc_a": 0.515,
+        "acc_b": 0.51,
+        "diff": 0.005,
+        "ci95": [
+          0.0,
+          0.0125
+        ],
+        "wins": 2,
+        "losses": 0,
+        "both_correct": 204,
+        "net": 2
+      }
+    }
+  },
+  "arm_mb": {
+    "base_nothink": 0.0,
+    "base_think": 0.0,
+    "base_think_rescue": 0.0,
+    "p50c_think": 0.01,
+    "p50c_think_rescue": 0.01,
+    "telemetry_multi_think": 0.0,
+    "telemetry_multi_rescue": 0.0,
+    "lora_r8_routed": 10.321,
+    "lora_r8_s2k_routed": 1.429,
+    "loopres_r8_T2_routed": 10.356,
+    "loopres_r8_T3_routed": 10.356,
+    "max_maj4": 10.321,
+    "max_conf_maj4": 10.321,
+    "max_pass4_oracle": 10.321
+  },
+  "telemetry_meta": {
+    "n_loop_snips": 6,
+    "n_healthy_snips": 6,
+    "picked": []
+  },
+  "router_report": {
+    "layer": 12,
+    "math_fire_rate": 0.945,
+    "nonmath_mmlu_fires": "4/400",
+    "prose_fires": "0/24"
+  },
+  "s2k_hess_err": 21.1451,
+  "track3_backbone": "lora_r8_routed",
+  "paired_ci95": {
+    "p50c_think_rescue_vs_base_think": {
+      "n": 200,
+      "acc_a": 0.05,
+      "acc_b": 0.035,
+      "diff": 0.015,
+      "ci95": [
+        -0.015,
+        0.045
+      ],
+      "wins": 7,
+      "losses": 4,
+      "both_correct": 3,
+      "net": 3
+    },
+    "telemetry_multi_rescue_vs_base_think": {
+      "n": 200,
+      "acc_a": 0.04,
+      "acc_b": 0.035,
+      "diff": 0.005,
+      "ci95": [
+        0.0,
+        0.015
+      ],
+      "wins": 1,
+      "losses": 0,
+      "both_correct": 7,
+      "net": 1
+    },
+    "lora_r8_routed_vs_base_nothink": {
+      "n": 200,
+      "acc_a": 0.375,
+      "acc_b": 0.395,
+      "diff": -0.02,
+      "ci95": [
+        -0.085,
+        0.045
+      ],
+      "wins": 19,
+      "losses": 23,
+      "both_correct": 56,
+      "net": -4
+    },
+    "lora_r8_s2k_routed_vs_lora_r8_routed": {
+      "n": 200,
+      "acc_a": 0.365,
+      "acc_b": 0.375,
+      "diff": -0.01,
+      "ci95": [
+        -0.06,
+        0.04
+      ],
+      "wins": 13,
+      "losses": 15,
+      "both_correct": 60,
+      "net": -2
+    },
+    "loopres_r8_T2_routed_vs_lora_r8_routed": {
+      "n": 200,
+      "acc_a": 0.355,
+      "acc_b": 0.375,
+      "diff": -0.02,
+      "ci95": [
+        -0.075,
+        0.03
+      ],
+      "wins": 12,
+      "losses": 16,
+      "both_correct": 59,
+      "net": -4
+    },
+    "loopres_r8_T2_routed_vs_base_nothink": {
+      "n": 200,
+      "acc_a": 0.355,
+      "acc_b": 0.395,
+      "diff": -0.04,
+      "ci95": [
+        -0.1,
+        0.02
+      ],
+      "wins": 15,
+      "losses": 23,
+      "both_correct": 56,
+      "net": -8
+    },
+    "max_conf_maj4_vs_base_nothink": {
+      "n": 200,
+      "acc_a": 0.48,
+      "acc_b": 0.395,
+      "diff": 0.085,
+      "ci95": [
+        0.02,
+        0.145
+      ],
+      "wins": 30,
+      "losses": 13,
+      "both_correct": 66,
+      "net": 17
+    },
+    "max_conf_maj4_vs_lora_r8_routed": {
+      "n": 200,
+      "acc_a": 0.48,
+      "acc_b": 0.375,
+      "diff": 0.105,
+      "ci95": [
+        0.045,
+        0.165
+      ],
+      "wins": 29,
+      "losses": 8,
+      "both_correct": 67,
+      "net": 21
+    }
+  },
+  "elapsed_min": 45.89
+}
