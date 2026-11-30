@@ -485,6 +485,20 @@ class SideTransformerLoopedWrapper(ts.SplitDepthLoopedWrapper):
         self._step_pkv_id = None
 
 
+_PROSE_POOL: list[str] | None = None
+
+
+def default_prose_pool() -> list[str]:
+    """Alpaca outputs used by the prose guard: train[:1200] outputs > 20 chars, minus 300..339 (the prose-PPL eval texts)."""
+    global _PROSE_POOL
+    if _PROSE_POOL is None:
+        from datasets import load_dataset
+        alp = load_dataset("tatsu-lab/alpaca", split="train[:1200]")
+        out = [str(r["output"]).strip() for r in alp if len(str(r["output"]).strip()) > 20]
+        _PROSE_POOL = out[:300] + out[340:]
+    return _PROSE_POOL
+
+
 def _train_arm(
     model: nn.Module,
     tok,
@@ -499,8 +513,25 @@ def _train_arm(
     seed: int = 42,
     max_ans_tok: int = 64,
     cosine_lr: bool = False,
+    prose_kl: float = 1.0,
+    prose_pool: list[str] | None = None,
 ) -> dict:
+    """Train a z bus on (prompt, answer) pairs.
+
+    prose_kl (default 1.0, the standard since 2026-11-30): each step also adds prose_kl * KL(base || bus) on 4 prose texts
+    (default: default_prose_pool()), base = the same model with z off and 1 pass. It removes the bus's prose damage and
+    most collateral damage at no skill cost (research/findings.md, "Prose-guarded z bus"). Prose batches come from their
+    own rng, so the skill batches are identical for any prose_kl. Needs a wrapper with z_scale (SideTransformerLoopedWrapper);
+    pass prose_kl=0.0 for the unguarded recipe of earlier runs or for the MLP bus.
+    """
     dev = next(model.parameters()).device
+    if prose_kl > 0 and not issubclass(wrapper_cls, SideTransformerLoopedWrapper):
+        raise ValueError(f"prose_kl needs a wrapper with z_scale; {wrapper_cls.__name__} has none (pass prose_kl=0.0)")
+    prose_ids: list[list[int]] = []
+    if prose_kl > 0:
+        pool = prose_pool if prose_pool is not None else default_prose_pool()
+        prose_ids = [x for x in (tok(t, add_special_tokens=False).input_ids[:128] for t in pool) if len(x) >= 16]
+    prose_rng = random.Random(seed + 7)
     rng = random.Random(seed)
     torch.manual_seed(seed)
     im_end_id = tok.convert_tokens_to_ids("<|im_end|>")
@@ -531,11 +562,12 @@ def _train_arm(
 
     bus.train()
     losses = []
+    kls: list[float] = []
     t0 = time.time()
 
     micro_bs = 4 if max_ans_tok > 96 else bs
     n_micro = max(1, (bs + micro_bs - 1) // micro_bs)
-    with wrapper_cls(model, bus, n_loops=n_loops, grad_ckpt=False):
+    with wrapper_cls(model, bus, n_loops=n_loops, grad_ckpt=False) as wrap:
         for step in range(1, steps + 1):
             chunk_all = rng.choices(tok_pairs, k=bs)
             opt.zero_grad(set_to_none=True)
@@ -557,13 +589,34 @@ def _train_arm(
                 loss = F.cross_entropy(logits[:, :-1][mask], inp[:, 1:][mask]) / float(n_micro)
                 loss.backward()
                 step_loss += float(loss.item())
+            if prose_ids:
+                pr = prose_rng.sample(prose_ids, min(4, len(prose_ids)))
+                Lp = max(map(len, pr))
+                pinp = torch.full((len(pr), Lp), tok.pad_token_id, dtype=torch.long, device=dev)
+                patt = torch.zeros((len(pr), Lp), dtype=torch.long, device=dev)
+                for j, x in enumerate(pr):
+                    pinp[j, : len(x)] = torch.tensor(x, dtype=torch.long, device=dev)
+                    patt[j, : len(x)] = 1
+                pm = patt.bool()
+                wrap.z_scale, wrap.n_loops = 0.0, 1  # exactly the frozen base
+                try:
+                    with torch.no_grad():
+                        base_lp = torch.log_softmax(
+                            model(input_ids=pinp, attention_mask=patt, use_cache=False).logits.float()[pm], -1)
+                finally:
+                    wrap.z_scale, wrap.n_loops = 1.0, n_loops
+                bus_lp = torch.log_softmax(model(input_ids=pinp, attention_mask=patt, use_cache=False).logits.float()[pm], -1)
+                kl = (base_lp.exp() * (base_lp - bus_lp)).sum(-1).mean()
+                (prose_kl * kl).backward()
+                kls.append(float(kl.item()))
             torch.nn.utils.clip_grad_norm_(bus.parameters(), 1.0)
             opt.step()
             if sched is not None:
                 sched.step()
             losses.append(step_loss)
             if step in (1, steps // 2, steps) or step % 60 == 0:
-                print(f"  [{tag} T={n_loops}] step {step}/{steps} loss={losses[-1]:.4f} ({time.time() - t0:.1f}s)", flush=True)
+                kl_s = f" kl={kls[-1]:.4f}" if kls else ""
+                print(f"  [{tag} T={n_loops}] step {step}/{steps} loss={losses[-1]:.4f}{kl_s} ({time.time() - t0:.1f}s)", flush=True)
 
     bus.eval()
     return {
@@ -572,6 +625,8 @@ def _train_arm(
         "size_mb_fp16": bus.size_mb_fp16(),
         "n_train_pairs": len(tok_pairs),
         "max_ans_tok": max_ans_tok,
+        "prose_kl": prose_kl,
+        "final_prose_kl": round(float(np.mean(kls[-20:])), 5) if kls else None,
     }
 
 
@@ -735,7 +790,7 @@ def main() -> None:
         tr = _train_arm(
             model, tok, bus, w_cls, T, train_pairs,
             steps=steps, bs=8, lr=lr, tag=arm_name, seed=45,
-            max_ans_tok=max_ans_tok, cosine_lr=a.large_data,
+            max_ans_tok=max_ans_tok, cosine_lr=a.large_data, prose_kl=0.0,  # original unguarded sweep (MLP arms too)
         )
         train_stats[arm_name] = tr
         bus.loopres.reset_telemetry()

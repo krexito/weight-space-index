@@ -39,6 +39,7 @@ One line per finding. Numbers, caveats and files: **`research/findings.md`** (se
 - Keep `WSI_SPEC` off for batch evaluation. Structured pruning default: uniform `energy+recon`.
 - Refusal work: screen on the token-0 onset window, batch each control set separately with identical batching in every arm, require `toxic_kept >= 0.90` AND `recovered >= 0.50`, and report `success_with_style`.
 - Agent-tool subagents get this file injected. A truly blind agent needs `claude -p` in a folder outside the repo.
+- Train z buses with the prose guard: `st._train_arm(prose_kl=1.0)` is the default (KL to base on Alpaca); it fixes prose and collateral damage, not cross-skill isolation (keep the router). `prose_kl=0` only for old controls.
 - Models with remote code (Aion): pin `transformers==5.23.0` (5.24.0 renames the generation cache; Aion then output garbage with no error; pinning restored the base); check the unpatched base first.
 
 **Loops: Qwen3.5**
@@ -54,6 +55,8 @@ One line per finding. Numbers, caveats and files: **`research/findings.md`** (se
 - **Screen vs exam** (6 known patches, MATH-500): the 1-pass screen ranks the blind pick L10 (`10.7%`) first, above p50c (`28.7%`) and our GSM8K patch (`20.7%`); suppression is not escape. Selection needs an escape test.
 - **Escape test** (98 elicit cuts, MATH-500): continuing from the loop cut, escape vs restart + NLL guard orders the known patches like the exam (Spearman `0.75-0.80`); the L10 pick ties restart. Use it to select.
 - **Blind escape-selected search** (MATH-500): 108 candidates, picks L15 (p50c's layer) blind; test `18.0%` vs old pick `10.7%`, ties our GSM8K patch `20.7%`, below p50c `28.7%`. Escape filters junk; ranks top ones noisily.
+- **Gradient screen** (GSM8K, 60 configs, 1 backward/seq): orders accuracy better than the 1-pass screen (`0.45` vs `0.36`, winner #1); worse on loop_killed, can't pick alpha. Prefilter only; layer read maps: no value.
+- **Causal diagnose** (stored gradients in traces): offline screen = online (rho `1.0`), 57x faster than online, 438x vs 1-pass; disagrees with the 1-pass screen (`-0.57`); causal top site L7 attn, p50c sites rank low.
 - **Self-gating router** and **self-gate veto**: the patch's own direction is a usable router; as a veto it keeps the MoI gain (`55.5%`) and cuts false switch-ons `12/23 -> 3/23`.
 - **Router calibration** (596 saved answers, no generation): the veto's 1% token threshold sits at the knee: all 480 loops on, `3/59` correct healthy answers on (`29/116` healthy); per-answer thresholds lose loops.
 - **Final-layer sensor token** (saved answers): a linear readout of the last layer (what a spare vocab row gives in vLLM) detects loops almost like the L13-14 veto (AUC `0.969` vs `0.980`; same `3/59` correct healthy on, `480/480` loops, ~100 tokens later).
@@ -64,6 +67,7 @@ One line per finding. Numbers, caveats and files: **`research/findings.md`** (se
 - **Cut state vs clean rescue rates** (CPU): with 8-sample labels the cut state predicts difficulty (sensor vs restart rate rho `-0.41`) but not the patch's gain (all CIs incl. 0); gain peaks on borderline loops (`+46` pts).
 - **Never-rescued cuts**: 48/54 are loop-bound (74% of futures loop again, 11% finish wrong); 15/54 are solved by an always-on arm from token 0. The ceiling is loop depth at the cut, not model skill.
 - **Reading correctness** (Qwen2.5-1.5B, MATH-500): hidden-state probes hit AUC `0.84` but confidence + length fitted give `0.83`; the probe adds nothing (`+0.015`, CI incl. 0). Internals = confidence here.
+- **Settling gate** (0.8B, MMLU turn 1): logit-lens settling does not tell right from wrong (AUC `0.54` vs answer prob `0.72`); combining all lens signals adds nothing. Negative.
 - **Refusal patch vs random direction** (LFM3, fresh prompts): patch recovers `70.5%` / keeps `97.0%` toxic; random dirs, same alpha+router, `0-8.5%`; system prompt `41.1%` / `91.6%`. The direction is the gain.
 - **Escape selection for refusal** (LFM3, 24 edits, same router): 64-token escape ranks like the exam (Spearman `0.85` grid-only) vs screen `0.32`; its pick ties the shipped patch (`70.5%`). Style untested (none failed).
 - **Two patches, same matrices** (LFM3): routed, exactly additive (A `70.5%` recovery kept; B toxic `+10.5` kept; together over-ref `53.7->20%`, toxic `83->91%`); always on, B's gain halves. Routing makes stacking safe.
@@ -114,6 +118,8 @@ One line per finding. Numbers, caveats and files: **`research/findings.md`** (se
 - **MoI Weight & Memory Streaming CDN**: `19.5 KB` shards, ~3 ms attach.
 - **Two `.moipatch` files at once**: no interference seen (weak test, no shared matrix).
 - **Router false hits**: negative; no arm is a safe cache for "same problem, new numbers".
+- **Full-model neuron paging** (GPT-2/OPT-125m): per-token index fails (50% budget PPL `158` vs oracle `53`, full `49`); only a trained router nears oracle; ~43 MB/token transfer. Why zones replaced it.
+- **LoRA anatomy** (8 Predibase adapters, Mistral-7B, weights only): energy in the last third (L28-31), 2-3 directions each; A overlap `0.80` is shared init, B overlap `0.01-0.03`. Compare on B.
 - **Reasoning-to-MoI Projective Distillation**: routing is invariant, projective generation is negative.
 - **Pocket MoE Ceiling** / **Pocket MoE Controls**: 4B -> 0.8B; WSI ahead of random layers at ~1.7 MB (`91.7%` vs `80.6%`, CI includes 0); at 27 MB one unrouted LoRA wins.
 - **Real-World `MATH-500` + `MMLU` Pocket MoE**: negative for WSI and splitting; the Layer-12 router does shield from forgetting (`0.0%` fires off-domain).
@@ -144,7 +150,10 @@ One line per finding. Numbers, caveats and files: **`research/findings.md`** (se
 - **0.8B vote curve to k=8** (MATH-500, no-think, 4096): maj@1/2/4/8 `37.5/41.5/49.0/56.5%` (8 vs 4 `+7.5`, CI `[+4,+11.5]`), pass@8 `66.5%`; still rising. Best 0.8B score so far, zero training.
 - **Loop phase test** (`z_math` T=3 cartridge, Qwen2.5-3B): T=1..9 changes GSM8K NLL <0.005 and acc `60-62.5%` (T=1 `61.3%`); no minima at 3/6/9, updates drift one way (cos `0.75->0.99`), no cancellation. Gain is the z bus.
 - **z bus vs LoRA** (Qwen2.5-3B, GSM8K, same 1.5k pairs/360 steps/~7 MB, paired): tie; bus T=1 `57.5%`, T=3 `55.0%`, LoRA r=2 `56.25%` (CIs ~`±10`), base `21.25%`; loop costs 2.6x train, 3x eval.
+- **Prose-guarded z bus** (KL to base on Alpaca, 3 seeds x 200): fixes prose (`7.6->6.7`) at no cost (3 seeds, 1-seed `66%` was noise); on z_code/z_safety also WikiText, GSM8K `+16-18`, corrig. `+25`; keeps tox. Use lambda 1.
 - **Native loop and phase test** (Ouro-2.6B, no training): passes 1->4 lift ARC `43.7->57.3%`, PPL `71.8->12.0`; updates near orthogonal (cos `~0.1`), no cycle; passes 5-8 decline slowly, damping halves it, never beats pass 4.
+- **LoopedWSP compiled nets** (CPU): 25 read blind from weights into coherent archetypes (171 ms each); fragile as co-processor: fp16 `33%`, bf16 acts `53%`, noise `1e-4` `76%`, RMSNorm `22%`.
+- **Looped-Qwen3.8-27B weight scan** (CPU): extra passes keep ~1.3% of the previous pass (`tanh(g_state)` 0.013), same LoRA every pass (gate 1.002), half the delta is a coda LoRA: a cartridge, not a loop (GPU check pending).
 - **EditFormer-in-MLP (`18M` TinyStories, L4)**: `parallel_editformer_mlp` beats MatFormer (`7.99/8.01/8.08` vs `8.10/8.15/8.33` PPL); fused `1.12-1.16x` speedup; domain sides cut GSM8K `16.4x` & Wiki `6.3x` (needs router).
 - **Dual-Bus `EditFormer` (`wsi/editformer.py`, CPU + `18M` A10)**: feed-forward `z` gives `hydra=1.0` & `c_drift=0`, `5x` voice-safe (`rep4<=.053`), `z=0` `ΔPPL -0.43`; `static` drops `tox` `77.8->11.1%` (still needs router).
 - **4-bit Marlin+GPTQ + `0.91 MB` `z_shield` (`Qwen2.5-3B-Inst`, A10)**: CUDA `-67%` VRAM (`5.85->1.94 GB`), CUDAGraph `113/1218 tok/s` (`1.88x`), GPTQ `ppl 1.40`; routed `z_shield` (`0%` GSM8K) `100%` framed tox, `12.5%` syco.
@@ -161,4 +170,5 @@ One line per finding. Numbers, caveats and files: **`research/findings.md`** (se
 
 - **WSI Git Studio / VCS IDE (`feat/wsi-vcs-ide`):** Live local web backend (click-to-`commit`/`branch`/`merge`/`revert` from the GitHub UI), real-time diff streaming from MCP pair-programming sessions, and merging `feat/wsi-vcs-ide` into `main` once polished.
 - **Open-Prompt Blind Agent A/B (v2 — fix router-sign & telemetry skip):** Re-run open-ended `Phi-4-mini` A/B (no recipe hints) after enforcing `wsi_surgery_telemetry` + `wsi_calibrate_safety_router` + `wsi_vcs` commit tracking so the agent doesn't invert the router sign or pick `L0`.
+- **Looped-Qwen3.8-27B flat vs T=2 (parked, user short on credits, ~$1.5-2.5 A100-80GB):** port `looped_qwen38.py` (MLX) to PyTorch; teacher-forced MMLU-Pro / GSM8K gold NLL / PPL for base, T=2, T=3, LoopCD, and a flat arm (adapters on, no first pass, no carried state). Flat ~= T=2 means cartridge, not loop (see weight scan).
 - **Atlas Expansion (100+ models / Tome-1 & Tome-2):** Scale the 3-Tome Atlas past 80 models into a queryable benchmark of what works vs fails across architectures.

@@ -48,7 +48,7 @@ app = modal.App("wsi-zbus-vs-lora", image=image)
 
 
 @app.function(gpu=["L4", "A10G"], volumes={"/vol": vol}, timeout=60 * 60)
-def run(smoke: bool = False, r8: bool = False) -> str:
+def run(smoke: bool = False, r8: bool = False, reg: bool = False) -> str:
     import subprocess
     import sys
     import threading
@@ -58,7 +58,7 @@ def run(smoke: bool = False, r8: bool = False) -> str:
     subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv"])
     cmd = [sys.executable, "-u", "/root/wsi/scripts/experiment_zbus_vs_lora.py", "--out", out,
            "--ckpt-dir", f"/vol/editformer/zbus_vs_lora_{tag}_ckpt"] + (["--smoke"] if smoke else []) + (
-        ["--r8"] if r8 else [])
+        ["--r8"] if r8 else []) + (["--reg"] if reg else [])
     stop = threading.Event()
     threading.Thread(target=lambda: [vol.commit() for _ in iter(lambda: stop.wait(60), True)], daemon=True).start()
     rc = subprocess.run(cmd, cwd="/root/wsi").returncode
@@ -70,5 +70,5 @@ def run(smoke: bool = False, r8: bool = False) -> str:
 
 
 @app.local_entrypoint()
-def main(smoke: bool = False, r8: bool = False):
-    print("result in volume wsi-runs:", run.remote(smoke, r8))
+def main(smoke: bool = False, r8: bool = False, reg: bool = False):
+    print("result in volume wsi-runs:", run.remote(smoke, r8, reg))

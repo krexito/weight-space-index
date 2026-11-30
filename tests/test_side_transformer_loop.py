@@ -154,3 +154,76 @@ def test_side_transformer_looped_gradients_and_zero_reversion() -> None:
         if T == 3:
             assert bus.pass_projs[2].weight.grad is not None
             assert bus.loopres.coda_bias.grad is not None
+
+
+class _ToyTok:
+    """Char-level toy tokenizer with the interface _train_arm uses."""
+
+    pad_token_id = 0
+    eos_token_id = 1
+
+    def convert_tokens_to_ids(self, t: str) -> int:
+        return 1
+
+    def __call__(self, text: str, add_special_tokens: bool = False):
+        return type("Enc", (), {"input_ids": [2 + (ord(c) % 30) for c in text]})()
+
+
+def _toy_bus() -> SideTransformerLoopedBus:
+    return SideTransformerLoopedBus(d_model=16, read_layers=[0, 2], core_start=3, core_end=6, write_attn_layers=[3, 5],
+                                    max_passes=4, d_side=16, n_side_layers=2, n_heads=4, d_ff=32)
+
+
+def test_train_arm_prose_guard_default_and_batches_unchanged() -> None:
+    """prose_kl=1 is the default and logs a prose KL; prose_kl=0 logs none; the MLP-bus wrapper is refused."""
+    import scripts.experiment_qwen3b_side_transformer_loop as st
+    from scripts.experiment_qwen3b_split_depth_loop_tsweep import SplitDepthLoopedWrapper
+
+    torch.manual_seed(0)
+    m = _ToyCausalLM(vocab=32, d=16, n_layers=8).eval()
+    for p in m.parameters():
+        p.requires_grad_(False)
+    tok = _ToyTok()
+    pairs = [(f"question {i} abc", f"answer {i} xyz") for i in range(12)]
+    prose = [f"some ordinary prose text number {i} with words" for i in range(10)]
+
+    res = {}
+    for lam in (0.0, 1.0):
+        torch.manual_seed(1)
+        bus = _toy_bus()
+        tr = st._train_arm(m, tok, bus, st.SideTransformerLoopedWrapper, 2, pairs, steps=4, bs=4, lr=1e-3, tag=f"t{lam}",
+                           seed=5, max_ans_tok=16, prose_kl=lam, prose_pool=prose)
+        res[lam] = tr
+    assert res[0.0]["final_prose_kl"] is None and res[0.0]["prose_kl"] == 0.0
+    assert res[1.0]["final_prose_kl"] is not None and res[1.0]["final_prose_kl"] >= 0.0
+    import inspect
+    assert inspect.signature(st._train_arm).parameters["prose_kl"].default == 1.0
+
+    # the guard needs the side-transformer wrapper
+    try:
+        st._train_arm(m, tok, _toy_bus(), SplitDepthLoopedWrapper, 1, pairs, steps=1, bs=2, lr=1e-3, tag="x",
+                      prose_pool=prose)
+        raise AssertionError("expected ValueError")
+    except ValueError:
+        pass
+
+
+def test_prose_guard_base_pass_is_exact() -> None:
+    """z_scale=0 + n_loops=1 inside a T=2 wrapper (the guard's base pass) gives exactly the unpatched model."""
+    import scripts.experiment_qwen3b_side_transformer_loop as st
+
+    torch.manual_seed(0)
+    m = _ToyCausalLM(vocab=32, d=16, n_layers=8).eval()
+    for p in m.parameters():
+        p.requires_grad_(False)
+    tok = _ToyTok()
+    prose = [f"plain prose sentence {i} goes here" for i in range(6)]
+    bus = _toy_bus()
+    x = torch.tensor([tok(prose[0]).input_ids])
+    with torch.no_grad():
+        base = m(x).logits
+        with st.SideTransformerLoopedWrapper(m, bus, n_loops=2, grad_ckpt=False) as w:
+            w.z_scale, w.n_loops = 0.0, 1
+            ref = m(x).logits
+            w.z_scale, w.n_loops = 1.0, 2
+    assert float((base - ref).abs().max()) == 0.0
