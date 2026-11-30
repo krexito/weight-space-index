@@ -155,6 +155,7 @@ One line per finding. Numbers, caveats and files: **`research/findings.md`** (se
 - **Big->Small Parallel-Side Distill (`Qwen2.5-3B->0.5B`, GSM8K, T4)**: negative vs LoRA (`parallel_side` `31.3%` vs `lora_mlp` `43.3%`, `-12 pts` CI `[-20,-4]`); `2.2x` faster train & `-21%` VRAM, but multi-step math needs residual feedback.
 - **Big->Small Split-Depth Distill (`Qwen2.5-3B->0.5B`, GSM8K, T4)**: `Read L0..11 -> Write Attn L12..22` (`7.85 MB`, `read_drift=0`) closes gap to LoRA (`36.0%` vs `39.3%`, `-3.3 pts` CI `[-12,+5.3]`), `1.48x` faster train, `0.0017 ms` swap.
 - **Split-Depth `L11` Router (`Qwen2.5-0.5B`, L4 `0.20 CU`)**: `5.26 KB` router (`0.42 s` fit) hits **`100%`** (`250/250`) across general/math/wiki, keeping exact `0` general drift (`7.30` vs `8.31`/`24.54`) & `100%` `z_math` (`34%` vs `7.3%` `z_wiki`).
+- **z-bus router boundary test** (`Qwen2.5-3B` 4-bit, L4): no off class, `100%` boundary chat -> `z_safety`, newly refused `11.7%` OR-Hard / `3.6%` JBB; MBPP-format harm bypasses via `z_code`; L17 veto fixes math only.
 
 ## 3. Planned Next Experiments & Backlog (Queued — Do Not Run Yet)
 
