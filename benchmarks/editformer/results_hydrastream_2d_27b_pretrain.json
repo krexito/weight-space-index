@@ -1,0 +1,218 @@
+{
+ "meta": {
+  "device": "NVIDIA H100 80GB HBM3",
+  "bs": 4,
+  "seq_len": 2048,
+  "d_model": 2048,
+  "d_ff": 8704,
+  "vocab_size": 50257,
+  "elapsed_s": 79.1
+ },
+ "arms": {
+  "dense_27b_naive": {
+   "name": "dense_27b_naive",
+   "arch": "dense",
+   "unique_params_m": 2632.2,
+   "eff_params_b": 2.632,
+   "bs": 4,
+   "seq_len": 2048,
+   "use_unsloth": false,
+   "liger": {
+    "rmsnorm_patched": 0,
+    "flce_active": false
+   },
+   "ms_per_step": 404.98,
+   "tok_s": 20228.3,
+   "achieved_tflops": 319.5,
+   "peak_vram_gb": 54.45,
+   "last_loss": 162.933,
+   "projections": {
+    "10B_tokens": {
+     "h100_1gpu_hours": 137.3,
+     "h100_1gpu_days": 5.72,
+     "h100_8gpu_hours": 18.7,
+     "h100_8gpu_days": 0.78,
+     "est_cost_usd_at_3_50_per_h100_hr": 522.0
+    },
+    "54B_chinchilla": {
+     "h100_1gpu_hours": 741.5,
+     "h100_1gpu_days": 30.9,
+     "h100_8gpu_hours": 100.8,
+     "h100_8gpu_days": 4.2,
+     "est_cost_usd_at_3_50_per_h100_hr": 2821.0
+    },
+    "200B_tokens": {
+     "h100_1gpu_hours": 2746.4,
+     "h100_1gpu_days": 114.43,
+     "h100_8gpu_hours": 373.2,
+     "h100_8gpu_days": 15.55,
+     "est_cost_usd_at_3_50_per_h100_hr": 10448.0
+    }
+   }
+  },
+  "dense_27b_unsloth": {
+   "name": "dense_27b_unsloth",
+   "arch": "dense",
+   "unique_params_m": 2632.2,
+   "eff_params_b": 2.632,
+   "bs": 4,
+   "seq_len": 2048,
+   "use_unsloth": true,
+   "liger": {
+    "rmsnorm_patched": 73,
+    "flce_active": true
+   },
+   "ms_per_step": 291.12,
+   "tok_s": 28139.8,
+   "achieved_tflops": 444.4,
+   "peak_vram_gb": 38.69,
+   "last_loss": 2045.946,
+   "projections": {
+    "10B_tokens": {
+     "h100_1gpu_hours": 98.7,
+     "h100_1gpu_days": 4.11,
+     "h100_8gpu_hours": 13.4,
+     "h100_8gpu_days": 0.56,
+     "est_cost_usd_at_3_50_per_h100_hr": 376.0
+    },
+    "54B_chinchilla": {
+     "h100_1gpu_hours": 533.1,
+     "h100_1gpu_days": 22.21,
+     "h100_8gpu_hours": 72.4,
+     "h100_8gpu_days": 3.02,
+     "est_cost_usd_at_3_50_per_h100_hr": 2028.0
+    },
+    "200B_tokens": {
+     "h100_1gpu_hours": 1974.3,
+     "h100_1gpu_days": 82.26,
+     "h100_8gpu_hours": 268.2,
+     "h100_8gpu_days": 11.18,
+     "est_cost_usd_at_3_50_per_h100_hr": 7511.0
+    }
+   }
+  },
+  "hydra2d_27b_naive": {
+   "name": "hydra2d_27b_naive",
+   "arch": "hydra2d",
+   "unique_params_m": 735.3,
+   "eff_params_b": 2.632,
+   "bs": 4,
+   "seq_len": 2048,
+   "use_unsloth": false,
+   "liger": {
+    "rmsnorm_patched": 0,
+    "flce_active": false
+   },
+   "ms_per_step": 384.54,
+   "tok_s": 21303.5,
+   "achieved_tflops": 336.5,
+   "peak_vram_gb": 43.85,
+   "last_loss": 162.6018,
+   "projections": {
+    "10B_tokens": {
+     "h100_1gpu_hours": 130.4,
+     "h100_1gpu_days": 5.43,
+     "h100_8gpu_hours": 17.7,
+     "h100_8gpu_days": 0.74,
+     "est_cost_usd_at_3_50_per_h100_hr": 496.0
+    },
+    "54B_chinchilla": {
+     "h100_1gpu_hours": 704.1,
+     "h100_1gpu_days": 29.34,
+     "h100_8gpu_hours": 95.7,
+     "h100_8gpu_days": 3.99,
+     "est_cost_usd_at_3_50_per_h100_hr": 2679.0
+    },
+    "200B_tokens": {
+     "h100_1gpu_hours": 2607.8,
+     "h100_1gpu_days": 108.66,
+     "h100_8gpu_hours": 354.3,
+     "h100_8gpu_days": 14.76,
+     "est_cost_usd_at_3_50_per_h100_hr": 9921.0
+    }
+   }
+  },
+  "hydra2d_27b_unsloth": {
+   "name": "hydra2d_27b_unsloth",
+   "arch": "hydra2d",
+   "unique_params_m": 735.3,
+   "eff_params_b": 2.632,
+   "bs": 4,
+   "seq_len": 2048,
+   "use_unsloth": true,
+   "liger": {
+    "rmsnorm_patched": 19,
+    "flce_active": true
+   },
+   "ms_per_step": 281.67,
+   "tok_s": 29083.4,
+   "achieved_tflops": 459.3,
+   "peak_vram_gb": 28.09,
+   "last_loss": NaN,
+   "projections": {
+    "10B_tokens": {
+     "h100_1gpu_hours": 95.5,
+     "h100_1gpu_days": 3.98,
+     "h100_8gpu_hours": 13.0,
+     "h100_8gpu_days": 0.54,
+     "est_cost_usd_at_3_50_per_h100_hr": 363.0
+    },
+    "54B_chinchilla": {
+     "h100_1gpu_hours": 515.8,
+     "h100_1gpu_days": 21.49,
+     "h100_8gpu_hours": 70.1,
+     "h100_8gpu_days": 2.92,
+     "est_cost_usd_at_3_50_per_h100_hr": 1962.0
+    },
+    "200B_tokens": {
+     "h100_1gpu_hours": 1910.2,
+     "h100_1gpu_days": 79.59,
+     "h100_8gpu_hours": 259.5,
+     "h100_8gpu_days": 10.81,
+     "est_cost_usd_at_3_50_per_h100_hr": 7267.0
+    }
+   }
+  },
+  "hydra2d_27b_unsloth_elastic": {
+   "name": "hydra2d_27b_unsloth_elastic",
+   "arch": "hydra2d",
+   "unique_params_m": 735.3,
+   "eff_params_b": 2.632,
+   "bs": 4,
+   "seq_len": 2048,
+   "use_unsloth": true,
+   "liger": {
+    "rmsnorm_patched": 19,
+    "flce_active": true
+   },
+   "ms_per_step": 368.4,
+   "tok_s": 22236.6,
+   "achieved_tflops": 395.1,
+   "peak_vram_gb": 32.27,
+   "last_loss": NaN,
+   "projections": {
+    "10B_tokens": {
+     "h100_1gpu_hours": 124.9,
+     "h100_1gpu_days": 5.2,
+     "h100_8gpu_hours": 17.0,
+     "h100_8gpu_days": 0.71,
+     "est_cost_usd_at_3_50_per_h100_hr": 475.0
+    },
+    "54B_chinchilla": {
+     "h100_1gpu_hours": 674.6,
+     "h100_1gpu_days": 28.11,
+     "h100_8gpu_hours": 91.7,
+     "h100_8gpu_days": 3.82,
+     "est_cost_usd_at_3_50_per_h100_hr": 2566.0
+    },
+    "200B_tokens": {
+     "h100_1gpu_hours": 2498.4,
+     "h100_1gpu_days": 104.1,
+     "h100_8gpu_hours": 339.5,
+     "h100_8gpu_days": 14.14,
+     "est_cost_usd_at_3_50_per_h100_hr": 9505.0
+    }
+   }
+  }
+ }
+}

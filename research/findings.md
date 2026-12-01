@@ -342,3 +342,15 @@ Moved verbatim from `AGENTS.md` section 2 (2026-11-22), which keeps one line per
   - **MIXED / TOPOLOGY FINDING.** Added Model Carving (`arXiv:2611.27962`) sparsity gates to the 10 modular tap/writer slots (`4` read taps `L0,5,11,17` + `6` attn writers `L18..28`, `82%` of cartridge params) and physically omitted carved-off slots from the `.hstream` `S2_K` file:
     - `carved_gentle` (`λ=0.15`): carved `8/10` slots, keeping ONLY **Tap `L17` + Writer `L18`**, shrinking `.hstream` `S2_K` from `953.6 KB` → **`380.5 KB` (`17.01×` smaller than full FP16, `10.2 ms` unpack, `~40 ms` @ 100 Mbps)** while retaining **`57.5%` (`46/80`) GSM8K** (`-2.5 pts` vs `60.0%` uncarved) and **improving Prose PPL (`6.71` vs `7.03`)**.
     - `carved_light` (`λ=0.04`): carved `7/10` slots, keeping Tap `L17` + late writers `[26, 28]` (`450.6 KB`), dropping to `47.5%` FP16 / `42.5%` S2_K (`6.67` PPL) — demonstrating that **early-core steering (`L18`) is far more valuable than multiple late-core writers (`L26, L28`)** because `L18` propagates through all 12 core layers across `T=3` loops.
+
+- **Unsloth/Liger Fast Kernels + Per-Pass KV Rollouts on `Ouro-2.6B` (Modal L40S, 2026-12-01):**
+  - Files: `wsi/fast_kernels.py`, `scripts/experiment_ouro_unsloth_fast.py`, `cloud/modal_ouro_unsloth_fast.py`, `benchmarks/editformer/results_ouro_unsloth_fast.json`.
+  - Patched `193` RMSNorms with Liger Triton + Unsloth-style chunked linear CE/LogProbs (never materializing `(B, L, V)` float32 logits): **GRPO policy update (`B=8, L=256, mu=2`) sped up another `1.28×`** (`1,195 → 935 ms`, **`~3.47×` vs LoRA**) with **`-2.34 GB` VRAM (`20.24 → 17.90 GB`)**; SFT saved **`-2.64 GB` VRAM (`19.85 → 17.21 GB`)**.
+  - On GRPO rollouts (`B=8×128`), 4-pass `DynamicCache` + `neg_entropy` early-exit (`H<=0.73`, skipping 89/127 steps = 70%) sped up generation **`1.80×`** (`48.4 → 87.4 tok/s`), cutting 100-batch (`800`-rollout) GRPO from **`37.2 min → 21.1 min` (`1.77×`)**.
+
+- **Real `2.7B` Pre-Training Speed & VRAM Benchmark on `1× H100 80GB` (`HydraStream-2D` `9L×T=4` vs Dense `36L`, 2026-12-01):**
+  - Files: `scripts/experiment_hydrastream_2d_27b_pretrain_bench.py`, `cloud/modal_hydrastream_2d_27b_pretrain_bench.py`, `benchmarks/editformer/results_hydrastream_2d_27b_pretrain.json`.
+  - Measured at `bs=4, seq_len=2048, d=2048, d_ff=8704, V=50257` (`2.63B` effective params; `HydraStream-2D` has only `735M` unique params):
+    - `dense_27b_naive`: `20,228 tok/s` (`319.5 TFLOP/s`), `54.45 GB` VRAM → `54B` Chinchilla = `4.20d` on `8× H100` (`~$2,821`).
+    - `dense_27b_unsloth` (Liger RMSNorm + Fused Linear CE + `torch.compile` + fused AdamW): `28,140 tok/s` (`1.39×`, `444.4 TFLOP/s`), `38.69 GB` VRAM → `54B` = `3.02d` (`~$2,028`).
+    - **`hydra2d_27b_unsloth` (`9L×T=4` + Unsloth/Liger)**: **`29,083 tok/s` (`1.44×` vs naive dense, `459.3 TFLOP/s` / `46%` MFU)** and **`28.09 GB` VRAM (`-48.4%` vs naive dense, `-10.6 GB` vs Unsloth dense)** → **`10B` tokens = `13.0 h` (`~$363`), `54B` Chinchilla = `2.92d` on `8× H100` (`21.5d` on `1× H100`, `~$1,962`)**; elastic dual-width cooldown runs at `22,237 tok/s` (`32.27 GB`).

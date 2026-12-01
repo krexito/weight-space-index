@@ -1,0 +1,73 @@
+{
+ "meta": {
+  "model": "ByteDance/Ouro-2.6B",
+  "device": "NVIDIA L40S",
+  "bs": 8,
+  "seq_len": 256,
+  "gen_new": 128,
+  "elapsed_s": 78.4
+ },
+ "benchmarks": {
+  "sft_baseline": {
+   "ms_per_step": 501.39,
+   "tok_s": 4084.7,
+   "peak_vram_gb": 19.85,
+   "loss_check": 12.18256
+  },
+  "grpo_update_old": {
+   "ms_per_update": 1195.27,
+   "peak_vram_gb": 20.24
+  },
+  "rollout_nocache_p4": {
+   "total_s": 21.149,
+   "tok_s": 48.4,
+   "peak_vram_gb": 5.88
+  },
+  "liger_stats": {
+   "rmsnorm_patched": 193,
+   "liger_available": 1
+  },
+  "rollout_per_pass_kv_p4": {
+   "total_s": 17.707,
+   "tok_s": 57.8,
+   "speedup_vs_nocache": 1.19,
+   "greedy_tok_match_vs_nocache": 0.793,
+   "peak_vram_gb": 7.85
+  },
+  "rollout_kv_early_exit": {
+   "total_s": 11.72,
+   "tok_s": 87.4,
+   "speedup_vs_nocache": 1.8,
+   "early_exit_info": {
+    "n_early_exit_steps": 89,
+    "total_decode_steps": 127
+   },
+   "peak_vram_gb": 7.36
+  },
+  "sft_unsloth_shared_read": {
+   "ms_per_step": 519.37,
+   "tok_s": 3943.2,
+   "speedup_vs_baseline": 0.97,
+   "peak_vram_gb": 17.21,
+   "vram_saved_gb": 2.64,
+   "loss_check": 11.78137
+  },
+  "grpo_update_unsloth": {
+   "ms_per_update": 934.75,
+   "speedup_vs_old": 1.28,
+   "peak_vram_gb": 17.9,
+   "vram_saved_gb": 2.34
+  }
+ },
+ "projections": {
+  "sft_400_steps_min": {
+   "baseline": 3.34,
+   "unsloth_shared_read": 3.46
+  },
+  "grpo_100_batches_800_rollouts_min": {
+   "old_nocache": 37.24,
+   "fast_per_pass_kv": 31.07,
+   "fast_kv_plus_early_exit": 21.09
+  }
+ }
+}
