@@ -15,6 +15,7 @@ image = (
         "torch==2.6.0",
         "transformers==4.54.1",
         "accelerate",
+        "bitsandbytes",
         "datasets",
         "huggingface_hub",
         "hf_transfer",
@@ -77,6 +78,50 @@ def run(smoke: bool = False, steps: int = 400, prose_kl: float = 1.0) -> str:
     return out
 
 
+@app.function(gpu="L40S", volumes={"/vol": vol}, timeout=75 * 60)
+def run_efficiency(smoke: bool = False, steps: int = 400, prose_kl: float = 1.0) -> str:
+    import os
+    import subprocess
+    import sys
+    import threading
+
+    os.makedirs("/vol/editformer", exist_ok=True)
+    tag = "ouro26b_efficiency_vs_ft_smoke" if smoke else "results_ouro26b_efficiency_vs_ft"
+    out = f"/vol/editformer/{tag}.json"
+    subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,compute_cap", "--format=csv"])
+    cmd = [
+        sys.executable,
+        "-u",
+        "/root/wsi/scripts/experiment_ouro_efficiency_vs_ft.py",
+        "--out",
+        out,
+        "--ckpt-dir",
+        f"/vol/editformer/{tag}_ckpt",
+        "--reuse-ckpt-dir",
+        "/vol/editformer/results_ouro26b_zmax_paired_ckpt",
+        "--steps",
+        str(steps),
+        "--gen-bs",
+        "32",
+        "--gsm-max-new",
+        "16" if smoke else "160",
+        "--prose-kl",
+        str(prose_kl),
+    ] + (["--smoke"] if smoke else [])
+
+    stop = threading.Event()
+    threading.Thread(target=lambda: [vol.commit() for _ in iter(lambda: stop.wait(60), True)], daemon=True).start()
+    rc = subprocess.run(cmd, cwd="/root/wsi").returncode
+    stop.set()
+    vol.commit()
+    if rc != 0:
+        raise RuntimeError(f"failed (rc={rc})")
+    return out
+
+
 @app.local_entrypoint()
-def main(smoke: bool = False, steps: int = 400, prose_kl: float = 1.0):
-    print("result in volume wsi-runs:", run.remote(smoke=smoke, steps=steps, prose_kl=prose_kl))
+def main(smoke: bool = False, steps: int = 400, prose_kl: float = 1.0, mode: str = "zmax"):
+    if mode == "efficiency":
+        print("result in volume wsi-runs:", run_efficiency.remote(smoke=smoke, steps=steps, prose_kl=prose_kl))
+    else:
+        print("result in volume wsi-runs:", run.remote(smoke=smoke, steps=steps, prose_kl=prose_kl))
