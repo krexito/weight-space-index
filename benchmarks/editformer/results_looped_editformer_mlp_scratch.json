@@ -1,0 +1,135 @@
+{
+  "experiment": "looped_editformer_mlp_scratch_wt103",
+  "dataset": "Salesforce/wikitext (wikitext-103-raw-v1)",
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "config": {
+    "d_model": 512,
+    "n_heads": 8,
+    "d_ff": 1536,
+    "looped_layers": 4,
+    "max_loops": 3,
+    "fixed_layers": 12,
+    "steps": 2000,
+    "bs": 32,
+    "seq_len": 256,
+    "tokens_seen": 16384000,
+    "lr": 0.0006,
+    "seed": 42
+  },
+  "train_stats": {
+    "standard_fixed_12L": {
+      "final_loss": 4.7579,
+      "train_s": 118.83,
+      "total_params": 66769920
+    },
+    "looped_matformer": {
+      "final_loss": 5.036,
+      "train_s": 616.95,
+      "total_params": 39500288
+    },
+    "looped_editformer_mlp": {
+      "final_loss": 5.0185,
+      "train_s": 622.1,
+      "total_params": 39500288
+    }
+  },
+  "eval": {
+    "standard_fixed_12L": {
+      "100": {
+        "T1": {
+          "val_ppl": 116.8904,
+          "tok_s_bs16": 472950.2
+        }
+      }
+    },
+    "looped_matformer": {
+      "100": {
+        "T1": {
+          "val_ppl": 151.4308,
+          "tok_s_bs16": 790483.2
+        },
+        "T2": {
+          "val_ppl": 145.7505,
+          "tok_s_bs16": 404540.2
+        },
+        "T3": {
+          "val_ppl": 146.5462,
+          "tok_s_bs16": 271664.6
+        }
+      },
+      "75": {
+        "T1": {
+          "val_ppl": 153.1612,
+          "tok_s_bs16": 801983.9
+        },
+        "T2": {
+          "val_ppl": 147.2457,
+          "tok_s_bs16": 394407.6
+        },
+        "T3": {
+          "val_ppl": 148.0045,
+          "tok_s_bs16": 272271.0
+        }
+      },
+      "50": {
+        "T1": {
+          "val_ppl": 156.942,
+          "tok_s_bs16": 833343.7
+        },
+        "T2": {
+          "val_ppl": 150.4034,
+          "tok_s_bs16": 425379.8
+        },
+        "T3": {
+          "val_ppl": 151.1206,
+          "tok_s_bs16": 288073.3
+        }
+      }
+    },
+    "looped_editformer_mlp": {
+      "100": {
+        "T1": {
+          "val_ppl": 150.0475,
+          "tok_s_bs16": 752121.0
+        },
+        "T2": {
+          "val_ppl": 144.7021,
+          "tok_s_bs16": 387417.6
+        },
+        "T3": {
+          "val_ppl": 145.2636,
+          "tok_s_bs16": 260808.6
+        }
+      },
+      "75": {
+        "T1": {
+          "val_ppl": 151.7334,
+          "tok_s_bs16": 768418.5
+        },
+        "T2": {
+          "val_ppl": 145.9372,
+          "tok_s_bs16": 395720.6
+        },
+        "T3": {
+          "val_ppl": 146.4755,
+          "tok_s_bs16": 266530.8
+        }
+      },
+      "50": {
+        "T1": {
+          "val_ppl": 156.1093,
+          "tok_s_bs16": 835250.9
+        },
+        "T2": {
+          "val_ppl": 148.9547,
+          "tok_s_bs16": 429945.7
+        },
+        "T3": {
+          "val_ppl": 149.4083,
+          "tok_s_bs16": 285801.0
+        }
+      }
+    }
+  },
+  "total_s": 1434.53
+}
