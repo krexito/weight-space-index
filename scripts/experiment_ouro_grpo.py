@@ -24,6 +24,7 @@ Measures:
 from __future__ import annotations
 
 import argparse
+import copy
 import gc
 import json
 import math
@@ -455,6 +456,7 @@ def train_grpo_arm(
     *,
     mode: str,
     bus: om.OuroSplitPassZTransformer | None = None,
+    ref_bus: om.OuroSplitPassZTransformer | None = None,
     lora_mods: list[ef.LoRALinear] | None = None,
     n_batches: int = 20,
     prompts_per_batch: int = 4,
@@ -525,8 +527,15 @@ def train_grpo_arm(
 
             if mode == "hydrastream":
                 cache = capture_ref_and_read_half(model, inp, att)
-                ref_logp = gather_token_logprobs(cache["ref_logits"], inp)
-                del cache["ref_logits"]
+                if ref_bus is not None:
+                    del cache["ref_logits"]
+                    with torch.no_grad():
+                        ref_logits = run_hydrastream_write_half(model, ref_bus, cache, att, z_scale=1.0)
+                        ref_logp = gather_token_logprobs(ref_logits, inp)
+                        del ref_logits
+                else:
+                    ref_logp = gather_token_logprobs(cache["ref_logits"], inp)
+                    del cache["ref_logits"]
                 with torch.no_grad():
                     old_logits = run_hydrastream_write_half(model, bus, cache, att, z_scale=1.0)
                     old_logp = gather_token_logprobs(old_logits, inp)
@@ -663,6 +672,9 @@ def main() -> None:
     ap.add_argument("--G", type=int, default=4)
     ap.add_argument("--mu-epochs", type=int, default=2)
     ap.add_argument("--max-new", type=int, default=128)
+    ap.add_argument("--sft-vs-grpo", action="store_true")
+    ap.add_argument("--sft-ckpt", default="/vol/editformer/results_ouro26b_energy_early_exit_ckpt/z_base_early_exit.pt")
+    ap.add_argument("--grpo-ckpt", default="/vol/editformer/results_ouro26b_grpo_ckpt/hydrastream_grpo.pt")
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
 
@@ -696,6 +708,108 @@ def main() -> None:
     bus = om.OuroSplitPassZTransformer(
         d_model, write_layers, read_passes=(0, 1), write_passes=(2, 3), d_side=128, n_side_layers=2, n_heads=4, d_ff=256
     ).to(dev)
+
+    if a.sft_vs_grpo:
+        # Apples-to-apples comparison on EXACT same GSM8K n=100 (max_new=160), ARC n=100, Wiki n=24:
+        #   base vs HydraStream SFT vs HydraStream GRPO (pure) vs HydraStream SFT -> GRPO (DeepSeek-R1 style)
+        df_g_tr = pd.read_parquet(hf_hub_download("openai/gsm8k", "main/train-00000-of-00001.parquet", repo_type="dataset")).sample(frac=1.0, random_state=42).reset_index(drop=True)
+        df_g_te = pd.read_parquet(hf_hub_download("openai/gsm8k", "main/test-00000-of-00001.parquet", repo_type="dataset")).sample(frac=1.0, random_state=42).reset_index(drop=True)
+        train_qs = [str(x) for x in df_g_tr["question"]]
+        train_golds = [zs._extract_gsm8k_num(str(x)) for x in df_g_tr["answer"]]
+
+        n_gsm = 8 if a.smoke else 100
+        n_arc = 8 if a.smoke else 100
+        n_wiki = 4 if a.smoke else 24
+        max_new = 32 if a.smoke else 160
+        gsm_qs = [str(x) for x in df_g_te["question"][:n_gsm]]
+        gsm_golds = [zs._extract_gsm8k_num(str(x)) for x in df_g_te["answer"][:n_gsm]]
+        arc_rows = list(load_dataset("allenai/ai2_arc", "ARC-Challenge", split=f"test[:{n_arc}]"))
+        wk = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")
+        wiki_rows = [
+            tok(t.strip(), add_special_tokens=False).input_ids[:192]
+            for t in wk["text"]
+            if len(t.strip()) > 400 and not t.strip().startswith("=")
+        ][:n_wiki]
+
+        def _cached_eval(arm_key: str, fn):
+            p = ckpt_dir / f"eval_{arm_key}.json"
+            if p.exists():
+                d = json.loads(p.read_text(encoding="utf-8"))
+                print(f"[{arm_key}] loaded cached eval: GSM8K={d['gsm8k_k']} ({d['gsm8k_acc']}) ARC={d['arc_acc']} Wiki={d['wiki_ppl']}", flush=True)
+                return d
+            d = fn()
+            _atomic_json(p, d)
+            return d
+
+        base_eval = _cached_eval("base", lambda: eval_arm_full(model, tok, gsm_qs, gsm_golds, arc_rows, wiki_rows, max_new=max_new))
+        print(f"\n[Base] GSM8K={base_eval['gsm8k_k']} ({base_eval['gsm8k_acc']}) ARC={base_eval['arc_acc']} Wiki={base_eval['wiki_ppl']}", flush=True)
+
+        # 1. HydraStream SFT (loaded from saved 260-step SFT checkpoint)
+        def _eval_sft():
+            bus.load_state_dict(torch.load(a.sft_ckpt, map_location=dev))
+            bus.eval()
+            with om.OuroNativeZWrapper(model, bus, z_scale=1.0):
+                return eval_arm_full(model, tok, gsm_qs, gsm_golds, arc_rows, wiki_rows, max_new=max_new)
+        sft_eval = _cached_eval("sft", _eval_sft)
+        print(f"[HydraStream SFT] GSM8K={sft_eval['gsm8k_k']} ({sft_eval['gsm8k_acc']}) ARC={sft_eval['arc_acc']} Wiki={sft_eval['wiki_ppl']}", flush=True)
+
+        # 2. HydraStream GRPO pure (loaded from saved 8-batch pure-RL checkpoint)
+        def _eval_grpo_pure():
+            bus.load_state_dict(torch.load(a.grpo_ckpt, map_location=dev))
+            bus.eval()
+            with om.OuroNativeZWrapper(model, bus, z_scale=1.0):
+                return eval_arm_full(model, tok, gsm_qs, gsm_golds, arc_rows, wiki_rows, max_new=max_new)
+        grpo_pure_eval = _cached_eval("grpo_pure", _eval_grpo_pure)
+        print(f"[HydraStream GRPO pure] GSM8K={grpo_pure_eval['gsm8k_k']} ({grpo_pure_eval['gsm8k_acc']}) ARC={grpo_pure_eval['arc_acc']} Wiki={grpo_pure_eval['wiki_ppl']}", flush=True)
+
+        # 3. HydraStream SFT -> GRPO (start from SFT checkpoint, anchor KL to frozen SFT copy!)
+        sft_grpo_pt = ckpt_dir / "hydrastream_sft_then_grpo.pt"
+        sft_grpo_tr_p = ckpt_dir / "train_sft_then_grpo.json"
+        if sft_grpo_pt.exists() and sft_grpo_tr_p.exists():
+            bus.load_state_dict(torch.load(sft_grpo_pt, map_location=dev))
+            sft_grpo_train = json.loads(sft_grpo_tr_p.read_text(encoding="utf-8"))
+        else:
+            bus.load_state_dict(torch.load(a.sft_ckpt, map_location=dev))
+            ref_bus = copy.deepcopy(bus).eval()
+            for p in ref_bus.parameters():
+                p.requires_grad_(False)
+            n_b = 2 if a.smoke else a.n_batches
+            sft_grpo_train = train_grpo_arm(
+                model, tok, train_qs, train_golds,
+                mode="hydrastream", bus=bus, ref_bus=ref_bus, n_batches=n_b, prompts_per_batch=2, G=4,
+                max_new=max_new, mu_epochs=2, lr=1e-4, kl_beta=0.04, seed=999,
+            )
+            torch.save(bus.state_dict(), sft_grpo_pt)
+            _atomic_json(sft_grpo_tr_p, sft_grpo_train)
+        def _eval_sft_grpo():
+            bus.eval()
+            with om.OuroNativeZWrapper(model, bus, z_scale=1.0):
+                return eval_arm_full(model, tok, gsm_qs, gsm_golds, arc_rows, wiki_rows, max_new=max_new)
+        sft_grpo_eval = _cached_eval("sft_then_grpo", _eval_sft_grpo)
+        print(f"[HydraStream SFT->GRPO] GSM8K={sft_grpo_eval['gsm8k_k']} ({sft_grpo_eval['gsm8k_acc']}) ARC={sft_grpo_eval['arc_acc']} Wiki={sft_grpo_eval['wiki_ppl']}", flush=True)
+
+        paired = {
+            "sft_vs_base": _paired_bootstrap(sft_eval["gsm8k_hits"], base_eval["gsm8k_hits"]),
+            "grpo_pure_vs_base": _paired_bootstrap(grpo_pure_eval["gsm8k_hits"], base_eval["gsm8k_hits"]),
+            "sft_then_grpo_vs_base": _paired_bootstrap(sft_grpo_eval["gsm8k_hits"], base_eval["gsm8k_hits"]),
+            "sft_vs_grpo_pure": _paired_bootstrap(sft_eval["gsm8k_hits"], grpo_pure_eval["gsm8k_hits"]),
+            "sft_then_grpo_vs_sft": _paired_bootstrap(sft_grpo_eval["gsm8k_hits"], sft_eval["gsm8k_hits"]),
+        }
+        for d in (base_eval, sft_eval, grpo_pure_eval, sft_grpo_eval):
+            d.pop("gsm8k_hits", None)
+        out = {
+            "model": a.model,
+            "eval_config": {"n_gsm": n_gsm, "max_new": max_new, "n_arc": n_arc, "n_wiki": n_wiki},
+            "base": base_eval,
+            "hydrastream_sft": {"ckpt": a.sft_ckpt, "eval": sft_eval},
+            "hydrastream_grpo_pure": {"ckpt": a.grpo_ckpt, "eval": grpo_pure_eval},
+            "hydrastream_sft_then_grpo": {"train": sft_grpo_train, "eval": sft_grpo_eval},
+            "paired_gsm8k": paired,
+            "elapsed_s": round(time.time() - t0, 1),
+        }
+        _atomic_json(out_path, out)
+        print(f"\nDone in {out['elapsed_s']}s -> {out_path}", flush=True)
+        return
 
     # Part 1: Apples-to-apples System Micro-Benchmark (VRAM + Update Latency + Exactness)
     sys_bench = benchmark_grpo_system(
