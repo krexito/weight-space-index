@@ -153,11 +153,46 @@ def run_early_exit(smoke: bool = False, steps: int = 260, neg_entropy_only: bool
     return out
 
 
+@app.function(gpu=["L40S", "A10G"], volumes={"/vol": vol}, timeout=60 * 60)
+def run_grpo(smoke: bool = False, n_batches: int = 8) -> str:
+    import os
+    import subprocess
+    import sys
+    import threading
+
+    os.makedirs("/vol/editformer", exist_ok=True)
+    tag = "ouro26b_grpo_smoke" if smoke else "results_ouro26b_grpo"
+    out = f"/vol/editformer/{tag}.json"
+    subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,compute_cap", "--format=csv"])
+    cmd = [
+        sys.executable,
+        "-u",
+        "/root/wsi/scripts/experiment_ouro_grpo.py",
+        "--out",
+        out,
+        "--ckpt-dir",
+        f"/vol/editformer/{tag}_ckpt",
+        "--n-batches",
+        str(n_batches),
+    ] + (["--smoke"] if smoke else [])
+
+    stop = threading.Event()
+    threading.Thread(target=lambda: [vol.commit() for _ in iter(lambda: stop.wait(60), True)], daemon=True).start()
+    rc = subprocess.run(cmd, cwd="/root/wsi").returncode
+    stop.set()
+    vol.commit()
+    if rc != 0:
+        raise RuntimeError(f"failed (rc={rc})")
+    return out
+
+
 @app.local_entrypoint()
 def main(smoke: bool = False, steps: int = 400, prose_kl: float = 1.0, mode: str = "zmax", neg_entropy_only: bool = False):
     if mode == "efficiency":
         print("result in volume wsi-runs:", run_efficiency.remote(smoke=smoke, steps=steps, prose_kl=prose_kl))
     elif mode == "early_exit":
         print("result in volume wsi-runs:", run_early_exit.remote(smoke=smoke, steps=min(steps, 260), neg_entropy_only=neg_entropy_only))
+    elif mode == "grpo":
+        print("result in volume wsi-runs:", run_grpo.remote(smoke=smoke, n_batches=min(steps, 8) if steps != 400 else 8))
     else:
         print("result in volume wsi-runs:", run.remote(smoke=smoke, steps=steps, prose_kl=prose_kl))

@@ -1,0 +1,115 @@
+{
+ "model": "ByteDance/Ouro-2.6B",
+ "system_benchmark": {
+  "batch_shape": [
+   4,
+   256
+  ],
+  "mu_epochs": 2,
+  "exact_ref_max_diff": 0.0,
+  "hydrastream": {
+   "peak_vram_gb": 12.73,
+   "ref_plus_old_ms": 314.3,
+   "policy_fwd_bwd_ms": 527.4,
+   "total_update_ms": 841.7
+  },
+  "lora_r6": {
+   "oom": false,
+   "peak_vram_gb": 24.67,
+   "ref_plus_old_ms": 465.9,
+   "policy_fwd_bwd_ms": 1431.0,
+   "total_update_ms": 1896.9
+  },
+  "speedup_policy_fwd_bwd": 2.71,
+  "speedup_total_update": 2.25,
+  "vram_reduction_x": 1.94
+ },
+ "system_benchmark_b2": null,
+ "base": {
+  "gsm8k_acc": 0.2344,
+  "gsm8k_k": "15/64",
+  "arc_acc": 0.5625,
+  "wiki_ppl": 16.161
+ },
+ "hydrastream_grpo": {
+  "size_mb_fp16": 4.697,
+  "train": {
+   "n_batches": 8,
+   "prompts_per_batch": 2,
+   "G": 4,
+   "mu_epochs": 2,
+   "active_groups": 10,
+   "total_groups": 16,
+   "mean_reward_first_half": 0.4969,
+   "mean_reward_second_half": 0.3625,
+   "mean_kl": 1.94726,
+   "rollout_s": 248.1,
+   "update_s": 8.9,
+   "total_train_s": 257.0,
+   "peak_vram_gb": 12.09
+  },
+  "eval": {
+   "gsm8k_acc": 0.6406,
+   "gsm8k_k": "41/64",
+   "arc_acc": 0.5375,
+   "wiki_ppl": 16.667
+  }
+ },
+ "lora_r6_grpo": {
+  "size_mb_fp16": 4.5,
+  "train": {
+   "n_batches": 8,
+   "prompts_per_batch": 2,
+   "G": 4,
+   "mu_epochs": 2,
+   "active_groups": 8,
+   "total_groups": 16,
+   "mean_reward_first_half": 0.2937,
+   "mean_reward_second_half": 0.1375,
+   "mean_kl": 0.00116,
+   "rollout_s": 284.4,
+   "update_s": 26.4,
+   "total_train_s": 310.8,
+   "peak_vram_gb": 13.19
+  },
+  "eval": {
+   "gsm8k_acc": 0.4531,
+   "gsm8k_k": "29/64",
+   "arc_acc": 0.5625,
+   "wiki_ppl": 16.168
+  }
+ },
+ "paired_gsm8k": {
+  "hydra_vs_base": {
+   "diff": 0.4062,
+   "ci95": [
+    0.2656,
+    0.5469
+   ],
+   "wins": 29,
+   "losses": 3,
+   "ties": 32
+  },
+  "lora_vs_base": {
+   "diff": 0.2188,
+   "ci95": [
+    0.1094,
+    0.3438
+   ],
+   "wins": 16,
+   "losses": 2,
+   "ties": 46
+  },
+  "hydra_vs_lora": {
+   "diff": 0.1875,
+   "ci95": [
+    0.0469,
+    0.3281
+   ],
+   "wins": 18,
+   "losses": 6,
+   "ties": 40
+  }
+ },
+ "elapsed_s": 1561.1
+}
