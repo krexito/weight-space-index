@@ -1,0 +1,200 @@
+{
+  "experiment": "hydrastream_2d_carved_vs_uncarved",
+  "device": "NVIDIA A10",
+  "steps": 2000,
+  "lambda_carve": 0.04,
+  "tokens_seen": 16384000,
+  "n_prompts": 32,
+  "new_tokens": 128,
+  "arms": {
+    "carved_hydrastream_2d": {
+      "train": {
+        "final_loss": 4.5551,
+        "train_s": 1091.28,
+        "total_params": 42645520,
+        "topology": {
+          "frozen": true,
+          "p1_side": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "p2_attn": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "p2_core": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "p2_side": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "carvable_kept": "16/16",
+          "carved_fraction": 0.0
+        }
+      },
+      "topology": {
+        "frozen": true,
+        "p1_side": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "p2_attn": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "p2_core": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "p2_side": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "carvable_kept": "16/16",
+        "carved_fraction": 0.0
+      },
+      "val_ppl": {
+        "100": {
+          "T1": 132.1118,
+          "T2": 130.0581
+        },
+        "75": {
+          "T1": 132.8761,
+          "T2": 130.6209
+        },
+        "50": {
+          "T1": 135.9211,
+          "T2": 132.8783
+        }
+      },
+      "self_spec": {
+        "target_ar_100_T2": {
+          "tok_s": 165.78,
+          "total_s": 24.514,
+          "n_prompts": 32,
+          "new_tokens": 128
+        },
+        "gammas": {
+          "2": {
+            "tok_s": 185.29,
+            "total_s": 21.933,
+            "speedup": 1.118,
+            "alpha": 0.811,
+            "tokens_per_verify": 1.851,
+            "exact_seq_match_rate": 0.7188,
+            "exact_tok_match_rate": 0.8777
+          },
+          "4": {
+            "tok_s": 210.46,
+            "total_s": 19.31,
+            "speedup": 1.27,
+            "alpha": 0.7055,
+            "tokens_per_verify": 3.203,
+            "exact_seq_match_rate": 0.75,
+            "exact_tok_match_rate": 0.8787
+          },
+          "6": {
+            "tok_s": 210.19,
+            "total_s": 19.334,
+            "speedup": 1.268,
+            "alpha": 0.6289,
+            "tokens_per_verify": 4.247,
+            "exact_seq_match_rate": 0.75,
+            "exact_tok_match_rate": 0.8787
+          },
+          "8": {
+            "tok_s": 198.73,
+            "total_s": 20.45,
+            "speedup": 1.199,
+            "alpha": 0.5622,
+            "tokens_per_verify": 5.017,
+            "exact_seq_match_rate": 0.7812,
+            "exact_tok_match_rate": 0.907
+          }
+        }
+      }
+    },
+    "uncarved_hydrastream_2d": {
+      "loaded_from": "/vol/editformer/results_hydrastream_2d_selfspec_ckpt/hydrastream_2d_s2000.pt",
+      "val_ppl": {
+        "100": {
+          "T1": 129.986,
+          "T2": 128.2936
+        },
+        "75": {
+          "T1": 131.095,
+          "T2": 129.0149
+        },
+        "50": {
+          "T1": 134.5971,
+          "T2": 131.8088
+        }
+      },
+      "self_spec": {
+        "target_ar_100_T2": {
+          "tok_s": 175.9,
+          "total_s": 23.105,
+          "n_prompts": 32,
+          "new_tokens": 128
+        },
+        "gammas": {
+          "2": {
+            "tok_s": 189.57,
+            "total_s": 21.438,
+            "speedup": 1.078,
+            "alpha": 0.7726,
+            "tokens_per_verify": 1.83,
+            "exact_seq_match_rate": 0.875,
+            "exact_tok_match_rate": 0.9341
+          },
+          "4": {
+            "tok_s": 205.52,
+            "total_s": 19.774,
+            "speedup": 1.168,
+            "alpha": 0.672,
+            "tokens_per_verify": 3.16,
+            "exact_seq_match_rate": 0.8125,
+            "exact_tok_match_rate": 0.9236
+          },
+          "6": {
+            "tok_s": 193.41,
+            "total_s": 21.012,
+            "speedup": 1.1,
+            "alpha": 0.5696,
+            "tokens_per_verify": 3.98,
+            "exact_seq_match_rate": 0.8125,
+            "exact_tok_match_rate": 0.9236
+          },
+          "8": {
+            "tok_s": 175.83,
+            "total_s": 23.113,
+            "speedup": 1.0,
+            "alpha": 0.4929,
+            "tokens_per_verify": 4.561,
+            "exact_seq_match_rate": 0.8438,
+            "exact_tok_match_rate": 0.9475
+          }
+        }
+      }
+    }
+  },
+  "elapsed_s": 1329.5
+}
