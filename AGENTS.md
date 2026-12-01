@@ -166,6 +166,7 @@ One line per finding. Numbers, caveats and files: **`research/findings.md`** (se
 - **Split-Depth `L11` Router (`Qwen2.5-0.5B`, L4 `0.20 CU`)**: `5.26 KB` router (`0.42 s` fit) hits **`100%`** (`250/250`) across general/math/wiki, keeping exact `0` general drift (`7.30` vs `8.31`/`24.54`) & `100%` `z_math` (`34%` vs `7.3%` `z_wiki`).
 - **z-bus router boundary test** (`Qwen2.5-3B` 4-bit, L4): no off class, `100%` boundary chat -> `z_safety`, newly refused `11.7%` OR-Hard / `3.6%` JBB; MBPP-format harm bypasses via `z_code`; L17 veto fixes math only.
 - **z-bus harm veto in code form** (L17, hidden states): no shortcut; MBPP harm readable (AUC `0.84`) but cos `0.07` to raw at last token; MBPP-harm data fails unseen wrapper; mean-pool keeps it (cos `0.93`).
+- **Router over guarded cartridges** (Qwen2.5-3B, lambda 0 vs 1): router keeps lanes (MBPP `40.5%`, tox `78-100%`); lambda=1 keeps prose at base (Wiki PPL `21.1->16.7`), chat `+13`; GSM8K tie; code-form harm still `4-6%`.
 
 ## 3. Planned Next Experiments & Backlog (Queued — Do Not Run Yet)
 
