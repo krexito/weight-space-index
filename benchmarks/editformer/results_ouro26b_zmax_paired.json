@@ -1,0 +1,155 @@
+{
+ "model": "ByteDance/Ouro-2.6B",
+ "n_train_pairs": 7473,
+ "steps": 400,
+ "prose_kl": 1.0,
+ "vram_gb": {
+  "allocated_gb": 4.969,
+  "max_allocated_gb": 4.969,
+  "reserved_gb": 4.992
+ },
+ "train": {
+  "z_base": {
+   "final_loss": 0.4549,
+   "final_prose_kl": 0.00383,
+   "train_s": 346.2,
+   "size_mb_fp16": 4.697,
+   "n_train_pairs": 7473
+  },
+  "z_max": {
+   "final_loss": 0.4436,
+   "final_prose_kl": 0.03132,
+   "train_s": 359.0,
+   "size_mb_fp16": 20.518,
+   "n_train_pairs": 7473
+  }
+ },
+ "arms": {
+  "base_z0": {
+   "native_passes": {
+    "pass_1": {
+     "gsm_nll": 1.0445,
+     "arc_acc_norm": 0.415,
+     "wiki_ppl": 92.308
+    },
+    "pass_2": {
+     "gsm_nll": 0.8605,
+     "arc_acc_norm": 0.51,
+     "wiki_ppl": 22.966
+    },
+    "pass_3": {
+     "gsm_nll": 0.8325,
+     "arc_acc_norm": 0.59,
+     "wiki_ppl": 16.087
+    },
+    "pass_4": {
+     "gsm_nll": 0.8264,
+     "arc_acc_norm": 0.62,
+     "wiki_ppl": 15.324
+    }
+   },
+   "gen": {
+    "gsm8k_acc": 0.41,
+    "gsm8k_k": "41/100",
+    "gsm8k_tok_s": 29.8,
+    "gen_s": 494.5,
+    "gsm8k_first40_acc": 0.425,
+    "gsm8k_first40_k": "17/40"
+   }
+  },
+  "z_base": {
+   "native_passes": {
+    "pass_1": {
+     "gsm_nll": 1.0445,
+     "arc_acc_norm": 0.415,
+     "wiki_ppl": 92.308
+    },
+    "pass_2": {
+     "gsm_nll": 0.8605,
+     "arc_acc_norm": 0.51,
+     "wiki_ppl": 22.966
+    },
+    "pass_3": {
+     "gsm_nll": 0.5419,
+     "arc_acc_norm": 0.6,
+     "wiki_ppl": 16.19
+    },
+    "pass_4": {
+     "gsm_nll": 0.5002,
+     "arc_acc_norm": 0.62,
+     "wiki_ppl": 15.369
+    }
+   },
+   "gen": {
+    "gsm8k_acc": 0.84,
+    "gsm8k_k": "84/100",
+    "gsm8k_tok_s": 17.9,
+    "gen_s": 479.8,
+    "gsm8k_first40_acc": 0.85,
+    "gsm8k_first40_k": "34/40"
+   }
+  },
+  "z_max": {
+   "native_passes": {
+    "pass_1": {
+     "gsm_nll": 1.0445,
+     "arc_acc_norm": 0.415,
+     "wiki_ppl": 92.308
+    },
+    "pass_2": {
+     "gsm_nll": 0.8605,
+     "arc_acc_norm": 0.51,
+     "wiki_ppl": 22.966
+    },
+    "pass_3": {
+     "gsm_nll": 0.5619,
+     "arc_acc_norm": 0.57,
+     "wiki_ppl": 25.322
+    },
+    "pass_4": {
+     "gsm_nll": 0.4998,
+     "arc_acc_norm": 0.615,
+     "wiki_ppl": 16.524
+    }
+   },
+   "gen": {
+    "gsm8k_acc": 0.79,
+    "gsm8k_k": "79/100",
+    "gsm8k_tok_s": 18.0,
+    "gen_s": 495.1,
+    "gsm8k_first40_acc": 0.85,
+    "gsm8k_first40_k": "34/40"
+   }
+  }
+ },
+ "paired_gsm8k": {
+  "z_max_vs_z_base": {
+   "delta_pts": -5.0,
+   "ci95_pts": [
+    -12.0,
+    2.0
+   ],
+   "wins": 4,
+   "losses": 9
+  },
+  "z_max_vs_base_z0": {
+   "delta_pts": 38.0,
+   "ci95_pts": [
+    25.0,
+    51.0
+   ],
+   "wins": 47,
+   "losses": 9
+  },
+  "z_base_vs_base_z0": {
+   "delta_pts": 43.0,
+   "ci95_pts": [
+    31.0,
+    55.0
+   ],
+   "wins": 49,
+   "losses": 6
+  }
+ },
+ "elapsed_s": 2241.7
+}
