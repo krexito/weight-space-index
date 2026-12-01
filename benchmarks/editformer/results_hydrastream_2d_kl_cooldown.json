@@ -1,0 +1,330 @@
+{
+  "meta": {
+    "device": "NVIDIA A10",
+    "base_ckpt": "/vol/editformer/results_hydrastream_2d_amplify_ckpt/hydra2d_T4_standard.pt",
+    "cooldown_steps": 200,
+    "lr_start": 0.00015,
+    "lr_end": 1.5e-05,
+    "n_prompts": 24,
+    "new_tokens": 128,
+    "hw_3b_l4_ref": {
+      "ar_ms": 28.35,
+      "draft_ms": 4.99,
+      "verify_hydra_ms": 25.36,
+      "verify_matf_ms": 29.91
+    },
+    "elapsed_s": 1022.6
+  },
+  "arms": {
+    "standard_baseline": {
+      "train": {
+        "steps": 0,
+        "lambda_kl": 0.0,
+        "train_s": 0.0
+      },
+      "val_ppl": {
+        "100": {
+          "T1": 221.1788,
+          "T2": 213.0744,
+          "T3": 212.5271,
+          "T4": 213.7222
+        },
+        "50": {
+          "T1": 227.7039,
+          "T2": 216.9396,
+          "T3": 215.9647,
+          "T4": 217.1438
+        }
+      },
+      "bench_42m": {
+        "target_ar": {
+          "tok_s": 109.71,
+          "total_s": 27.782
+        },
+        "gammas": {
+          "4": {
+            "tok_s": 141.84,
+            "speedup": 1.293,
+            "alpha": 0.5589,
+            "tokens_per_verify": 2.817,
+            "exact_seq_match_rate": 0.5833,
+            "exact_tok_match_rate": 0.8493
+          },
+          "6": {
+            "tok_s": 141.57,
+            "speedup": 1.29,
+            "alpha": 0.4594,
+            "tokens_per_verify": 3.448,
+            "exact_seq_match_rate": 0.5833,
+            "exact_tok_match_rate": 0.8493
+          },
+          "8": {
+            "tok_s": 129.75,
+            "speedup": 1.183,
+            "alpha": 0.376,
+            "tokens_per_verify": 3.722,
+            "exact_seq_match_rate": 0.7083,
+            "exact_tok_match_rate": 0.9098
+          }
+        }
+      },
+      "projected_3b_l4": {
+        "4": {
+          "tokens_per_verify": 2.817,
+          "hydra2d_3b_tok_s": 62.16,
+          "hydra2d_3b_speedup": 1.762,
+          "matformer_3b_tok_s": 56.49,
+          "matformer_3b_speedup": 1.601
+        },
+        "6": {
+          "tokens_per_verify": 3.448,
+          "hydra2d_3b_tok_s": 62.35,
+          "hydra2d_3b_speedup": 1.768,
+          "matformer_3b_tok_s": 57.61,
+          "matformer_3b_speedup": 1.633
+        },
+        "8": {
+          "tokens_per_verify": 3.722,
+          "hydra2d_3b_tok_s": 57.02,
+          "hydra2d_3b_speedup": 1.616,
+          "matformer_3b_tok_s": 53.3,
+          "matformer_3b_speedup": 1.511
+        }
+      }
+    },
+    "cooldown_no_kl": {
+      "train": {
+        "final_loss": 5.2214,
+        "final_kl": 0.0,
+        "train_s": 211.14,
+        "steps": 200,
+        "lambda_kl": 0.0
+      },
+      "val_ppl": {
+        "100": {
+          "T1": 217.6763,
+          "T2": 209.3867,
+          "T3": 208.8548,
+          "T4": 210.031
+        },
+        "50": {
+          "T1": 224.2835,
+          "T2": 213.3825,
+          "T3": 212.3907,
+          "T4": 213.6027
+        }
+      },
+      "bench_42m": {
+        "target_ar": {
+          "tok_s": 111.49,
+          "total_s": 27.339
+        },
+        "gammas": {
+          "4": {
+            "tok_s": 154.36,
+            "speedup": 1.385,
+            "alpha": 0.6051,
+            "tokens_per_verify": 2.968,
+            "exact_seq_match_rate": 0.7917,
+            "exact_tok_match_rate": 0.9434
+          },
+          "6": {
+            "tok_s": 152.24,
+            "speedup": 1.366,
+            "alpha": 0.507,
+            "tokens_per_verify": 3.713,
+            "exact_seq_match_rate": 0.7917,
+            "exact_tok_match_rate": 0.9434
+          },
+          "8": {
+            "tok_s": 140.27,
+            "speedup": 1.258,
+            "alpha": 0.4134,
+            "tokens_per_verify": 4.026,
+            "exact_seq_match_rate": 0.6667,
+            "exact_tok_match_rate": 0.8838
+          }
+        }
+      },
+      "projected_3b_l4": {
+        "4": {
+          "tokens_per_verify": 2.968,
+          "hydra2d_3b_tok_s": 65.49,
+          "hydra2d_3b_speedup": 1.857,
+          "matformer_3b_tok_s": 59.51,
+          "matformer_3b_speedup": 1.687
+        },
+        "6": {
+          "tokens_per_verify": 3.713,
+          "hydra2d_3b_tok_s": 67.14,
+          "hydra2d_3b_speedup": 1.904,
+          "matformer_3b_tok_s": 62.04,
+          "matformer_3b_speedup": 1.759
+        },
+        "8": {
+          "tokens_per_verify": 4.026,
+          "hydra2d_3b_tok_s": 61.67,
+          "hydra2d_3b_speedup": 1.748,
+          "matformer_3b_tok_s": 57.65,
+          "matformer_3b_speedup": 1.634
+        }
+      }
+    },
+    "cooldown_kl_035": {
+      "train": {
+        "final_loss": 5.2451,
+        "final_kl": 0.0626,
+        "train_s": 215.27,
+        "steps": 200,
+        "lambda_kl": 0.35
+      },
+      "val_ppl": {
+        "100": {
+          "T1": 216.4523,
+          "T2": 210.0947,
+          "T3": 210.2641,
+          "T4": 211.794
+        },
+        "50": {
+          "T1": 221.6754,
+          "T2": 213.5932,
+          "T3": 213.8297,
+          "T4": 215.7445
+        }
+      },
+      "bench_42m": {
+        "target_ar": {
+          "tok_s": 109.65,
+          "total_s": 27.797
+        },
+        "gammas": {
+          "4": {
+            "tok_s": 161.07,
+            "speedup": 1.469,
+            "alpha": 0.6384,
+            "tokens_per_verify": 3.063,
+            "exact_seq_match_rate": 0.9167,
+            "exact_tok_match_rate": 0.9701
+          },
+          "6": {
+            "tok_s": 159.24,
+            "speedup": 1.452,
+            "alpha": 0.5348,
+            "tokens_per_verify": 3.82,
+            "exact_seq_match_rate": 0.9167,
+            "exact_tok_match_rate": 0.9701
+          },
+          "8": {
+            "tok_s": 149.09,
+            "speedup": 1.36,
+            "alpha": 0.4545,
+            "tokens_per_verify": 4.293,
+            "exact_seq_match_rate": 0.9583,
+            "exact_tok_match_rate": 0.999
+          }
+        }
+      },
+      "projected_3b_l4": {
+        "4": {
+          "tokens_per_verify": 3.063,
+          "hydra2d_3b_tok_s": 67.59,
+          "hydra2d_3b_speedup": 1.916,
+          "matformer_3b_tok_s": 61.42,
+          "matformer_3b_speedup": 1.741
+        },
+        "6": {
+          "tokens_per_verify": 3.82,
+          "hydra2d_3b_tok_s": 69.08,
+          "hydra2d_3b_speedup": 1.958,
+          "matformer_3b_tok_s": 63.83,
+          "matformer_3b_speedup": 1.809
+        },
+        "8": {
+          "tokens_per_verify": 4.293,
+          "hydra2d_3b_tok_s": 65.76,
+          "hydra2d_3b_speedup": 1.864,
+          "matformer_3b_tok_s": 61.48,
+          "matformer_3b_speedup": 1.743
+        }
+      }
+    },
+    "cooldown_kl_070": {
+      "train": {
+        "final_loss": 5.267,
+        "final_kl": 0.0542,
+        "train_s": 215.22,
+        "steps": 200,
+        "lambda_kl": 0.7
+      },
+      "val_ppl": {
+        "100": {
+          "T1": 216.4185,
+          "T2": 211.3315,
+          "T3": 212.0038,
+          "T4": 213.8241
+        },
+        "50": {
+          "T1": 220.8868,
+          "T2": 214.5701,
+          "T3": 215.6102,
+          "T4": 217.987
+        }
+      },
+      "bench_42m": {
+        "target_ar": {
+          "tok_s": 108.89,
+          "total_s": 27.991
+        },
+        "gammas": {
+          "4": {
+            "tok_s": 165.77,
+            "speedup": 1.522,
+            "alpha": 0.6591,
+            "tokens_per_verify": 3.126,
+            "exact_seq_match_rate": 0.9167,
+            "exact_tok_match_rate": 0.9613
+          },
+          "6": {
+            "tok_s": 161.8,
+            "speedup": 1.486,
+            "alpha": 0.5545,
+            "tokens_per_verify": 3.908,
+            "exact_seq_match_rate": 0.9167,
+            "exact_tok_match_rate": 0.9613
+          },
+          "8": {
+            "tok_s": 154.15,
+            "speedup": 1.416,
+            "alpha": 0.4841,
+            "tokens_per_verify": 4.496,
+            "exact_seq_match_rate": 0.8333,
+            "exact_tok_match_rate": 0.9541
+          }
+        }
+      },
+      "projected_3b_l4": {
+        "4": {
+          "tokens_per_verify": 3.126,
+          "hydra2d_3b_tok_s": 68.98,
+          "hydra2d_3b_speedup": 1.955,
+          "matformer_3b_tok_s": 62.68,
+          "matformer_3b_speedup": 1.777
+        },
+        "6": {
+          "tokens_per_verify": 3.908,
+          "hydra2d_3b_tok_s": 70.67,
+          "hydra2d_3b_speedup": 2.003,
+          "matformer_3b_tok_s": 65.3,
+          "matformer_3b_speedup": 1.851
+        },
+        "8": {
+          "tokens_per_verify": 4.496,
+          "hydra2d_3b_tok_s": 68.87,
+          "hydra2d_3b_speedup": 1.953,
+          "matformer_3b_tok_s": 64.38,
+          "matformer_3b_speedup": 1.825
+        }
+      }
+    }
+  }
+}
