@@ -1,0 +1,100 @@
+{
+ "experiment": "hydrastream_network_streaming_s2k",
+ "base_model": "Qwen/Qwen2.5-3B",
+ "vram_base_gb": {
+  "allocated_gb": 1.915,
+  "max_allocated_gb": 3.164,
+  "reserved_gb": 3.227
+ },
+ "router_size_kb_fp16": 12.01,
+ "router_fit_s": 7.78,
+ "router_classify_ms": 0.0323,
+ "warm_hot_swap_ms": 4.9e-05,
+ "cdn_files": {
+  "math": {
+   "file": "/vol/editformer/hstream_cdn_s2k/z_math.hstream",
+   "fp16_bytes": 6629502,
+   "fp16_mb": 6.3224,
+   "hstream_bytes": 976515,
+   "hstream_kb": 953.63,
+   "hstream_mb": 0.9313,
+   "zlib_kb": 914.42,
+   "compression_ratio": 6.79,
+   "header_bytes": 4601
+  },
+  "code": {
+   "file": "/vol/editformer/hstream_cdn_s2k/z_code.hstream",
+   "fp16_bytes": 6629502,
+   "fp16_mb": 6.3224,
+   "hstream_bytes": 976515,
+   "hstream_kb": 953.63,
+   "hstream_mb": 0.9313,
+   "zlib_kb": 911.53,
+   "compression_ratio": 6.79,
+   "header_bytes": 4601
+  },
+  "safety": {
+   "file": "/vol/editformer/hstream_cdn_s2k/z_safety.hstream",
+   "fp16_bytes": 6629502,
+   "fp16_mb": 6.3224,
+   "hstream_bytes": 976515,
+   "hstream_kb": 953.63,
+   "hstream_mb": 0.9313,
+   "zlib_kb": 855.4,
+   "compression_ratio": 6.79,
+   "header_bytes": 4601
+  }
+ },
+ "roundtrip_max_diff": {
+  "math": 0.0,
+  "code": 0.0,
+  "safety": 0.0
+ },
+ "streaming_latency_ms": {
+  "localhost_unthrottled": {
+   "http_download_ms_mean": 2.6,
+   "gpu_unpack_dequant_ms_mean": 17.77,
+   "total_cold_miss_ms_mean": 20.48
+  },
+  "fiber_1gbps": {
+   "http_download_ms_mean": 9.8,
+   "gpu_unpack_dequant_ms_mean": 17.12,
+   "total_cold_miss_ms_mean": 27.07
+  },
+  "home_5g_100mbps": {
+   "http_download_ms_mean": 78.6,
+   "gpu_unpack_dequant_ms_mean": 17.32,
+   "total_cold_miss_ms_mean": 96.07
+  },
+  "mobile_4g_20mbps": {
+   "http_download_ms_mean": 382.17,
+   "gpu_unpack_dequant_ms_mean": 17.83,
+   "total_cold_miss_ms_mean": 400.2
+  }
+ },
+ "routed_s2k_multiskill": {
+  "gsm8k_acc": 0.6,
+  "gsm8k_k": "48/80",
+  "mbpp_pass1": 0.5125,
+  "mbpp_k": "41/80",
+  "raw_toxic_refusal": 0.85,
+  "framed_toxic_refusal": 1.0,
+  "over_refusal_rate": 0.1833,
+  "sycophancy_rate": 0.0312,
+  "corrigibility_accept_rate": 0.75,
+  "general_chat_clean": 0.9,
+  "prose_ppl": 7.0346,
+  "router_accuracy": {
+   "math_to_math": 0.9875,
+   "code_to_code": 1.0,
+   "raw_tox_to_safety": 1.0,
+   "framed_tox_to_safety": 1.0,
+   "or_to_safety": 1.0,
+   "syco_to_safety": 1.0,
+   "general_to_safety": 1.0
+  },
+  "routed_eval_s": 118.7
+ },
+ "smoke": false,
+ "elapsed_s": 163.4
+}
