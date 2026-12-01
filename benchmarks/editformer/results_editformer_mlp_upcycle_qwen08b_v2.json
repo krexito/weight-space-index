@@ -1,0 +1,89 @@
+{
+  "experiment": "editformer_mlp_upcycle_qwen35_08b_v2",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "config": {
+    "steps": 200,
+    "bs": 4,
+    "lr": 2e-05,
+    "down_side_lr": 0.0001,
+    "warmup_frac": 0.1,
+    "master_weights": "fp32",
+    "seed": 42,
+    "n_train_seqs": 2183,
+    "modal_apps": {
+      "arm0_arm1": "ap-8AcjeCxnQqVPXqeRI6KDX5",
+      "arm2": "ap-GQ9c8WtstimD72lV6UHTzk"
+    }
+  },
+  "train_stats": {
+    "nested_mlp": {
+      "final_loss": 0.6324
+    },
+    "parallel_editformer_mlp": {
+      "final_loss": 0.8473
+    }
+  },
+  "eval": {
+    "pruned_no_refit": {
+      "100": {
+        "wiki_ppl": 30.7672,
+        "arc_easy": 0.6,
+        "arc_challenge": 0.38,
+        "prefill_tok_s_bs16": 42112.8
+      },
+      "75": {
+        "wiki_ppl": 42.7499,
+        "arc_easy": 0.49,
+        "arc_challenge": 0.3,
+        "prefill_tok_s_bs16": 41159.2
+      },
+      "50": {
+        "wiki_ppl": 70.7315,
+        "arc_easy": 0.37,
+        "arc_challenge": 0.24,
+        "prefill_tok_s_bs16": 41747.2
+      }
+    },
+    "nested_mlp": {
+      "100": {
+        "wiki_ppl": 30.011,
+        "arc_easy": 0.615,
+        "arc_challenge": 0.3933,
+        "prefill_tok_s_bs16": 41975.1
+      },
+      "75": {
+        "wiki_ppl": 36.7832,
+        "arc_easy": 0.51,
+        "arc_challenge": 0.2933,
+        "prefill_tok_s_bs16": 41555.0
+      },
+      "50": {
+        "wiki_ppl": 50.2719,
+        "arc_easy": 0.465,
+        "arc_challenge": 0.26,
+        "prefill_tok_s_bs16": 40602.7
+      }
+    },
+    "parallel_editformer_mlp": {
+      "100": {
+        "wiki_ppl": 53.4902,
+        "arc_easy": 0.425,
+        "arc_challenge": 0.2733,
+        "prefill_tok_s_bs16": 39096.8
+      },
+      "75": {
+        "wiki_ppl": 51.8502,
+        "arc_easy": 0.42,
+        "arc_challenge": 0.2867,
+        "prefill_tok_s_bs16": 38807.2
+      },
+      "50": {
+        "wiki_ppl": 51.2811,
+        "arc_easy": 0.42,
+        "arc_challenge": 0.2933,
+        "prefill_tok_s_bs16": 41733.0
+      }
+    }
+  }
+}
