@@ -1,0 +1,107 @@
+{
+  "experiment": "editformer_mlp_3b_physical_power_bench",
+  "mode": "qwen25_3b_geometry",
+  "device": "cuda",
+  "gpu_name": "NVIDIA L4",
+  "dtype": "torch.bfloat16",
+  "widths": {
+    "100": {
+      "width_pct": 100,
+      "d_core": 5504,
+      "d_side": 5504,
+      "total_params": 3085938688,
+      "mlp_params": 2434793472,
+      "mlp_share_pct": 78.9,
+      "weights_vram_gb": 5.784,
+      "peak_vram_gb": 6.536,
+      "prefill_bs16_seq128": {
+        "tok_s": 7657.1,
+        "watts": 71.95,
+        "joules_per_1k_tok": 9.397
+      },
+      "decode": {
+        "bs1": {
+          "tok_s": 36.8,
+          "ms_per_step": 27.2,
+          "watts": 69.29,
+          "joules_per_1k_tok": 1882.88
+        },
+        "bs16": {
+          "tok_s": 458.1,
+          "ms_per_step": 34.93,
+          "watts": 72.56,
+          "joules_per_1k_tok": 158.39
+        }
+      }
+    },
+    "75": {
+      "width_pct": 75,
+      "d_core": 5504,
+      "d_side": 2752,
+      "total_params": 2477240320,
+      "mlp_params": 1826095104,
+      "mlp_share_pct": 73.7,
+      "weights_vram_gb": 4.632,
+      "peak_vram_gb": 5.385,
+      "prefill_bs16_seq128": {
+        "tok_s": 9299.5,
+        "watts": 70.3,
+        "joules_per_1k_tok": 7.56
+      },
+      "decode": {
+        "bs1": {
+          "tok_s": 43.3,
+          "ms_per_step": 23.08,
+          "watts": 70.89,
+          "joules_per_1k_tok": 1637.18
+        },
+        "bs16": {
+          "tok_s": 532.2,
+          "ms_per_step": 30.06,
+          "watts": 72.71,
+          "joules_per_1k_tok": 136.62
+        }
+      }
+    },
+    "50": {
+      "width_pct": 50,
+      "d_core": 5504,
+      "d_side": 0,
+      "total_params": 1868541952,
+      "mlp_params": 1217396736,
+      "mlp_share_pct": 65.2,
+      "weights_vram_gb": 3.534,
+      "peak_vram_gb": 4.278,
+      "prefill_bs16_seq128": {
+        "tok_s": 12492.0,
+        "watts": 68.26,
+        "joules_per_1k_tok": 5.464
+      },
+      "decode": {
+        "bs1": {
+          "tok_s": 48.9,
+          "ms_per_step": 20.46,
+          "watts": 70.83,
+          "joules_per_1k_tok": 1448.47
+        },
+        "bs16": {
+          "tok_s": 647.7,
+          "ms_per_step": 24.7,
+          "watts": 72.26,
+          "joules_per_1k_tok": 111.56
+        }
+      }
+    }
+  },
+  "summary": {
+    "vram_weights_saving_50_pct": 38.9,
+    "vram_peak_saving_50_pct": 34.5,
+    "decode_bs1_speedup_50_vs_100": 1.329,
+    "decode_bs16_speedup_50_vs_100": 1.414,
+    "prefill_bs16_speedup_50_vs_100": 1.631,
+    "energy_saving_bs1_50_pct": 23.1,
+    "energy_saving_bs16_50_pct": 29.6,
+    "energy_saving_prefill_50_pct": 41.9
+  },
+  "elapsed_s": 57.86
+}
