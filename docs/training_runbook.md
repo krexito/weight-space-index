@@ -43,9 +43,9 @@ Apply this checklist **before** launching any `HydraStream` (SFT / GRPO) or `Hyd
 ## 3. `HydraStream-2D` From-Scratch Pre-Training (`Width × Depth`)
 
 - **Initialization:** Always scale residual output projections (`o_proj`, `down_core`, `down_side`) by `0.02 / sqrt(2 * n_layers * n_loops)` to prevent BF16 overflow across `T=4` loops.
-- **2-Stage Cooldown-Only Recipe (critical!):**
-  1. **Main Pre-training (`90%` of tokens):** Train at `100% T=4` with `LigerRMSNorm + LigerFusedLinearCrossEntropyLoss + torch.compile + fused AdamW` (`29,083 tok/s`, `28.1 GB` VRAM at `2.7B` on `1× H100`). **DO NOT** enable Draft-Alignment KL from step 1 (causes `+36` PPL convergence penalty).
-  2. **Final Cooldown (`5–10%` of tokens, cosine LR decay `1.5e-4 → 1.5e-5`):** Enable multi-width (`100/75/50%`) + **Top-64 Draft-Alignment KL (`100% T=4 → 50% T=1`, `λ=0.35–0.70`)**. Never compute full-vocab `F.kl_div` (causes OOM); Top-64 uses `~1 MB`, adds `0` PPL loss (`+0.10`), improves `50% T=1` draft by `-6.8` PPL, and lifts `3B` lossless self-speculative decode past **`2.00×` (`70.7 tok/s`)**.
+- **2-Stage Depth Curriculum + Cooldown-Only Recipe (critical!):**
+  1. **Main Pre-training (`90%` of tokens) with Depth Curriculum (`T=1 (35%) → T=2 (35%) → T=4 (30%)`):** Train at `100%` width with `LigerRMSNorm + LigerFusedLinearCrossEntropyLoss + torch.compile + fused AdamW`. Growing `T=1→2→4` delivers **`1.75×` higher wall-clock throughput** (`43.8%` fewer loop-steps), **better convergence (`-31.3` PPL at equal tokens / `-106` PPL at equal GPU time on 42M)**, and **`+12–17 pts` higher draft acceptance `α`** vs flat `T=4`. **DO NOT** enable Draft-Alignment KL from step 1 (causes `+36` PPL convergence penalty).
+  2. **Final Cooldown (`5–10%` of tokens, cosine LR decay `1.5e-4 → 1.5e-5`):** Enable multi-width (`100/75/50%`) + **Top-64 Draft-Alignment KL (`100% T=4 → 50% T=1`, `λ=0.35–0.70`)**. Never compute full-vocab `F.kl_div` (causes OOM); Top-64 uses `~1 MB`, adds `0` PPL loss (`+0.10`), improves `50% T=1` draft by `-6.8` PPL, and lifts `3B` lossless self-speculative decode to **`2.00–2.06×` (`70.7–72.7 tok/s`)**.
 - **Reference Budgets (`2.7B` effective `9L×T=4` on H100):**
-  - `10B` tokens (PoC): `~13.4 h` on `8× H100` (`~4.0 d` on `1× H100`), `~$375`.
-  - `54B` tokens (Chinchilla): `~3.0 d` on `8× H100` (`~22 d` on `1× H100`), `~$2,020`.
+  - **Flat `T=4` (`29,083 tok/s`):** `10B` tokens = `~13.4 h` (`~$375`); `54B` Chinchilla = `~3.0 d` on `8× H100` (`~$2,020`).
+  - **With Depth Curriculum `T=1→2→4` (`~50.8k tok/s` proj, `1.75×`):** `10B` tokens = `~7.7 h` (`~$215`); `54B` Chinchilla = `~1.7 d` on `8× H100` (`~$1,150`).

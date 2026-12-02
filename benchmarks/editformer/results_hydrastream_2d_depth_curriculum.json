@@ -1,0 +1,287 @@
+{
+  "meta": {
+    "experiment": "hydrastream_2d_depth_curriculum",
+    "device": "NVIDIA A10",
+    "total_params": 42646528,
+    "base_steps": 1000,
+    "flop_steps": 1778,
+    "cooldown_steps": 150,
+    "bs": 32,
+    "seq_len": 256,
+    "lr": 0.0006,
+    "train_tokens_pool": 16000156,
+    "elapsed_s": 1719.8
+  },
+  "arms": {
+    "flat_T4": {
+      "pretrain": {
+        "mode": "flat_T4",
+        "steps": 1000,
+        "tokens_seen": 8192000,
+        "total_loop_steps": 4000,
+        "stage_steps": {
+          "1": 0,
+          "2": 0,
+          "4": 1000
+        },
+        "train_s": 374.14,
+        "tok_s": 21895.4,
+        "final_loss": 5.5653
+      },
+      "val_ppl_pretrain": {
+        "100": {
+          "T1": 236.4904,
+          "T2": 228.025,
+          "T3": 227.168,
+          "T4": 228.1388
+        },
+        "50": {
+          "T1": 320.1117,
+          "T2": 292.9053,
+          "T3": 290.5853,
+          "T4": 293.3581
+        }
+      },
+      "cooldown": {
+        "final_loss": 5.5755,
+        "final_kl": 0.0537,
+        "train_s": 163.58
+      },
+      "val_ppl_cooldown": {
+        "100": {
+          "T1": 236.4356,
+          "T2": 231.5301,
+          "T3": 232.2479,
+          "T4": 234.0887
+        },
+        "50": {
+          "T1": 246.9048,
+          "T2": 240.042,
+          "T3": 241.315,
+          "T4": 244.0473
+        }
+      },
+      "bench_42m": {
+        "target_ar": {
+          "tok_s": 110.88,
+          "total_s": 27.488
+        },
+        "gammas": {
+          "4": {
+            "tok_s": 142.27,
+            "speedup": 1.283,
+            "alpha": 0.5049,
+            "tokens_per_verify": 2.678,
+            "exact_seq_match_rate": 0.7917,
+            "exact_tok_match_rate": 0.918
+          },
+          "6": {
+            "tok_s": 128.68,
+            "speedup": 1.161,
+            "alpha": 0.389,
+            "tokens_per_verify": 3.073,
+            "exact_seq_match_rate": 0.7917,
+            "exact_tok_match_rate": 0.918
+          }
+        }
+      },
+      "projected_3b_l4": {
+        "4": {
+          "tokens_per_verify": 2.678,
+          "hydra2d_3b_tok_s": 59.09,
+          "hydra2d_3b_speedup": 1.675,
+          "matformer_3b_tok_s": 53.7,
+          "matformer_3b_speedup": 1.522
+        },
+        "6": {
+          "tokens_per_verify": 3.073,
+          "hydra2d_3b_tok_s": 55.57,
+          "hydra2d_3b_speedup": 1.575,
+          "matformer_3b_tok_s": 51.35,
+          "matformer_3b_speedup": 1.456
+        }
+      },
+      "total_train_s": 537.72
+    },
+    "curriculum_tok": {
+      "pretrain": {
+        "mode": "curriculum",
+        "steps": 1000,
+        "tokens_seen": 8192000,
+        "total_loop_steps": 2250,
+        "stage_steps": {
+          "1": 350,
+          "2": 350,
+          "4": 300
+        },
+        "train_s": 213.97,
+        "tok_s": 38285.3,
+        "final_loss": 5.4239
+      },
+      "val_ppl_pretrain": {
+        "100": {
+          "T1": 202.5621,
+          "T2": 195.8098,
+          "T3": 195.5412,
+          "T4": 196.8506
+        },
+        "50": {
+          "T1": 260.7329,
+          "T2": 246.3804,
+          "T3": 248.5005,
+          "T4": 254.5444
+        }
+      },
+      "cooldown": {
+        "final_loss": 5.4313,
+        "final_kl": 0.0531,
+        "train_s": 163.59
+      },
+      "val_ppl_cooldown": {
+        "100": {
+          "T1": 204.7731,
+          "T2": 200.6999,
+          "T3": 201.4923,
+          "T4": 203.2352
+        },
+        "50": {
+          "T1": 211.2444,
+          "T2": 206.0386,
+          "T3": 207.7213,
+          "T4": 210.5806
+        }
+      },
+      "bench_42m": {
+        "target_ar": {
+          "tok_s": 110.96,
+          "total_s": 27.469
+        },
+        "gammas": {
+          "4": {
+            "tok_s": 165.97,
+            "speedup": 1.496,
+            "alpha": 0.6773,
+            "tokens_per_verify": 3.182,
+            "exact_seq_match_rate": 0.875,
+            "exact_tok_match_rate": 0.9593
+          },
+          "6": {
+            "tok_s": 168.09,
+            "speedup": 1.515,
+            "alpha": 0.5743,
+            "tokens_per_verify": 4.021,
+            "exact_seq_match_rate": 0.875,
+            "exact_tok_match_rate": 0.9593
+          }
+        }
+      },
+      "projected_3b_l4": {
+        "4": {
+          "tokens_per_verify": 3.182,
+          "hydra2d_3b_tok_s": 70.21,
+          "hydra2d_3b_speedup": 1.991,
+          "matformer_3b_tok_s": 63.81,
+          "matformer_3b_speedup": 1.809
+        },
+        "6": {
+          "tokens_per_verify": 4.021,
+          "hydra2d_3b_tok_s": 72.71,
+          "hydra2d_3b_speedup": 2.061,
+          "matformer_3b_tok_s": 67.18,
+          "matformer_3b_speedup": 1.905
+        }
+      },
+      "total_train_s": 377.56
+    },
+    "curriculum_flop": {
+      "pretrain": {
+        "mode": "curriculum",
+        "steps": 1778,
+        "tokens_seen": 14565376,
+        "total_loop_steps": 3999,
+        "stage_steps": {
+          "1": 623,
+          "2": 622,
+          "4": 533
+        },
+        "train_s": 381.36,
+        "tok_s": 38192.9,
+        "final_loss": 4.9221
+      },
+      "val_ppl_pretrain": {
+        "100": {
+          "T1": 125.7843,
+          "T2": 120.8882,
+          "T3": 120.9212,
+          "T4": 122.1542
+        },
+        "50": {
+          "T1": 160.7835,
+          "T2": 156.8165,
+          "T3": 161.2891,
+          "T4": 167.9403
+        }
+      },
+      "cooldown": {
+        "final_loss": 4.9883,
+        "final_kl": 0.0797,
+        "train_s": 163.8
+      },
+      "val_ppl_cooldown": {
+        "100": {
+          "T1": 129.1479,
+          "T2": 125.904,
+          "T3": 126.8689,
+          "T4": 128.6994
+        },
+        "50": {
+          "T1": 135.3161,
+          "T2": 131.7934,
+          "T3": 133.865,
+          "T4": 136.947
+        }
+      },
+      "bench_42m": {
+        "target_ar": {
+          "tok_s": 110.97,
+          "total_s": 27.468
+        },
+        "gammas": {
+          "4": {
+            "tok_s": 157.15,
+            "speedup": 1.416,
+            "alpha": 0.6261,
+            "tokens_per_verify": 3.003,
+            "exact_seq_match_rate": 0.75,
+            "exact_tok_match_rate": 0.8906
+          },
+          "6": {
+            "tok_s": 159.29,
+            "speedup": 1.435,
+            "alpha": 0.5326,
+            "tokens_per_verify": 3.8,
+            "exact_seq_match_rate": 0.75,
+            "exact_tok_match_rate": 0.8906
+          }
+        }
+      },
+      "projected_3b_l4": {
+        "4": {
+          "tokens_per_verify": 3.003,
+          "hydra2d_3b_tok_s": 66.26,
+          "hydra2d_3b_speedup": 1.879,
+          "matformer_3b_tok_s": 60.22,
+          "matformer_3b_speedup": 1.707
+        },
+        "6": {
+          "tokens_per_verify": 3.8,
+          "hydra2d_3b_tok_s": 68.72,
+          "hydra2d_3b_speedup": 1.948,
+          "matformer_3b_tok_s": 63.49,
+          "matformer_3b_speedup": 1.8
+        }
+      },
+      "total_train_s": 545.16
+    }
+  }
+}
