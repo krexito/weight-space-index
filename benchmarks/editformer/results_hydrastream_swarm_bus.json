@@ -1,0 +1,110 @@
+{
+ "model": "Qwen/Qwen2.5-3B",
+ "mixer_size_kb_fp16": 32.88,
+ "mixer_train": {
+  "n_batches": 20,
+  "G": 8,
+  "active_groups": 38,
+  "total_groups": 80,
+  "train_s": 203.6,
+  "final_mean_weights": [
+   0.374,
+   0.682
+  ]
+ },
+ "hybrid_math_in_python": {
+  "base": {
+   "acc": 0.575,
+   "k": "46/80",
+   "exec_rate": 0.7
+  },
+  "z_math_only": {
+   "acc": 0.4125,
+   "k": "33/80",
+   "exec_rate": 0.675
+  },
+  "z_code_only": {
+   "acc": 0.675,
+   "k": "54/80",
+   "exec_rate": 0.9875
+  },
+  "swarm_zero_shot_avg": {
+   "acc": 0.475,
+   "k": "38/80",
+   "exec_rate": 0.7875
+  },
+  "swarm_zero_shot_sum": {
+   "acc": 0.4125,
+   "k": "33/80",
+   "exec_rate": 0.7625
+  },
+  "swarm_mixer_grpo": {
+   "acc": 0.6875,
+   "k": "55/80",
+   "exec_rate": 0.9875
+  }
+ },
+ "paired": {
+  "swarm_avg_vs_base": {
+   "diff": -0.1,
+   "ci95": [
+    -0.225,
+    0.0125
+   ],
+   "wins": 8,
+   "losses": 16,
+   "ties": 56
+  },
+  "swarm_avg_vs_math": {
+   "diff": 0.0625,
+   "ci95": [
+    -0.0625,
+    0.175
+   ],
+   "wins": 15,
+   "losses": 10,
+   "ties": 55
+  },
+  "swarm_avg_vs_code": {
+   "diff": -0.2,
+   "ci95": [
+    -0.3125,
+    -0.1
+   ],
+   "wins": 3,
+   "losses": 19,
+   "ties": 58
+  },
+  "swarm_mixer_vs_base": {
+   "diff": 0.1125,
+   "ci95": [
+    0.0125,
+    0.2125
+   ],
+   "wins": 14,
+   "losses": 5,
+   "ties": 61
+  },
+  "swarm_mixer_vs_math": {
+   "diff": 0.275,
+   "ci95": [
+    0.1625,
+    0.3875
+   ],
+   "wins": 25,
+   "losses": 3,
+   "ties": 52
+  },
+  "swarm_mixer_vs_code": {
+   "diff": 0.0125,
+   "ci95": [
+    -0.0875,
+    0.1
+   ],
+   "wins": 7,
+   "losses": 6,
+   "ties": 67
+  }
+ },
+ "elapsed_s": 405.2
+}
