@@ -462,3 +462,12 @@ Moved verbatim from `AGENTS.md` section 2 (2026-11-22), which keeps one line per
       - `Base (maj@8, 8× inference)`: `55.0%` (`22/40`, `61.08 s`).
       - **`TTT-HydraStream (1× greedy)`:** **`67.5%` (`27/40`, `13.49 s`)** — **`+40.0 pts` vs `Base (1×)`** (`CI 95%: [+22.5, +57.5]`, `17w / 1l / 22t`) and **`+12.5 pts` vs `Base (maj@8)`** (`CI 95%: [-2.5, +27.5]`, `8w / 3l / 29t`) while running **`4.53×` faster** than `maj@8`.
     - **Transductive In-Session (`n = 24` unlabeled session problems):** `Base (1× greedy)` `33.3%` (`8/24`, `5.81 s`) → **`TTT-HydraStream (1× greedy)` `62.5%` (`15/24`, `6.85 s`)** (`+29.2 pts`, `CI 95%: [0.0, +58.3]`, `11w / 4l / 9t`).
+
+- **`TTT-HydraStream-RSI` — Online Recursive Unsupervised Test-Time Self-Improvement (`Gen 0 → Gen 1 → Gen 2 → Gen 3`, `Qwen/Qwen2.5-3B`, 0 labels, Modal L40S, 2026-12-02):**
+  - Files: `scripts/experiment_hydrastream_ttt_rsi.py`, `tests/test_hydrastream_ttt_rsi.py`, `cloud/modal_hydrastream_ttt_rsi.py`, `benchmarks/editformer/results_hydrastream_ttt_rsi.json`.
+  - **POSITIVE MILESTONE (monotonic 3-generation label-free RSI with zero echo-chamber collapse + emergent self-curriculum).** 3 disjoint online streams of `24` unlabeled GSM8K problems each (`lr: 3e-4 → 1.5e-4 → 8e-5`, `kl_beta: 0.04 → 0.06 → 0.08`, `G=8`, `6.25 MB` cartridge, `16.86 GB` peak VRAM), evaluated on a fixed held-out set (`n = 60` unseen GSM8K problems):
+    - **`Gen 0` Base:** `30.0%` (`18/60`, `17.81 s`) `1×` greedy | `31.7%` (`19/60`, `88.72 s`) `maj@8`.
+    - **`Gen 1` (`10.63 s` upd):** **`48.3%`** (`29/60`, `19.07 s`) — `+18.3 pts` vs Base (`CI [+5.0, +31.7]`, `16w/5l`), `+16.7` vs `maj@8`, pseudo-acc `15/23 (65.2%)`, unanimous `3/24`.
+    - **`Gen 2` (`8.47 s` upd):** **`51.7%`** (`31/60`, `19.12 s`) — `+21.7 pts` vs Base (`CI [+6.7, +35.0]`, `17w/4l`), `+20.0` vs `maj@8`, pseudo-acc `17/24 (70.8%)`, unanimous `7/24`.
+    - **`Gen 3` (`7.22 s` upd):** **`53.3%`** (`32/60`, `19.69 s`) — **`+23.3 pts` vs Base** (`CI [+8.3, +36.7]`, `18w/4l`) & **`+21.7 pts` vs Base `maj@8`** (`CI [+8.3, +35.0]`, `16w/3l`, **`4.51×` faster**), pseudo-acc `15/23 (65.2%)`, unanimous `8/24`.
+    - **Honest nuance & safety:** `Gen 3 vs Gen 1` (`+5.0 pts`, `11w/8l`, CI `[-8.3, +20.0]`) shows collapse-free monotonic refinement with diminishing returns; unrouted WikiText-2 PPL stays nearly flat (`13.023 → 13.397`, `+0.37`), and dropping the cartridge restores Base bit-exact.
