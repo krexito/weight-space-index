@@ -1,0 +1,75 @@
+{
+ "model": "Qwen/Qwen2.5-3B",
+ "cartridge_size_mb_fp16": 6.25,
+ "ttt_compile": {
+  "n_unlabeled_questions": 24,
+  "G": 8,
+  "mu_epochs": 2,
+  "active_groups": 20,
+  "unsupervised_pseudo_label_acc": "16/23",
+  "rollout_s": 41.92,
+  "compile_update_s": 10.18,
+  "total_ttt_s": 52.1,
+  "peak_vram_gb": 16.86
+ },
+ "held_out_inductive": {
+  "base": {
+   "greedy_acc": 0.275,
+   "greedy_k": "11/40",
+   "greedy_s": 12.48,
+   "maj8_acc": 0.55,
+   "maj8_k": "22/40",
+   "maj8_s": 61.08
+  },
+  "ttt_hydrastream": {
+   "greedy_acc": 0.675,
+   "greedy_k": "27/40",
+   "greedy_s": 13.49
+  }
+ },
+ "in_session_transductive": {
+  "base": {
+   "greedy_acc": 0.3333,
+   "greedy_k": "8/24",
+   "greedy_s": 5.81
+  },
+  "ttt_hydrastream": {
+   "greedy_acc": 0.625,
+   "greedy_k": "15/24",
+   "greedy_s": 6.85
+  }
+ },
+ "paired": {
+  "inductive_ttt_vs_base_greedy": {
+   "diff": 0.4,
+   "ci95": [
+    0.225,
+    0.575
+   ],
+   "wins": 17,
+   "losses": 1,
+   "ties": 22
+  },
+  "inductive_ttt_vs_base_maj8": {
+   "diff": 0.125,
+   "ci95": [
+    -0.025,
+    0.275
+   ],
+   "wins": 8,
+   "losses": 3,
+   "ties": 29
+  },
+  "transductive_ttt_vs_base_greedy": {
+   "diff": 0.2917,
+   "ci95": [
+    0.0,
+    0.5833
+   ],
+   "wins": 11,
+   "losses": 4,
+   "ties": 9
+  }
+ },
+ "elapsed_s": 159.4
+}

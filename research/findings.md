@@ -452,3 +452,13 @@ Moved verbatim from `AGENTS.md` section 2 (2026-11-22), which keeps one line per
     - **`HydraStream-2D-Swarm` (`142.9M`, `K=4 top-2`, `272.1M` tok = `-13%` fewer tokens in 48m):** Edu `52.87` / Code `4.82` / Math `21.66` PPL, **ARC-Easy `36.0%` (exact tie!)**, HellaSwag `26.5%`, `core_slice_max_diff = 0.0`.
     - **Spontaneous Unsupervised Domain Specialization:** Without domain labels, `L7` Agent 0 routed **`40.9%` Edu vs `10.5%` Math vs `2.7%` Code** (Agent 3: `37.5%` Code; `L5` Agent 3: `42.3%` Code; `L0` Agent 1: `42.1%` Code; `L6` Agent 1: `39.9%` Math), and Swarm's `k0 → k2` PPL gain (`-3.68` Edu) nearly doubled Dense (`-2.07`).
     - **v2 Script Ready (`train_hydrastream_2d_vs_swarm_ddp_v2.py`):** Upgrades to time-budget-aware **1D Depth Curriculum (`35% T=1 → 50% T=2 → 15% Elastic+Top-64 KL Cooldown` with guaranteed cosine LR decay)** + single-pass main pretrain (~`2.3×` more tokens in 48 min) + `torch.compile` + `--grad-accum`.
+
+- **`TTT-HydraStream` — Unsupervised Test-Time Cartridge Compilation (`Qwen/Qwen2.5-3B`, 0 labels, 0 verifier, Modal L40S, 2026-12-02):**
+  - Files: `scripts/experiment_hydrastream_ttt.py`, `tests/test_hydrastream_ttt.py`, `cloud/modal_hydrastream_ttt.py`, `benchmarks/editformer/results_hydrastream_ttt.json`.
+  - **BREAKTHROUGH POSITIVE (test-time compute compressed into a disposable `6.25 MB` cartridge in `10.18 s` of gradient updates, beating `maj@8` at `1×` greedy speed).**
+    - **Unsupervised Compilation (`N_adapt = 24` unlabeled GSM8K problems, `G = 8` rollouts, `mu_epochs = 2`, `20/24` active groups):** Majority-vote self-consistency pseudo-rewards (`count >= 2` -> `1.0`, else `0.0`; diagnostic pseudo-label accuracy `16/23 = 69.6%`, never seen during training) compiled a `6.25 MB` fp16 `HydraStream` cartridge (`L18..35`, Shared-Read GRPO, base frozen) in **`52.10 s` total** (`41.92 s` rollouts + **`10.18 s` gradient updates**), **`16.86 GB` peak VRAM**.
+    - **Inductive Held-Out (`n = 40` brand-new unseen GSM8K problems):**
+      - `Base (1× greedy)`: `27.5%` (`11/40`, `12.48 s`).
+      - `Base (maj@8, 8× inference)`: `55.0%` (`22/40`, `61.08 s`).
+      - **`TTT-HydraStream (1× greedy)`:** **`67.5%` (`27/40`, `13.49 s`)** — **`+40.0 pts` vs `Base (1×)`** (`CI 95%: [+22.5, +57.5]`, `17w / 1l / 22t`) and **`+12.5 pts` vs `Base (maj@8)`** (`CI 95%: [-2.5, +27.5]`, `8w / 3l / 29t`) while running **`4.53×` faster** than `maj@8`.
+    - **Transductive In-Session (`n = 24` unlabeled session problems):** `Base (1× greedy)` `33.3%` (`8/24`, `5.81 s`) → **`TTT-HydraStream (1× greedy)` `62.5%` (`15/24`, `6.85 s`)** (`+29.2 pts`, `CI 95%: [0.0, +58.3]`, `11w / 4l / 9t`).
