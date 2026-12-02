@@ -1,0 +1,97 @@
+{
+  "steps": 2000,
+  "tokens_seen": 16384000,
+  "n_agents": 4,
+  "hydrastream_2d_dense": {
+    "train": {
+      "loaded_from_ckpt": "/vol/editformer/results_hydrastream_2d_selfspec_ckpt/hydrastream_2d_s2000.pt",
+      "total_params": 42645504
+    },
+    "val_ppl": {
+      "100": {
+        "T1": 129.986,
+        "T2": 128.2936
+      },
+      "75": {
+        "T1": 131.095,
+        "T2": 129.0149
+      },
+      "50": {
+        "T1": 134.5971,
+        "T2": 131.8088
+      }
+    }
+  },
+  "hydrastream_2d_swarm": {
+    "train": {
+      "final_loss": 4.824,
+      "train_s": 1220.12,
+      "total_params": 48945152
+    },
+    "val_ppl_3d": {
+      "top0": {
+        "T1": 162.8021,
+        "T2": 159.0174
+      },
+      "top1": {
+        "T1": 156.6804,
+        "T2": 153.3273
+      },
+      "top2": {
+        "T1": 156.3268,
+        "T2": 153.062
+      },
+      "top4": {
+        "T1": 156.4287,
+        "T2": 153.176
+      }
+    },
+    "top2_routing_stats": {
+      "L0": {
+        "agent_fracs": [
+          0.2583,
+          0.3007,
+          0.2277,
+          0.2133
+        ],
+        "norm_entropy": 0.532
+      },
+      "L1": {
+        "agent_fracs": [
+          0.2227,
+          0.2921,
+          0.2294,
+          0.2557
+        ],
+        "norm_entropy": 0.3091
+      },
+      "L2": {
+        "agent_fracs": [
+          0.2315,
+          0.2806,
+          0.2505,
+          0.2375
+        ],
+        "norm_entropy": 0.2538
+      },
+      "L3": {
+        "agent_fracs": [
+          0.2632,
+          0.2393,
+          0.2619,
+          0.2356
+        ],
+        "norm_entropy": 0.3386
+      }
+    },
+    "core_slice_max_diff": 0.0
+  },
+  "comparison": {
+    "dense_100_T2": 128.2936,
+    "swarm_iso_top2_T2": 153.062,
+    "swarm_all4_T2": 153.176,
+    "delta_swarm_top2_vs_dense": 24.7684,
+    "delta_swarm_all4_vs_dense": 24.8824
+  },
+  "elapsed_s": 1238.1
+}
