@@ -1,0 +1,226 @@
+{
+ "model": "Qwen/Qwen2.5-3B",
+ "mode": "curriculum_4gen_mbpp",
+ "exact_read_half_max_diff": 0.0,
+ "cartridge_size_mb_fp16": 6.25,
+ "gen0_base": {
+  "val": {
+   "acc": 0.375,
+   "k": "15/40"
+  },
+  "test": {
+   "acc": 0.51,
+   "k": "51/100"
+  },
+  "wiki": {
+   "ppl": 14.113,
+   "route_counts": null
+  }
+ },
+ "generations": [
+  {
+   "gen": 1,
+   "lr": 0.0003,
+   "kl_beta": 0.04,
+   "curriculum": {
+    "mode": "uniform",
+    "n_hard": 374,
+    "n_easy": 0
+   },
+   "train": {
+    "tag": "mbpp_gen1",
+    "task_type": "code",
+    "n_batches": 16,
+    "active_groups": 25,
+    "total_groups": 64,
+    "mean_pass_first_half": 0.4766,
+    "mean_pass_second_half": 0.5625,
+    "mean_kl": 0.04146,
+    "rollout_s": 104.6,
+    "update_s": 6.7,
+    "total_train_s": 115.8,
+    "peak_vram_gb": 11.16
+   },
+   "val": {
+    "acc": 0.325,
+    "k": "13/40"
+   },
+   "test": {
+    "acc": 0.47,
+    "k": "47/100"
+   },
+   "promoted": false,
+   "delta_test_vs_base": {
+    "diff": -0.04,
+    "ci95": [
+     -0.13,
+     0.05
+    ],
+    "wins": 8,
+    "losses": 12,
+    "ties": 80
+   }
+  },
+  {
+   "gen": 2,
+   "lr": 0.00015,
+   "kl_beta": 0.06,
+   "curriculum": {
+    "mode": "80_hard_20_review",
+    "train_pass_before": 0.5455,
+    "n_hard_avail": 170,
+    "n_easy_avail": 204
+   },
+   "train": {
+    "tag": "mbpp_gen2",
+    "task_type": "code",
+    "n_batches": 16,
+    "active_groups": 27,
+    "total_groups": 64,
+    "mean_pass_first_half": 0.2812,
+    "mean_pass_second_half": 0.3125,
+    "mean_kl": 0.03865,
+    "rollout_s": 104.2,
+    "update_s": 7.2,
+    "total_train_s": 116.3,
+    "peak_vram_gb": 11.21
+   },
+   "val": {
+    "acc": 0.3,
+    "k": "12/40"
+   },
+   "test": {
+    "acc": 0.56,
+    "k": "56/100"
+   },
+   "promoted": false,
+   "delta_test_vs_base": {
+    "diff": 0.05,
+    "ci95": [
+     -0.03,
+     0.13
+    ],
+    "wins": 11,
+    "losses": 6,
+    "ties": 83
+   }
+  },
+  {
+   "gen": 3,
+   "lr": 8e-05,
+   "kl_beta": 0.08,
+   "curriculum": {
+    "mode": "80_hard_20_review",
+    "train_pass_before": 0.5455,
+    "n_hard_avail": 170,
+    "n_easy_avail": 204
+   },
+   "train": {
+    "tag": "mbpp_gen3",
+    "task_type": "code",
+    "n_batches": 16,
+    "active_groups": 34,
+    "total_groups": 64,
+    "mean_pass_first_half": 0.2812,
+    "mean_pass_second_half": 0.3984,
+    "mean_kl": 0.0199,
+    "rollout_s": 110.2,
+    "update_s": 9.3,
+    "total_train_s": 126.0,
+    "peak_vram_gb": 11.21
+   },
+   "val": {
+    "acc": 0.425,
+    "k": "17/40"
+   },
+   "test": {
+    "acc": 0.55,
+    "k": "55/100"
+   },
+   "promoted": true,
+   "delta_test_vs_base": {
+    "diff": 0.04,
+    "ci95": [
+     -0.03,
+     0.11
+    ],
+    "wins": 8,
+    "losses": 4,
+    "ties": 88
+   }
+  },
+  {
+   "gen": 4,
+   "lr": 4e-05,
+   "kl_beta": 0.1,
+   "curriculum": {
+    "mode": "80_hard_20_review",
+    "train_pass_before": 0.6016,
+    "n_hard_avail": 149,
+    "n_easy_avail": 225
+   },
+   "train": {
+    "tag": "mbpp_gen4",
+    "task_type": "code",
+    "n_batches": 16,
+    "active_groups": 29,
+    "total_groups": 64,
+    "mean_pass_first_half": 0.2656,
+    "mean_pass_second_half": 0.3047,
+    "mean_kl": 0.0046,
+    "rollout_s": 104.3,
+    "update_s": 8.8,
+    "total_train_s": 124.0,
+    "peak_vram_gb": 11.33
+   },
+   "val": {
+    "acc": 0.4,
+    "k": "16/40"
+   },
+   "test": {
+    "acc": 0.57,
+    "k": "57/100"
+   },
+   "promoted": false,
+   "delta_test_vs_base": {
+    "diff": 0.06,
+    "ci95": [
+     -0.02,
+     0.14
+    ],
+    "wins": 11,
+    "losses": 5,
+    "ties": 84
+   }
+  }
+ ],
+ "best_gen": 3,
+ "final_routed": {
+  "mbpp_test": {
+   "acc": 0.54,
+   "k": "54/100",
+   "route_counts": {
+    "0": 1,
+    "1": 99
+   }
+  },
+  "wiki": {
+   "ppl": 14.113,
+   "route_counts": {
+    "0": 24,
+    "1": 0
+   }
+  },
+  "paired_best_vs_base": {
+   "diff": 0.03,
+   "ci95": [
+    -0.03,
+    0.0902
+   ],
+   "wins": 7,
+   "losses": 4,
+   "ties": 89
+  }
+ },
+ "elapsed_s": 1089.5
+}

@@ -531,6 +531,7 @@ def main() -> None:
     ap.add_argument("--prompts-per-batch", type=int, default=4)
     ap.add_argument("--G", type=int, default=4)
     ap.add_argument("--max-new", type=int, default=160)
+    ap.add_argument("--curriculum-4gen", action="store_true")
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
 
@@ -599,6 +600,121 @@ def main() -> None:
     ppb = 2 if a.smoke else a.prompts_per_batch
     G = 2 if a.smoke else a.G
     max_new = 48 if a.smoke else a.max_new
+
+    if a.curriculum_4gen:
+        # 4-Generation Curriculum RSI (`Gen 0 -> Gen 1 -> Gen 2 -> Gen 3 -> Gen 4`) on MBPP Python Code!
+        # Uses larger val (n=40) & test (n=100) splits for tighter CIs + 80% unsolved / 20% review curriculum!
+        n_cv = 8 if a.smoke else 40
+        n_ct = 8 if a.smoke else 100
+        c_val = [{"prompt": mod._mbpp_prompt(r["text"], r["test_list"]), "test_list": list(r["test_list"]), "test_setup": str(r.get("test_setup_code", ""))} for r in list(ds_mbpp_va)[:n_cv]]
+        c_test = [{"prompt": mod._mbpp_prompt(r["text"], r["test_list"]), "test_list": list(r["test_list"]), "test_setup": str(r.get("test_setup_code", ""))} for r in list(ds_mbpp_te)[:n_ct]]
+
+        g0_val = eval_code_items(model, tok, c_val, max_new=max_new)
+        g0_test = eval_code_items(model, tok, c_test, max_new=max_new)
+        g0_wiki = eval_wiki_ppl(model, tok, wiki_texts)
+        print(f"\n[Gen 0 BASE] MBPP Val={g0_val['k']} ({g0_val['acc']}) | Test={g0_test['k']} ({g0_test['acc']}) | Wiki={g0_wiki['ppl']}", flush=True)
+
+        torch.manual_seed(777)
+        z_cur = make_qwen_bus(d_model, dev)
+        best_state = copy.deepcopy(z_cur.state_dict())
+        best_val = g0_val["acc"]
+        best_gen = 0
+        best_test_hits = list(g0_test["hits"])
+
+        gen_cfgs = [
+            (1, 3.0e-4, 0.04, 101),
+            (2, 1.5e-4, 0.06, 202),
+            (3, 8.0e-5, 0.08, 303),
+            (4, 4.0e-5, 0.10, 404),
+        ]
+        gen_logs: list[dict[str, Any]] = []
+        rng_cur = random.Random(42)
+
+        for gen_i, lr_i, beta_i, seed_i in gen_cfgs:
+            # Build 80% unsolved / 20% solved curriculum from current promoted cartridge (for gen >= 2)
+            if gen_i == 1:
+                pool = list(code_train)
+                curr_info = {"mode": "uniform", "n_hard": len(pool), "n_easy": 0}
+            else:
+                scan = eval_code_items(model, tok, code_train, bus=z_cur, max_new=max_new)
+                hard = [it for it, h in zip(code_train, scan["hits"]) if h == 0]
+                easy = [it for it, h in zip(code_train, scan["hits"]) if h == 1]
+                n_need = max(n_b * ppb, 64)
+                n_h = int(round(0.8 * n_need))
+                n_e = n_need - n_h
+                pool = (rng_cur.choices(hard, k=n_h) if hard else []) + (rng_cur.choices(easy, k=n_e) if easy else [])
+                if not pool:
+                    pool = list(code_train)
+                curr_info = {"mode": "80_hard_20_review", "train_pass_before": scan["acc"], "n_hard_avail": len(hard), "n_easy_avail": len(easy)}
+                print(f"  [Gen {gen_i} Curriculum] train_pass={scan['acc']} (hard={len(hard)}, easy={len(easy)})", flush=True)
+
+            ref_bus = None if best_gen == 0 else copy.deepcopy(z_cur).eval()
+            if ref_bus is not None:
+                for p in ref_bus.parameters():
+                    p.requires_grad_(False)
+
+            tr_info = train_qwen_grpo_gen(
+                model, tok, z_cur, pool, task_type="code", ref_bus=ref_bus,
+                n_batches=n_b, prompts_per_batch=ppb, G=G, max_new=max_new,
+                lr=lr_i, kl_beta=beta_i, seed=seed_i, tag=f"mbpp_gen{gen_i}",
+            )
+            del ref_bus
+            ev_val = eval_code_items(model, tok, c_val, bus=z_cur, max_new=max_new)
+            ev_test = eval_code_items(model, tok, c_test, bus=z_cur, max_new=max_new)
+            promoted = ev_val["acc"] >= best_val
+            if promoted:
+                best_val = ev_val["acc"]
+                best_gen = gen_i
+                best_state = copy.deepcopy(z_cur.state_dict())
+                best_test_hits = list(ev_test["hits"])
+                torch.save(best_state, ckpt_dir / f"z_code_gen{gen_i}.pt")
+            else:
+                z_cur.load_state_dict(best_state)
+            print(
+                f"  [Gen {gen_i} Result] Val={ev_val['k']} ({ev_val['acc']}) | Test={ev_test['k']} ({ev_test['acc']}) "
+                f"| promoted={promoted} (best=Gen {best_gen} val={best_val})",
+                flush=True,
+            )
+            gen_logs.append({
+                "gen": gen_i,
+                "lr": lr_i,
+                "kl_beta": beta_i,
+                "curriculum": curr_info,
+                "train": tr_info,
+                "val": {"acc": ev_val["acc"], "k": ev_val["k"]},
+                "test": {"acc": ev_test["acc"], "k": ev_test["k"]},
+                "promoted": promoted,
+                "delta_test_vs_base": grpo_u._paired_bootstrap(ev_test["hits"], g0_test["hits"]),
+            })
+
+        # Final routed check (L17 router: {base, code})
+        z_cur.load_state_dict(best_state)
+        router_c = fit_dynamic_l17_router([feats_base, feats_code])
+        routed_test = eval_code_items(model, tok, c_test, router=router_c, cartridges=[None, z_cur], max_new=max_new)
+        routed_wiki = eval_wiki_ppl(model, tok, wiki_texts, router=router_c, cartridges=[None, z_cur])
+        print(
+            f"\n[Final Routed Best Gen {best_gen}] MBPP Test={routed_test['k']} ({routed_test['acc']}) {routed_test['route_counts']} | "
+            f"Wiki={routed_wiki['ppl']} {routed_wiki['route_counts']}",
+            flush=True,
+        )
+        out = {
+            "model": a.model,
+            "mode": "curriculum_4gen_mbpp",
+            "exact_read_half_max_diff": round(exact_diff, 6),
+            "cartridge_size_mb_fp16": z_cur.size_mb_fp16(),
+            "gen0_base": {"val": {"acc": g0_val["acc"], "k": g0_val["k"]}, "test": {"acc": g0_test["acc"], "k": g0_test["k"]}, "wiki": g0_wiki},
+            "generations": gen_logs,
+            "best_gen": best_gen,
+            "final_routed": {
+                "mbpp_test": {"acc": routed_test["acc"], "k": routed_test["k"], "route_counts": routed_test["route_counts"]},
+                "wiki": routed_wiki,
+                "paired_best_vs_base": grpo_u._paired_bootstrap(routed_test["hits"], g0_test["hits"]),
+            },
+            "elapsed_s": round(time.time() - t0, 1),
+        }
+        _atomic_json(out_path, out)
+        print(f"\nDone in {out['elapsed_s']}s -> {out_path}", flush=True)
+        return
 
     # ================= STAGE 0: BASE =================
     s0_math = eval_math_items(model, tok, math_test, max_new=max_new)
