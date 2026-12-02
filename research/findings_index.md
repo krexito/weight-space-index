@@ -166,3 +166,4 @@ When logging a new result: append the full bullet to `research/findings.md` and 
 - **`4× A100` Scale-Up (`114M` Dense vs `143M` Swarm, `8L×T=2`, `48m`/arm)**: both hit **ARC `36%`** & **`0.0` core diff** (Code `4.70/4.82`, Math `20.9/21.7`); Swarm auto-specializes (`L7` A0 `40.9%` Edu vs `2.7%` Code); v2 script adds Curriculum+Cooldown.
 - **TTT-HydraStream (`Qwen2.5-3B`, 0 labels)**: 24 unlabeled GSM8K (`10.2s` upd, `6.25 MB`) lifts held-out `1×` **`27.5→67.5%` (`+40`, `17w/1l`)**, beating `maj@8` (`55%`) **`4.53×` faster** (`16.9 GB`).
 - **TTT-HydraStream-RSI (`Qwen2.5-3B`, 3 gens, 0 labels)**: monotonic **`30→48.3→51.7→53.3%`** (`n=60`, `+23.3` Base, `+21.7` `maj@8` `4.5×` faster); unanimous `3→8`, Wiki `13.40` (`13.02`), `0` collapse.
+- **`4× A100` v2 (`+75m` warm-start + Top-64 KL)**: Edu `34.3/35.0`, **Code `3.845` Swarm beats Dense `3.851` w/ `-19%` tok**, Math `15.2/15.4`, **ARC `39.5%=39.5%`**, Hella `32/29%`, `KL 0.08–0.10`, `0.0` diff.

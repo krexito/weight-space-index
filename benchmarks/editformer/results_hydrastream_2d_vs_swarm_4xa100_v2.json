@@ -1,0 +1,322 @@
+{
+  "world_size": 4,
+  "corpus": {
+    "train_bin": "/jfs/workspaces/workspace-67d5b0df-ace7-4254-9897-36f8270f83b4/hydrastream_4xa100/work_full/tokens_train.bin",
+    "target_tokens": 600000000,
+    "smoke": false,
+    "tokenizer": "gpt2",
+    "n_train_tokens": 599998464,
+    "val_paths": {
+      "edu": "/jfs/workspaces/workspace-67d5b0df-ace7-4254-9897-36f8270f83b4/hydrastream_4xa100/work_full/val_domains/val_edu.bin",
+      "code": "/jfs/workspaces/workspace-67d5b0df-ace7-4254-9897-36f8270f83b4/hydrastream_4xa100/work_full/val_domains/val_code.bin",
+      "math": "/jfs/workspaces/workspace-67d5b0df-ace7-4254-9897-36f8270f83b4/hydrastream_4xa100/work_full/val_domains/val_math.bin"
+    },
+    "prep_s": 559.1
+  },
+  "dense": {
+    "arch": "dense",
+    "recipe": "v2_depth_curriculum_plus_top64_kl_cooldown",
+    "resumed_from": "hydrastream_4xa100/runs/20261202T145003Z/hydrastream_2d_dense.pt",
+    "total_params": 114514944,
+    "steps_completed": 8486,
+    "phase_steps": {
+      "stage1_T1": 0,
+      "stage2_T2": 8008,
+      "cooldown_kl": 478
+    },
+    "tokens_seen": 834207744,
+    "train_s": 4501.2,
+    "tok_s": 185331.7,
+    "final_ce": 2.951565127968788,
+    "final_kl": 0.07710088118910789,
+    "ckpt": "/jfs/workspaces/workspace-67d5b0df-ace7-4254-9897-36f8270f83b4/hydrastream_4xa100/runs/v2_curriculum/hydrastream_2d_dense_v2.pt",
+    "full_ckpt": "/jfs/workspaces/workspace-67d5b0df-ace7-4254-9897-36f8270f83b4/hydrastream_4xa100/runs/v2_curriculum/ckpt_dense_full.pt",
+    "status": "evaluated",
+    "eval": {
+      "domain_ppl": {
+        "edu": {
+          "k0": {
+            "T1": 37.179,
+            "T2": 36.992
+          },
+          "k1": {
+            "T1": 35.569,
+            "T2": 35.09
+          },
+          "k2": {
+            "T1": 34.905,
+            "T2": 34.315
+          }
+        },
+        "code": {
+          "k0": {
+            "T1": 3.951,
+            "T2": 3.941
+          },
+          "k1": {
+            "T1": 3.887,
+            "T2": 3.866
+          },
+          "k2": {
+            "T1": 3.88,
+            "T2": 3.851
+          }
+        },
+        "math": {
+          "k0": {
+            "T1": 16.238,
+            "T2": 16.159
+          },
+          "k1": {
+            "T1": 15.708,
+            "T2": 15.526
+          },
+          "k2": {
+            "T1": 15.481,
+            "T2": 15.242
+          }
+        }
+      },
+      "domain_routing_top2": {},
+      "core_slice_max_diff": 0.0,
+      "arc_easy_acc": 0.395,
+      "hellaswag_acc": 0.32
+    },
+    "eval_s": 39.4
+  },
+  "swarm": {
+    "arch": "swarm",
+    "recipe": "v2_depth_curriculum_plus_top64_kl_cooldown",
+    "resumed_from": "hydrastream_4xa100/runs/20261202T145003Z/hydrastream_2d_swarm.pt",
+    "total_params": 142851072,
+    "steps_completed": 6714,
+    "phase_steps": {
+      "stage1_T1": 0,
+      "stage2_T2": 6296,
+      "cooldown_kl": 418
+    },
+    "tokens_seen": 660013056,
+    "train_s": 4503.0,
+    "tok_s": 146571.1,
+    "final_ce": 2.8727462643384936,
+    "final_kl": 0.09854519739747047,
+    "ckpt": "/jfs/workspaces/workspace-67d5b0df-ace7-4254-9897-36f8270f83b4/hydrastream_4xa100/runs/v2_curriculum/hydrastream_2d_swarm_v2.pt",
+    "full_ckpt": "/jfs/workspaces/workspace-67d5b0df-ace7-4254-9897-36f8270f83b4/hydrastream_4xa100/runs/v2_curriculum/ckpt_swarm_full.pt",
+    "status": "evaluated",
+    "eval": {
+      "domain_ppl": {
+        "edu": {
+          "k0": {
+            "T1": 39.305,
+            "T2": 39.126
+          },
+          "k1": {
+            "T1": 36.028,
+            "T2": 35.258
+          },
+          "k2": {
+            "T1": 35.686,
+            "T2": 35.029
+          },
+          "k4": {
+            "T1": 35.677,
+            "T2": 35.044
+          }
+        },
+        "code": {
+          "k0": {
+            "T1": 3.994,
+            "T2": 3.997
+          },
+          "k1": {
+            "T1": 3.904,
+            "T2": 3.869
+          },
+          "k2": {
+            "T1": 3.876,
+            "T2": 3.845
+          },
+          "k4": {
+            "T1": 3.873,
+            "T2": 3.843
+          }
+        },
+        "math": {
+          "k0": {
+            "T1": 16.834,
+            "T2": 16.772
+          },
+          "k1": {
+            "T1": 15.776,
+            "T2": 15.55
+          },
+          "k2": {
+            "T1": 15.621,
+            "T2": 15.415
+          },
+          "k4": {
+            "T1": 15.61,
+            "T2": 15.412
+          }
+        }
+      },
+      "domain_routing_top2": {
+        "edu": {
+          "L0": [
+            0.3024,
+            0.1394,
+            0.3207,
+            0.2376
+          ],
+          "L1": [
+            0.2444,
+            0.2273,
+            0.207,
+            0.3212
+          ],
+          "L2": [
+            0.2652,
+            0.2054,
+            0.2786,
+            0.2507
+          ],
+          "L3": [
+            0.2481,
+            0.3366,
+            0.2143,
+            0.2011
+          ],
+          "L4": [
+            0.1946,
+            0.2682,
+            0.2305,
+            0.3067
+          ],
+          "L5": [
+            0.3112,
+            0.302,
+            0.2431,
+            0.1438
+          ],
+          "L6": [
+            0.2357,
+            0.1517,
+            0.3084,
+            0.3042
+          ],
+          "L7": [
+            0.42,
+            0.244,
+            0.2338,
+            0.1022
+          ]
+        },
+        "code": {
+          "L0": [
+            0.2154,
+            0.4687,
+            0.1776,
+            0.1384
+          ],
+          "L1": [
+            0.3254,
+            0.1692,
+            0.3949,
+            0.1104
+          ],
+          "L2": [
+            0.2191,
+            0.3233,
+            0.2439,
+            0.2137
+          ],
+          "L3": [
+            0.2242,
+            0.099,
+            0.3341,
+            0.3427
+          ],
+          "L4": [
+            0.2665,
+            0.2088,
+            0.2209,
+            0.3038
+          ],
+          "L5": [
+            0.1783,
+            0.1283,
+            0.2625,
+            0.4309
+          ],
+          "L6": [
+            0.2373,
+            0.131,
+            0.3758,
+            0.2559
+          ],
+          "L7": [
+            0.0412,
+            0.2831,
+            0.2864,
+            0.3894
+          ]
+        },
+        "math": {
+          "L0": [
+            0.1467,
+            0.2654,
+            0.357,
+            0.2309
+          ],
+          "L1": [
+            0.2855,
+            0.1949,
+            0.3461,
+            0.1736
+          ],
+          "L2": [
+            0.2751,
+            0.265,
+            0.2102,
+            0.2498
+          ],
+          "L3": [
+            0.2835,
+            0.2245,
+            0.2461,
+            0.2458
+          ],
+          "L4": [
+            0.2284,
+            0.3114,
+            0.2383,
+            0.2219
+          ],
+          "L5": [
+            0.2258,
+            0.2508,
+            0.2706,
+            0.2528
+          ],
+          "L6": [
+            0.181,
+            0.3926,
+            0.2211,
+            0.2053
+          ],
+          "L7": [
+            0.1123,
+            0.3468,
+            0.318,
+            0.2229
+          ]
+        }
+      },
+      "core_slice_max_diff": 0.0,
+      "arc_easy_acc": 0.395,
+      "hellaswag_acc": 0.29
+    },
+    "eval_s": 57.7
+  },
+  "status": "completed"
+}
