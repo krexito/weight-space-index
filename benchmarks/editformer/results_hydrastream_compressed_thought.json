@@ -1,0 +1,235 @@
+{
+ "model": "Qwen/Qwen2.5-3B",
+ "config": {
+  "n_batches": 30,
+  "G": 8,
+  "alpha": 0.8,
+  "l_target": 120.0
+ },
+ "train": {
+  "active_groups": 84,
+  "total_groups": 120,
+  "train_s": 167.8
+ },
+ "arms": {
+  "base_standard": {
+   "acc": 0.25,
+   "k": "20/80",
+   "mean_tokens": 142.4,
+   "median_tokens": 160.0,
+   "mean_tokens_correct": 123.2,
+   "total_tokens": 11393,
+   "wall_clock_s": 17.26,
+   "samples": [
+    {
+     "q": "Carol and Jennifer are sisters from Los Angeles who love collecting signatures from celebrities. During their summer bre",
+     "gold": "36",
+     "ok": false,
+     "n_tok": 160,
+     "out": "Step 1: First, let's calculate the total number of signatures the sisters have collected so far. Carol has 20 signatures, and Jennifer has 44 signatures. So, the total number of signatures they have collected is 20 + 44 = 64 signatures.\nStep 2: Next, let's calculate the number of signatures the sisters need to collect to reach their goal of 100 signatures. To do this, we subtract the number of signatures they have collected so far from their goal. So, 100 - 64 = 36 signatures.\nStep 3: The sisters have three more weeks of summer vacation, and they want to reach their goal of 100 signatures. So, they need to collect 3"
+    },
+    {
+     "q": "A team of 4 painters worked on a mansion for 3/8ths of a day every day for 3 weeks. How many hours of work did each pain",
+     "gold": "189",
+     "ok": true,
+     "n_tok": 160,
+     "out": "Step 1: First, let's convert the fraction of a day into hours. There are 24 hours in a day, so 3/8ths of a day is (3/8) * 24 = 9 hours.\nStep 2: Next, let's calculate the total number of hours worked by the team. Since they worked for 3 weeks, and there are 7 days in a week, they worked for 3 * 7 = 21 days.\nStep 3: Now, let's calculate the total number of hours worked by the team. Since they worked for 21 days and each day they worked for 9 hours, the total number of hours worked by the team is 21 * 9 = 189"
+    },
+    {
+     "q": "It costs $194 per meter to repave a street. Monica's street is 150 meters long. How much more does it cost to repave Lew",
+     "gold": "65960",
+     "ok": false,
+     "n_tok": 160,
+     "out": "Step 1: Calculate the cost to repave Monica's street.\nTo calculate the cost to repave Monica's street, we need to multiply the cost per meter by the length of the street. So, the cost to repave Monica's street is $194/meter * 150 meters = $29,100.\n\nStep 2: Calculate the cost to repave Lewis' street.\nSimilarly, to calculate the cost to repave Lewis' street, we need to multiply the cost per meter by the length of the street. So, the cost to repave Lewis' street is $194/meter * 490 meters = $95,060.\n\nStep 3: Calculate the difference in cost between repaving Lewis'"
+    },
+    {
+     "q": "Richard lives in an apartment building with 15 floors. Each floor contains 8 units, and 3/4 of the building is occupied.",
+     "gold": "30",
+     "ok": false,
+     "n_tok": 160,
+     "out": "Step 1: Calculate the total number of units in the building.\nTo calculate the total number of units, we need to multiply the number of floors by the number of units per floor.\nTotal units = 15 floors * 8 units/floor = 120 units\n\nStep 2: Calculate the number of occupied units.\nTo calculate the number of occupied units, we need to multiply the total number of units by the fraction of the building that is occupied.\nOccupied units = 120 units * (3/4) = 90 units\n\nStep 3: Calculate the number of unoccupied units.\nTo calculate the number of unoccupied units, we need to subtract the number of occupied units from the total number of units.\nUnoccupied units = 1"
+    },
+    {
+     "q": "An ice cream truck is traveling through a neighborhood. Children from various homes have started chasing the truck and, ",
+     "gold": "25",
+     "ok": true,
+     "n_tok": 159,
+     "out": "Step 1: On the first street, there are 5 children.\nStep 2: On the second street, each child is joined by another child, so the number of children doubles. 5 children * 2 = 10 children.\nStep 3: On the third street, each child in the existing group is joined by another 2 children, so the number of children triples. 10 children * 3 = 30 children.\nStep 4: The original 5 children then give up and leave the group, so we subtract 5 from the total number of children. 30 children - 5 children = 25 children.\nStep 5: Therefore, there are 25 children now following the truck.\n#### 25"
+    }
+   ]
+  },
+  "base_brief_prompt": {
+   "acc": 0.325,
+   "k": "26/80",
+   "mean_tokens": 57.1,
+   "median_tokens": 41.5,
+   "mean_tokens_correct": 51.6,
+   "total_tokens": 4566,
+   "wall_clock_s": 15.51,
+   "samples": [
+    {
+     "q": "Carol and Jennifer are sisters from Los Angeles who love collecting signatures from celebrities. During their summer bre",
+     "gold": "36",
+     "ok": false,
+     "n_tok": 23,
+     "out": "Carol and Jennifer need to collect 36 more signatures to reach their goal of 100 signatures."
+    },
+    {
+     "q": "A team of 4 painters worked on a mansion for 3/8ths of a day every day for 3 weeks. How many hours of work did each pain",
+     "gold": "189",
+     "ok": false,
+     "n_tok": 76,
+     "out": "Answer: 4 painters * 3/8 day * 3 weeks = 3.375 days of work. 3.375 days * 24 hours/day = 80.5 hours. 80.5 hours / 4 painters = 20.125 hours per painter. #### 20.1"
+    },
+    {
+     "q": "It costs $194 per meter to repave a street. Monica's street is 150 meters long. How much more does it cost to repave Lew",
+     "gold": "65960",
+     "ok": false,
+     "n_tok": 63,
+     "out": "Lewis' street is 490 - 150 = 340 meters longer than Monica's street. So, it costs 340 * $194 = $65,600 more to repave Lewis' street.\n#### 65,600"
+    },
+    {
+     "q": "Richard lives in an apartment building with 15 floors. Each floor contains 8 units, and 3/4 of the building is occupied.",
+     "gold": "30",
+     "ok": true,
+     "n_tok": 77,
+     "out": "There are 15 floors x 8 units = 120 units in the building. 3/4 of the building is occupied, so 120 x 3/4 = 90 units are occupied. Therefore, the total number of unoccupied units is 120 - 90 = 30 units.#### 30"
+    },
+    {
+     "q": "An ice cream truck is traveling through a neighborhood. Children from various homes have started chasing the truck and, ",
+     "gold": "25",
+     "ok": false,
+     "n_tok": 48,
+     "out": "The truck travels 3 streets, so the number of children increases by 5, 5, and 10, respectively. The total number of children is 5 + 5 + 10 = 20."
+    }
+   ]
+  },
+  "z_math_standard": {
+   "acc": 0.5625,
+   "k": "45/80",
+   "mean_tokens": 99.3,
+   "median_tokens": 92.0,
+   "mean_tokens_correct": 81.9,
+   "total_tokens": 7943,
+   "wall_clock_s": 20.07,
+   "samples": [
+    {
+     "q": "Carol and Jennifer are sisters from Los Angeles who love collecting signatures from celebrities. During their summer bre",
+     "gold": "36",
+     "ok": true,
+     "n_tok": 58,
+     "out": "The number of signatures Carol and Jennifer have collected = 20 + 44 = 64 signatures.\nThe number of signatures they need to collect = 100 - 64 = 36 signatures.\nThe answer is 36.\n#### 36"
+    },
+    {
+     "q": "A team of 4 painters worked on a mansion for 3/8ths of a day every day for 3 weeks. How many hours of work did each pain",
+     "gold": "189",
+     "ok": false,
+     "n_tok": 160,
+     "out": "The number of days = 3 weeks = 3 × 7 = 21 days.\nThe number of hours = 3/8 × 21 = 8 hours.\nThe number of hours = 3/8 × 21 = 8 hours.\nThe number of hours = 3/8 × 21 = 8 hours.\nThe number of hours = 3/8 × 21 = 8 hours.\nThe number of hours = 3/8 × 21 = 8 hours.\nThe number of hours = 3/8 × 21 = 8 hours.\nThe number of hours = 3/8 × 21 = 8 hours.\nThe number of hours = 3/8 × 21 ="
+    },
+    {
+     "q": "It costs $194 per meter to repave a street. Monica's street is 150 meters long. How much more does it cost to repave Lew",
+     "gold": "65960",
+     "ok": true,
+     "n_tok": 107,
+     "out": "The cost of repaving Monica's street = $194/m × 150m = $29100.\nThe cost of repaving Lewis' street = $194/m × 490m = $95060.\nThe amount of money needed to repave Lewis' street = $95060 − $29100 = $65960.\nThe answer is 65960.\n#### 65960"
+    },
+    {
+     "q": "Richard lives in an apartment building with 15 floors. Each floor contains 8 units, and 3/4 of the building is occupied.",
+     "gold": "30",
+     "ok": true,
+     "n_tok": 70,
+     "out": "The number of units in the building = 15 floors * 8 units = 120 units.\nThe number of occupied units = 3/4 * 120 = 90 units.\nThe number of unoccupied units = 120 - 90 = 30 units.\n#### 30"
+    },
+    {
+     "q": "An ice cream truck is traveling through a neighborhood. Children from various homes have started chasing the truck and, ",
+     "gold": "25",
+     "ok": false,
+     "n_tok": 69,
+     "out": "The number of children on the second street = 5 + 5 = 10.\nThe number of children on the third street = 10 + 10 = 20.\nThe number of children = 20 + 20 = 40.\nThe answer is 40.\n#### 40"
+    }
+   ]
+  },
+  "z_math_compressed": {
+   "acc": 0.525,
+   "k": "42/80",
+   "mean_tokens": 69.8,
+   "median_tokens": 68.5,
+   "mean_tokens_correct": 58.5,
+   "total_tokens": 5587,
+   "wall_clock_s": 15.54,
+   "samples": [
+    {
+     "q": "Carol and Jennifer are sisters from Los Angeles who love collecting signatures from celebrities. During their summer bre",
+     "gold": "36",
+     "ok": true,
+     "n_tok": 59,
+     "out": "Jennifer's book already has 44 signatures.\nCarol's book has 20 signatures.\nThe girls already have 44 + 20 = 64 signatures.\nThey want to collect 100 – 64 = 36 signatures.\n#### 36"
+    },
+    {
+     "q": "A team of 4 painters worked on a mansion for 3/8ths of a day every day for 3 weeks. How many hours of work did each pain",
+     "gold": "189",
+     "ok": false,
+     "n_tok": 90,
+     "out": "The number of days = 3 weeks * 7 days/week = 21 days.\nThe amount of time spent painting = 21 x 3/8 = 6.75 hrs.\nEach painter's share = 6.75 x 60 = 405 minutes.\n405/4 = 101 minutes = 1 hr 41 mins.\n#### 101"
+    },
+    {
+     "q": "It costs $194 per meter to repave a street. Monica's street is 150 meters long. How much more does it cost to repave Lew",
+     "gold": "65960",
+     "ok": false,
+     "n_tok": 76,
+     "out": "The length of Monica's street = $194 x 150 = $29100.\nLewis street = $194 x 490 = $94860.\nThe difference = $94860 – $29100 = $65760.\n#### 65760"
+    },
+    {
+     "q": "Richard lives in an apartment building with 15 floors. Each floor contains 8 units, and 3/4 of the building is occupied.",
+     "gold": "30",
+     "ok": true,
+     "n_tok": 77,
+     "out": "The number of floors = 15\nNumber of rooms per floor = 8\nTotal rooms = 15 x 8 = 120.\nThe building capacity = 3/4 x 120 = 90 units.\nThe number of vacant rooms = 90 – 120 = 30 units.\n#### 30"
+    },
+    {
+     "q": "An ice cream truck is traveling through a neighborhood. Children from various homes have started chasing the truck and, ",
+     "gold": "25",
+     "ok": false,
+     "n_tok": 60,
+     "out": "The number of children after the second street = 5+(5+1)=10.\nThe number of children after the third street = 10+(10+2)= 14.\nThe number of children = 14 – 5 = 9.\n#### 9"
+    }
+   ]
+  }
+ },
+ "compression_ratio_vs_z_std": 1.42,
+ "wall_clock_speedup_vs_z_std": 1.29,
+ "paired": {
+  "compressed_vs_base": {
+   "diff": 0.275,
+   "ci95": [
+    0.15,
+    0.4
+   ],
+   "wins": 27,
+   "losses": 5,
+   "ties": 48
+  },
+  "compressed_vs_brief_prompt": {
+   "diff": 0.2,
+   "ci95": [
+    0.075,
+    0.3125
+   ],
+   "wins": 22,
+   "losses": 6,
+   "ties": 52
+  },
+  "compressed_vs_z_standard": {
+   "diff": -0.0375,
+   "ci95": [
+    -0.175,
+    0.0875
+   ],
+   "wins": 13,
+   "losses": 16,
+   "ties": 51
+  }
+ },
+ "elapsed_s": 243.0
+}
