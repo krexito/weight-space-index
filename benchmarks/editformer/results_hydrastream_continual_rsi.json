@@ -1,0 +1,243 @@
+{
+ "model": "Qwen/Qwen2.5-3B",
+ "exact_read_half_max_diff": 0.0,
+ "cartridge_size_mb_fp16": 6.25,
+ "router_s1_kb": 8.0,
+ "router_s2_kb": 12.01,
+ "stage0_base": {
+  "gsm8k": {
+   "acc": 0.2969,
+   "k": "19/64",
+   "route_counts": null
+  },
+  "mbpp": {
+   "acc": 0.45,
+   "k": "27/60",
+   "route_counts": null
+  },
+  "wiki": {
+   "ppl": 14.113,
+   "route_counts": null
+  }
+ },
+ "stage1_math_rsi": {
+  "gen1_train": {
+   "tag": "math_gen1",
+   "task_type": "math",
+   "n_batches": 16,
+   "active_groups": 41,
+   "total_groups": 64,
+   "mean_pass_first_half": 0.6406,
+   "mean_pass_second_half": 0.6172,
+   "mean_kl": 0.32623,
+   "rollout_s": 96.3,
+   "update_s": 10.1,
+   "total_train_s": 106.3,
+   "peak_vram_gb": 11.08
+  },
+  "gen1_val": {
+   "acc": 0.6667,
+   "k": "16/24",
+   "route_counts": null
+  },
+  "gen2_train": {
+   "tag": "math_gen2",
+   "task_type": "math",
+   "n_batches": 16,
+   "active_groups": 28,
+   "total_groups": 64,
+   "mean_pass_first_half": 0.7969,
+   "mean_pass_second_half": 0.6016,
+   "mean_kl": 0.06823,
+   "rollout_s": 97.6,
+   "update_s": 8.1,
+   "total_train_s": 105.7,
+   "peak_vram_gb": 11.19
+  },
+  "gen2_val": {
+   "acc": 0.625,
+   "k": "15/24",
+   "route_counts": null
+  },
+  "promoted": "gen1",
+  "routed_eval": {
+   "gsm8k": {
+    "acc": 0.5625,
+    "k": "36/64",
+    "route_counts": {
+     "0": 0,
+     "1": 64
+    }
+   },
+   "mbpp": {
+    "acc": 0.4333,
+    "k": "26/60",
+    "route_counts": {
+     "0": 13,
+     "1": 47
+    }
+   },
+   "wiki": {
+    "ppl": 14.113,
+    "route_counts": {
+     "0": 24,
+     "1": 0
+    }
+   }
+  }
+ },
+ "stage2_code_rsi_plugin": {
+  "gen1_train": {
+   "tag": "code_gen1",
+   "task_type": "code",
+   "n_batches": 16,
+   "active_groups": 14,
+   "total_groups": 64,
+   "mean_pass_first_half": 0.1172,
+   "mean_pass_second_half": 0.4844,
+   "mean_kl": 0.18455,
+   "rollout_s": 105.5,
+   "update_s": 3.8,
+   "total_train_s": 113.7,
+   "peak_vram_gb": 11.22
+  },
+  "gen1_val": {
+   "acc": 0.375,
+   "k": "9/24",
+   "route_counts": null
+  },
+  "gen2_train": {
+   "tag": "code_gen2",
+   "task_type": "code",
+   "n_batches": 16,
+   "active_groups": 17,
+   "total_groups": 64,
+   "mean_pass_first_half": 0.5391,
+   "mean_pass_second_half": 0.5938,
+   "mean_kl": 0.03427,
+   "rollout_s": 100.0,
+   "update_s": 4.8,
+   "total_train_s": 111.3,
+   "peak_vram_gb": 10.32
+  },
+  "gen2_val": {
+   "acc": 0.5,
+   "k": "12/24",
+   "route_counts": null
+  },
+  "promoted": "gen2",
+  "routed_eval": {
+   "gsm8k": {
+    "acc": 0.5625,
+    "k": "36/64",
+    "route_counts": {
+     "0": 0,
+     "1": 64,
+     "2": 0
+    }
+   },
+   "mbpp": {
+    "acc": 0.5333,
+    "k": "32/60",
+    "route_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 60
+    }
+   },
+   "wiki": {
+    "ppl": 14.113,
+    "route_counts": {
+     "0": 24,
+     "1": 0,
+     "2": 0
+    }
+   }
+  }
+ },
+ "control_sequential_overwrite": {
+  "train": {
+   "tag": "seq_overwrite_code",
+   "task_type": "code",
+   "n_batches": 16,
+   "active_groups": 28,
+   "total_groups": 64,
+   "mean_pass_first_half": 0.3594,
+   "mean_pass_second_half": 0.3594,
+   "mean_kl": 0.25789,
+   "rollout_s": 106.1,
+   "update_s": 7.4,
+   "total_train_s": 118.5,
+   "peak_vram_gb": 11.25
+  },
+  "eval": {
+   "gsm8k": {
+    "acc": 0.3438,
+    "k": "22/64",
+    "route_counts": null
+   },
+   "mbpp": {
+    "acc": 0.3667,
+    "k": "22/60",
+    "route_counts": null
+   },
+   "wiki": {
+    "ppl": 16.984,
+    "route_counts": null
+   }
+  }
+ },
+ "paired": {
+  "s2_math_vs_base": {
+   "diff": 0.2656,
+   "ci95": [
+    0.1094,
+    0.4062
+   ],
+   "wins": 23,
+   "losses": 6,
+   "ties": 35
+  },
+  "s2_code_vs_base": {
+   "diff": 0.0833,
+   "ci95": [
+    -0.0333,
+    0.2
+   ],
+   "wins": 9,
+   "losses": 4,
+   "ties": 47
+  },
+  "s2_math_vs_s1_math_forgetting": {
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "ties": 64
+  },
+  "seq_math_vs_s1_math_forgetting": {
+   "diff": -0.2188,
+   "ci95": [
+    -0.3438,
+    -0.0781
+   ],
+   "wins": 4,
+   "losses": 18,
+   "ties": 42
+  },
+  "s2_math_vs_seq_math": {
+   "diff": 0.2188,
+   "ci95": [
+    0.0781,
+    0.3438
+   ],
+   "wins": 18,
+   "losses": 4,
+   "ties": 42
+  }
+ },
+ "elapsed_s": 751.9
+}
