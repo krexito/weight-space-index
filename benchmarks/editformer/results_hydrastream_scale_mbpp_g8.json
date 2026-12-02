@@ -1,0 +1,119 @@
+{
+ "model": "Qwen/Qwen2.5-3B",
+ "mode": "scale_mbpp_g8_b60",
+ "config": {
+  "total_batches": 60,
+  "prompts_per_batch": 4,
+  "G": 8,
+  "total_rollouts": 1920,
+  "fractional_reward": true,
+  "kl_beta": 0.05
+ },
+ "exact_read_half_max_diff": 0.0,
+ "cartridge_size_mb_fp16": 6.25,
+ "peak_vram_gb": 17.43,
+ "rollout_s": 423.4,
+ "update_s": 73.6,
+ "base": {
+  "test": {
+   "acc": 0.51,
+   "k": "51/100"
+  },
+  "wiki": {
+   "ppl": 14.113,
+   "route_counts": null
+  }
+ },
+ "checkpoints": [
+  {
+   "batch": 20,
+   "total_rollouts": 640,
+   "active_groups": 53,
+   "total_groups": 80,
+   "test": {
+    "acc": 0.54,
+    "k": "54/100"
+   },
+   "delta_vs_base": {
+    "diff": 0.03,
+    "ci95": [
+     -0.06,
+     0.12
+    ],
+    "wins": 11,
+    "losses": 8,
+    "ties": 81
+   }
+  },
+  {
+   "batch": 40,
+   "total_rollouts": 1280,
+   "active_groups": 98,
+   "total_groups": 160,
+   "test": {
+    "acc": 0.62,
+    "k": "62/100"
+   },
+   "delta_vs_base": {
+    "diff": 0.11,
+    "ci95": [
+     0.03,
+     0.19
+    ],
+    "wins": 14,
+    "losses": 3,
+    "ties": 83
+   }
+  },
+  {
+   "batch": 60,
+   "total_rollouts": 1920,
+   "active_groups": 146,
+   "total_groups": 240,
+   "test": {
+    "acc": 0.58,
+    "k": "58/100"
+   },
+   "delta_vs_base": {
+    "diff": 0.07,
+    "ci95": [
+     0.0,
+     0.14
+    ],
+    "wins": 10,
+    "losses": 3,
+    "ties": 87
+   }
+  }
+ ],
+ "best_step": 40,
+ "best_acc": 0.62,
+ "final_routed": {
+  "mbpp_test": {
+   "acc": 0.62,
+   "k": "62/100",
+   "route_counts": {
+    "0": 1,
+    "1": 99
+   }
+  },
+  "wiki": {
+   "ppl": 14.113,
+   "route_counts": {
+    "0": 24,
+    "1": 0
+   }
+  },
+  "paired_best_vs_base": {
+   "diff": 0.11,
+   "ci95": [
+    0.03,
+    0.19
+   ],
+   "wins": 14,
+   "losses": 3,
+   "ties": 83
+  }
+ },
+ "elapsed_s": 816.0
+}

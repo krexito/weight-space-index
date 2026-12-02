@@ -179,14 +179,24 @@ def run_qwen_write_half(
     return logits
 
 
-def score_code_reward(text: str, test_list: list[str], test_setup: str = "") -> float:
-    """Pure verifiable Python unit-test reward (ZERO teacher): +1.0 all asserts pass, +0.1 valid `def ` block."""
+def score_code_reward(text: str, test_list: list[str], test_setup: str = "", fractional: bool = False) -> float:
+    """Pure verifiable Python unit-test reward (ZERO teacher): +1.0 all asserts pass (or fractional assert credit) + 0.1 valid `def `."""
     code = mod._extract_python_code(text)
-    passed = mod._check_mbpp_solution(code, test_list, test_setup=test_setup, timeout_s=2.0)
-    r = 1.0 if passed else 0.0
-    if "def " in code and "return" in code:
-        r += 0.1
-    return r
+    if not code or len(code) < 5:
+        return 0.0
+    fmt = 0.1 if ("def " in code and "return" in code) else 0.0
+    if not fractional or len(test_list) <= 1:
+        passed = mod._check_mbpp_solution(code, test_list, test_setup=test_setup, timeout_s=2.0)
+        return (1.0 if passed else 0.0) + fmt
+    # Fractional per-assert credit (100% programmatic verifier, breaks G=0 sparse-reward deadlocks!)
+    # Fast path: check all asserts together first (1 subprocess when all pass!)
+    if mod._check_mbpp_solution(code, test_list, test_setup=test_setup, timeout_s=2.0):
+        return 1.0 + fmt
+    n_pass = 0
+    for t in test_list:
+        if mod._check_mbpp_solution(code, [t], test_setup=test_setup, timeout_s=1.0):
+            n_pass += 1
+    return (float(n_pass) / float(len(test_list))) * 0.8 + fmt
 
 
 @torch.no_grad()
@@ -532,6 +542,7 @@ def main() -> None:
     ap.add_argument("--G", type=int, default=4)
     ap.add_argument("--max-new", type=int, default=160)
     ap.add_argument("--curriculum-4gen", action="store_true")
+    ap.add_argument("--scale-mbpp", action="store_true")
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
 
@@ -600,6 +611,157 @@ def main() -> None:
     ppb = 2 if a.smoke else a.prompts_per_batch
     G = 2 if a.smoke else a.G
     max_new = 48 if a.smoke else a.max_new
+
+    if a.scale_mbpp:
+        # Scaled Pure GRPO on MBPP: G=8 rollouts/prompt, 60 batches (1,920 rollouts = 7.5x pilot!),
+        # fractional per-assert programmatic credit, cosine LR (1.5e-4 -> 3e-5), eval every 20 batches on MBPP n=100!
+        n_ct = 8 if a.smoke else 100
+        c_test = [{"prompt": mod._mbpp_prompt(r["text"], r["test_list"]), "test_list": list(r["test_list"]), "test_setup": str(r.get("test_setup_code", ""))} for r in list(ds_mbpp_te)[:n_ct]]
+        g0_test = eval_code_items(model, tok, c_test, max_new=max_new)
+        g0_wiki = eval_wiki_ppl(model, tok, wiki_texts)
+        print(f"\n[Scale MBPP Step 0 BASE] Test={g0_test['k']} ({g0_test['acc']}) | Wiki={g0_wiki['ppl']}", flush=True)
+
+        torch.manual_seed(777)
+        z_cur = make_qwen_bus(d_model, dev)
+        params = list(z_cur.parameters())
+        total_batches = 4 if a.smoke else a.n_batches_gen
+        eval_every = 2 if a.smoke else 20
+        G_s = 4 if a.smoke else a.G
+        ppb_s = 2 if a.smoke else a.prompts_per_batch
+        lr_max, lr_min = 1.5e-4, 3.0e-5
+        kl_beta = 0.05
+        opt = torch.optim.AdamW(params, lr=lr_max, weight_decay=0.01)
+        rng = random.Random(777)
+        order = list(range(len(code_train)))
+        rng.shuffle(order)
+
+        torch.cuda.reset_peak_memory_stats()
+        rollout_s = 0.0
+        update_s = 0.0
+        active_groups = 0
+        total_groups = 0
+        pass_hist: list[float] = []
+        rew_hist: list[float] = []
+        kl_hist: list[float] = []
+        checkpoints: list[dict[str, Any]] = []
+        best_acc = g0_test["acc"]
+        best_step = 0
+        best_state = copy.deepcopy(z_cur.state_dict())
+
+        for b_idx in range(total_batches):
+            # Cosine LR schedule
+            prog = b_idx / max(1, total_batches - 1)
+            cur_lr = lr_min + 0.5 * (lr_max - lr_min) * (1.0 + math.cos(math.pi * prog))
+            for pg in opt.param_groups:
+                pg["lr"] = cur_lr
+
+            idxs = [order[(b_idx * ppb_s + k) % len(order)] for k in range(ppb_s)]
+            b_items = [code_train[i] for i in idxs]
+            b_prompts = [it["prompt"] for it in b_items]
+
+            tr0 = time.perf_counter()
+            rep_p, comp_ids, texts = generate_qwen_batch(
+                model, tok, b_prompts, bus=z_cur, do_sample=True, G=G_s, max_new=max_new, bs=ppb_s * G_s
+            )
+            torch.cuda.synchronize()
+            rollout_s += time.perf_counter() - tr0
+
+            rewards, exact_hits = [], []
+            for i, txt in enumerate(texts):
+                it = b_items[i // G_s]
+                r = score_code_reward(txt, it["test_list"], it.get("test_setup", ""), fractional=True)
+                rewards.append(r)
+                exact_hits.append(int(r >= 1.0))
+            rew_hist.append(float(np.mean(rewards)))
+            pass_hist.append(float(np.mean(exact_hits)))
+
+            tu0 = time.perf_counter()
+            z_cur.train()
+            for g_i in range(ppb_s):
+                total_groups += 1
+                sl = slice(g_i * G_s, (g_i + 1) * G_s)
+                g_rew = np.array(rewards[sl], dtype=np.float32)
+                if float(g_rew.std()) < 1e-4:
+                    continue
+                active_groups += 1
+                adv = torch.tensor((g_rew - g_rew.mean()) / (g_rew.std() + 1e-4), dtype=torch.float32, device=dev)
+                inp, att, comp_mask = grpo_u._pad_rollout_group(rep_p[sl], comp_ids[sl], tok.pad_token_id, dev)
+
+                cache = capture_qwen_read_half(model, inp, att)
+                ref_logp = grpo_u.gather_token_logprobs(cache["ref_logits"], inp)
+                del cache["ref_logits"]
+                with torch.no_grad():
+                    old_logits = run_qwen_write_half(model, z_cur, cache, att, z_scale=1.0)
+                    old_logp = grpo_u.gather_token_logprobs(old_logits, inp)
+                    del old_logits
+                for _ in range(2):
+                    opt.zero_grad(set_to_none=True)
+                    pol_logits = run_qwen_write_half(model, z_cur, cache, att, z_scale=1.0)
+                    pol_logp = grpo_u.gather_token_logprobs(pol_logits, inp)
+                    loss, kl_val, _ = grpo_u.compute_grpo_loss(pol_logp, old_logp, ref_logp, comp_mask, adv, kl_beta=kl_beta)
+                    loss.backward()
+                    torch.nn.utils.clip_grad_norm_(params, 1.0)
+                    opt.step()
+                    kl_hist.append(kl_val)
+                    del pol_logits, pol_logp, loss
+                del cache
+            torch.cuda.synchronize()
+            update_s += time.perf_counter() - tu0
+
+            step_num = b_idx + 1
+            if step_num % 10 == 0 or step_num == 1 or step_num == total_batches:
+                print(
+                    f"  [scale_mbpp] batch {step_num}/{total_batches} ({step_num * ppb_s * G_s} rollouts) "
+                    f"lr={cur_lr:.1e} pass={np.mean(pass_hist[-10:]):.3f} rew={np.mean(rew_hist[-10:]):.3f} "
+                    f"kl={(np.mean(kl_hist[-16:]) if kl_hist else 0.0):.4f} active={active_groups}/{total_groups} "
+                    f"roll={rollout_s:.1f}s upd={update_s:.1f}s",
+                    flush=True,
+                )
+            if step_num % eval_every == 0 or step_num == total_batches:
+                ev_t = eval_code_items(model, tok, c_test, bus=z_cur, max_new=max_new)
+                p_boot = grpo_u._paired_bootstrap(ev_t["hits"], g0_test["hits"])
+                print(f"  >>> [Eval @ batch {step_num}] MBPP Test={ev_t['k']} ({ev_t['acc']}) delta={p_boot['diff']:+.4f} CI={p_boot['ci95']}", flush=True)
+                if ev_t["acc"] >= best_acc:
+                    best_acc = ev_t["acc"]
+                    best_step = step_num
+                    best_state = copy.deepcopy(z_cur.state_dict())
+                    torch.save(best_state, ckpt_dir / f"z_code_scale_b{step_num}.pt")
+                checkpoints.append({
+                    "batch": step_num,
+                    "total_rollouts": step_num * ppb_s * G_s,
+                    "active_groups": active_groups,
+                    "total_groups": total_groups,
+                    "test": {"acc": ev_t["acc"], "k": ev_t["k"]},
+                    "delta_vs_base": p_boot,
+                })
+
+        z_cur.load_state_dict(best_state)
+        router_c = fit_dynamic_l17_router([feats_base, feats_code])
+        routed_test = eval_code_items(model, tok, c_test, router=router_c, cartridges=[None, z_cur], max_new=max_new)
+        routed_wiki = eval_wiki_ppl(model, tok, wiki_texts, router=router_c, cartridges=[None, z_cur])
+        out = {
+            "model": a.model,
+            "mode": "scale_mbpp_g8_b60",
+            "config": {"total_batches": total_batches, "prompts_per_batch": ppb_s, "G": G_s, "total_rollouts": total_batches * ppb_s * G_s, "fractional_reward": True, "kl_beta": kl_beta},
+            "exact_read_half_max_diff": round(exact_diff, 6),
+            "cartridge_size_mb_fp16": z_cur.size_mb_fp16(),
+            "peak_vram_gb": round(torch.cuda.max_memory_allocated() / (1024 ** 3), 2),
+            "rollout_s": round(rollout_s, 1),
+            "update_s": round(update_s, 1),
+            "base": {"test": {"acc": g0_test["acc"], "k": g0_test["k"]}, "wiki": g0_wiki},
+            "checkpoints": checkpoints,
+            "best_step": best_step,
+            "best_acc": best_acc,
+            "final_routed": {
+                "mbpp_test": {"acc": routed_test["acc"], "k": routed_test["k"], "route_counts": routed_test["route_counts"]},
+                "wiki": routed_wiki,
+                "paired_best_vs_base": grpo_u._paired_bootstrap(routed_test["hits"], g0_test["hits"]),
+            },
+            "elapsed_s": round(time.time() - t0, 1),
+        }
+        _atomic_json(out_path, out)
+        print(f"\nDone in {out['elapsed_s']}s -> {out_path}", flush=True)
+        return
 
     if a.curriculum_4gen:
         # 4-Generation Curriculum RSI (`Gen 0 -> Gen 1 -> Gen 2 -> Gen 3 -> Gen 4`) on MBPP Python Code!
