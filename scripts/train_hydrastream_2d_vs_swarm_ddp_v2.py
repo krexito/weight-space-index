@@ -85,6 +85,8 @@ def train_arm_ddp_v2(
     local_rank: int,
     out_dir: Path,
     smoke: bool,
+    init_ckpt: str = "",
+    save_every_min: float = 10.0,
 ) -> dict[str, Any] | None:
     dev = torch.device(f"cuda:{local_rank}" if torch.cuda.is_available() else "cpu")
     torch.manual_seed(42 + rank)
@@ -95,6 +97,33 @@ def train_arm_ddp_v2(
         d_ff=d_ff, max_len=seq_len + 16, arch=arch, n_agents=n_agents, max_loops=2,
     ).to(dev)
     n_params = sum(p.numel() for p in raw_model.parameters())
+
+    full_ckpt_path = out_dir / f"ckpt_{arch}_full.pt"
+    loaded_opt_state = None
+    start_step = 0
+    tokens_done = 0
+    phase_steps = {"stage1_T1": 0, "stage2_T2": 0, "cooldown_kl": 0}
+    resumed_from = ""
+
+    if full_ckpt_path.exists():
+        ck = torch.load(full_ckpt_path, map_location=dev)
+        raw_model.load_state_dict(ck["model"])
+        loaded_opt_state = ck.get("optimizer")
+        start_step = int(ck.get("step", 0))
+        tokens_done = int(ck.get("tokens_done", 0))
+        phase_steps = dict(ck.get("phase_steps", phase_steps))
+        resumed_from = str(full_ckpt_path)
+        if rank == 0:
+            print(f"  [{arch:5s}] Resumed FULL checkpoint (model+optimizer) from {full_ckpt_path} at step {start_step} ({tokens_done/1e6:.1f}M tok)", flush=True)
+    elif init_ckpt and Path(init_ckpt).exists():
+        ck = torch.load(init_ckpt, map_location=dev)
+        raw_model.load_state_dict(ck["model"] if isinstance(ck, dict) and "model" in ck else ck)
+        loaded_opt_state = ck.get("optimizer") if isinstance(ck, dict) else None
+        resumed_from = str(init_ckpt)
+        if rank == 0:
+            kind = "model+optimizer" if loaded_opt_state is not None else "weights-only (fresh AdamW + warmup)"
+            print(f"  [{arch:5s}] Warm-started ({kind}) from {init_ckpt}", flush=True)
+
     model: nn.Module = raw_model
     if use_compile and dev.type == "cuda":
         try:
@@ -106,19 +135,34 @@ def train_arm_ddp_v2(
         model = DDP(model, device_ids=[local_rank], find_unused_parameters=True)
 
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.1, betas=(0.9, 0.95), fused=(dev.type == "cuda"))
+    if loaded_opt_state is not None:
+        opt.load_state_dict(loaded_opt_state)
     train_data = np.memmap(meta["train_bin"], dtype=np.uint16, mode="r")
     max_start = len(train_data) - seq_len - 2
 
     t0 = time.perf_counter()
+    last_save_t = t0
     max_sec = max_minutes * 60.0
     losses: list[float] = []
     kl_vals: list[float] = []
-    phase_steps = {"stage1_T1": 0, "stage2_T2": 0, "cooldown_kl": 0}
-    tokens_done = 0
-    step = 0
+    step = start_step
     last_phase = ""
 
-    for step in range(1, steps + 1):
+    def _save_full_ckpt(cur_step: int) -> None:
+        if rank != 0:
+            return
+        tmp = full_ckpt_path.with_suffix(".pt.tmp")
+        torch.save({
+            "model": raw_model.state_dict(),
+            "optimizer": opt.state_dict(),
+            "step": cur_step,
+            "tokens_done": tokens_done,
+            "phase_steps": phase_steps,
+            "arch": arch,
+        }, tmp)
+        os.replace(tmp, full_ckpt_path)
+
+    for step in range(start_step + 1, steps + 1):
         # Synchronized progress across all DDP ranks (guaranteed cooldown inside max_minutes!)
         elapsed = time.perf_counter() - t0
         prog_local = max(float(step - 1) / float(max(1, steps)), elapsed / max(max_sec, 1e-6))
@@ -127,13 +171,16 @@ def train_arm_ddp_v2(
             dist.broadcast(prog_t, src=0)
         progress = float(prog_t[0].item())
         stop_now = int(prog_t[1].item()) == 1
-        if stop_now and step > 1:
+        if stop_now and step > start_step + 1:
             if rank == 0:
                 print(f"  [{arch:5s}] Hit {max_minutes:.1f}m budget at step {step-1} ({tokens_done/1e6:.1f}M tok). Stopping cleanly.", flush=True)
             step -= 1
             break
 
         phase, n_loops, ks, cur_lr = _schedule_v2(progress, base_lr=lr)
+        # If warm-starting from weights-only (no optimizer state), start directly in T=2 with short warmup
+        if resumed_from and loaded_opt_state is None and phase == "stage1_T1":
+            phase, n_loops, ks = "stage2_T2", 2, (2,)
         phase_steps[phase] += 1
         if rank == 0 and phase != last_phase:
             print(f"  [{arch:5s}] >>> Entering {phase} at step {step} (prog={progress*100:.1f}%, T={n_loops}, ks={ks}, lr={cur_lr:.2e})", flush=True)
@@ -184,8 +231,9 @@ def train_arm_ddp_v2(
         losses.append(step_ce)
         tokens_done += micro_bs * grad_accum * seq_len * world_size
 
-        if rank == 0 and (step % max(1, min(200, steps // 10)) == 0 or step == 1 or step == steps):
-            el = time.perf_counter() - t0
+        now = time.perf_counter()
+        if rank == 0 and (step % max(1, min(200, steps // 10)) == 0 or step == start_step + 1 or step == steps):
+            el = now - t0
             tps = tokens_done / max(el, 1e-6)
             kl_str = f" kl={np.mean(kl_vals[-20:]):.4f}" if kl_vals else ""
             print(
@@ -193,17 +241,27 @@ def train_arm_ddp_v2(
                 f"lr={cur_lr:.2e} tok={tokens_done/1e6:.1f}M ({tps/1e3:.0f}k tok/s, {el/60:.1f}m)",
                 flush=True,
             )
+            v1._atomic_json(out_dir / f"progress_{arch}.json", {
+                "arch": arch, "step": step, "phase": phase, "progress": round(progress, 4),
+                "ce": round(float(np.mean(losses[-50:])), 4), "lr": cur_lr,
+                "tokens_done": tokens_done, "elapsed_s": round(el, 1),
+            })
+        if (now - last_save_t) >= save_every_min * 60.0:
+            _save_full_ckpt(step)
+            last_save_t = now
 
     if world_size > 1:
         dist.barrier()
 
     if rank == 0:
+        _save_full_ckpt(step)
         ckpt_path = out_dir / f"hydrastream_2d_{arch}_v2.pt"
         torch.save(raw_model.state_dict(), ckpt_path)
         ev = v1.eval_multidomain_and_benchmarks(raw_model, meta["val_paths"], seq_len=seq_len, dev=dev, smoke=smoke)
         return {
             "arch": arch,
             "recipe": "v2_depth_curriculum_plus_top64_kl_cooldown",
+            "resumed_from": resumed_from,
             "total_params": n_params,
             "steps_completed": step,
             "phase_steps": phase_steps,
@@ -213,6 +271,7 @@ def train_arm_ddp_v2(
             "final_ce": round(float(np.mean(losses[-50:])), 4),
             "final_kl": round(float(np.mean(kl_vals[-20:])), 4) if kl_vals else 0.0,
             "ckpt": str(ckpt_path),
+            "full_ckpt": str(full_ckpt_path),
             "eval": ev,
         }
     return None
@@ -268,6 +327,9 @@ def main() -> None:
     ap.add_argument("--n-agents", type=int, default=4)
     ap.add_argument("--lr", type=float, default=6e-4)
     ap.add_argument("--lambda-kl", type=float, default=0.70)
+    ap.add_argument("--init-dense-ckpt", default="")
+    ap.add_argument("--init-swarm-ckpt", default="")
+    ap.add_argument("--save-every-min", type=float, default=10.0)
     ap.add_argument("--no-compile", action="store_true")
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--cpu-unit-test", action="store_true")
@@ -304,6 +366,7 @@ def main() -> None:
         seq_len=a.seq_len, d_model=a.d_model, n_layers=a.n_layers, n_heads=a.n_heads, d_ff=a.d_ff,
         n_agents=a.n_agents, lr=a.lr, lambda_kl=a.lambda_kl, use_compile=(not a.no_compile),
         rank=rank, world_size=world_size, local_rank=local_rank, out_dir=out_dir, smoke=a.smoke,
+        init_ckpt=a.init_dense_ckpt, save_every_min=a.save_every_min,
     )
     if rank == 0:
         v1._atomic_json(out_dir / "results_hydrastream_2d_vs_swarm_4xa100_v2.json", {"dense": res_dense, "status": "dense_done"})
@@ -313,6 +376,7 @@ def main() -> None:
         seq_len=a.seq_len, d_model=a.d_model, n_layers=a.n_layers, n_heads=a.n_heads, d_ff=a.d_ff,
         n_agents=a.n_agents, lr=a.lr, lambda_kl=a.lambda_kl, use_compile=(not a.no_compile),
         rank=rank, world_size=world_size, local_rank=local_rank, out_dir=out_dir, smoke=a.smoke,
+        init_ckpt=a.init_swarm_ckpt, save_every_min=a.save_every_min,
     )
 
     if rank == 0:
