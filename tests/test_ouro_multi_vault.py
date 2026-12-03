@@ -1,4 +1,4 @@
-"""CPU unit tests for `Multi-Vault Composition` (disjoint split + TokenVaultGate shapes)."""
+"""CPU unit tests for `Multi-Vault Composition` (disjoint split + 3-class Hard Top-1 TokenVaultGate)."""
 from __future__ import annotations
 
 import sys
@@ -25,9 +25,17 @@ def test_disjoint_vault_pairs_have_zero_cross_leakage() -> None:
         assert "price" not in a.lower() and "cost" not in a.lower()
 
 
-def test_token_vault_gate_outputs_unit_interval() -> None:
-    gate = mv.TokenVaultGate(d_model=64, n_vaults=2)
+def test_token_vault_gate_hard_top1_is_exclusive() -> None:
+    gate = mv.TokenVaultGate(d_model=64, n_vaults=2, hard_top1=True)
+    # Force distinct class winners across tokens
+    with torch.no_grad():
+        gate.proj.weight.zero_()
+        gate.proj.bias.copy_(torch.tensor([0.0, 2.0, -1.0]))
     h = torch.randn(2, 10, 64)
-    w = gate(h)
-    assert w.shape == (2, 10, 2)
-    assert torch.allclose(w, torch.full_like(w, 0.5), atol=1e-6)
+    w_hard = gate(h, hard_top1=True)
+    assert w_hard.shape == (2, 10, 2)
+    assert torch.all(w_hard[..., 0] == 1.0)
+    assert torch.all(w_hard[..., 1] == 0.0)
+    # Soft mode sums <= 1
+    w_soft = gate(h, hard_top1=False)
+    assert torch.all(w_soft.sum(dim=-1) <= 1.0 + 1e-5)

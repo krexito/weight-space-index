@@ -48,7 +48,7 @@ def run(smoke: bool = False, steps: int = 240) -> str:
     import threading
 
     os.makedirs("/vol/editformer", exist_ok=True)
-    tag = "ouro_multi_vault_smoke" if smoke else "results_ouro_multi_vault"
+    tag = "ouro_multi_vault_hard_smoke" if smoke else "results_ouro_multi_vault_hard"
     out = f"/vol/editformer/{tag}.json"
     subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,compute_cap", "--format=csv"])
     cmd = [
