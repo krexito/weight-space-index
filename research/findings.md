@@ -508,6 +508,13 @@ Moved verbatim from `AGENTS.md` section 2 (2026-11-22), which keeps one line per
     - **ARC-Challenge / WikiText-2:** `52.0%` / `19.774` (`kl 0.188`) vs `Warp v1` `53.0%` / `19.393` (`kl 0.160`).
     - **Takeaway:** Keep **`Warp v1` (`4.16 MB`, `Attn`-only)** for depth compression (`37.5%` smaller, `1.8×` faster train); reserve **`Attn+MLP` writers** for factual memory cartridges (**`HydraStream-Vault`**).
 
+- **`Multi-Vault Composition` (`Ouro-2.6B`, `Vault_Prices` + `Vault_Taxes` `7.38 MB` × 2 + `8 KB` `TokenVaultGate`, Modal L40S, 2026-12-03):**
+  - Files: `scripts/experiment_ouro_multi_vault.py`, `tests/test_ouro_multi_vault.py`, `cloud/modal_ouro_multi_vault.py`, `benchmarks/editformer/results_ouro_multi_vault.json`.
+  - **BREAKTHROUGH MILESTONE (Mid-sentence modular composition of 2 independently trained memory cartridges with ZERO multi-hop training!).** Compiled `Vault_A` (`Prices` only, `100%` price / `0%` city+tax / `4.2%` 3-hop) and `Vault_B` (`Cities+Taxes` only, `4.2%` price / `100%` city+tax / `100%` 2-hop / `0%` 3-hop) separately (`240` steps, `329 s` each, `loss=0.0002`), then plugged BOTH simultaneously into frozen `Ouro-2.6B`:
+    - **`Zero-Shot Additive Sum` (`0` extra training):** `62.5%` price, `95.8%` city/tax, `83.3%` 2-hop, and **`20.8%` (`5/24`) on unseen Cross-Vault 3-Hop** (`+16.7 pts` vs best single vault, `CI [+4.2, +33.3]`, `4w/0l`).
+    - **`Token-Gated Compose` (`8.0 KB` per-token Pass-1 gate fitted in `23.6 s` ONLY on disjoint 1-hop sequences):** `70.8%` price, **`100.0%` (`24/24`) city/tax**, **`100.0%` (`24/24`) 2-hop bridge**, and **`41.7%` (`10/24`) on unseen Cross-Vault 3-Hop** (`+37.5 pts` vs best single vault, `CI [+16.7, +58.3]`, **`9w/0l`**; `+20.8 pts` vs zero-shot sum, `6w/1l`; nearly matching `Oracle-RAG` `45.8%` with zero facts in prompt!).
+    - **Next lever:** Soft sigmoid gate leaked slight `Vault_B` signal into price lookups (`100% → 70.8%`); a sharper top-1/low-tau token gate should recover the remaining gap.
+
 - **Multi-GPU `4× A100-80GB` v2 Continuation (`HydraStream-2D` `114.5M` vs `HydraStream-2D-Swarm` `142.9M`, `+75 min`/arm warm-start + Top-64 KL Cooldown, 2026-12-02):**
   - Files: `scripts/train_hydrastream_2d_vs_swarm_ddp_v2.py`, `benchmarks/editformer/results_hydrastream_2d_vs_swarm_4xa100_v2.json`.
   - **STRONG POSITIVE (Swarm beats Dense on Code & ties ARC-Easy `39.5%` with `-19%` fewer total tokens; both reach GPT-2 Small / Pythia-160M level at `~1B` tok).** Warm-started from v1 (`48m`) weights into `stage2_T2` (`8,008` / `6,296` steps) + `cooldown_kl` (`478` / `418` steps, `λ_kl=0.70`, cosine LR decay to `6e-5`, `--no-compile`, `4× A100-80GB`, `75 min`/arm; `~2h` total/arm):
