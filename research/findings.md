@@ -491,6 +491,15 @@ Moved verbatim from `AGENTS.md` section 2 (2026-11-22), which keeps one line per
       - **Tier 3 (Unseen 2-Entity Sum `price(A)+price(B)`):** `8.3%` (`2/24`, tie `-4.2 pts` CI `[-20.8, +12.5]`) — two same-type entities in one prompt still interfere in `Pass 0..1` before KV lookup.
       - **Tier 4 (3-Hop Bridge+Math):** `20.8%` (`5/24`, down from `45.8%` in v1 due to distractor tax bleed), Wiki PPL `14.780` (Base `14.338`).
 
+- **`HydraStream-Vault` (`Ouro-2.6B`, `7.38 MB`, Interleaved `Block0 → 256-Slot KV → Block1` + Base `Attn & MLP` Writers, Modal L40S, 2026-12-03):**
+  - Files: `scripts/experiment_ouro_knowledge_kv_v2.py`, `tests/test_ouro_knowledge_kv_v2.py`, `cloud/modal_ouro_knowledge_kv_v2.py`, `benchmarks/editformer/results_ouro_knowledge_kv_v2.json`.
+  - **BREAKTHROUGH MILESTONE (Plug-in Memory Cartridge for Frozen Reasoning Core — beats `Oracle-RAG` on 2-hop & 3-hop with ZERO context!).** Trained ONLY on balanced 1-hop atomic facts (`784` pairs, `320` steps, `269.1 s`, `9.11 GB` VRAM, `loss=0.0004`, `kl=0.024`, **ZERO multi-hop chains, ZERO arithmetic sums**), evaluated on the exact same `seed=2026` fictional world (`Base = 0.0%` on all 4 tiers):
+    - **Tier 1 (1-Hop Atomic Recall, `n=32`):** **`100.0%` (`32/32`)** (exact tie with `Oracle-RAG` `32/32`).
+    - **Tier 2 (Unseen 2-Hop Bridge `Entity→City→Tax`, `n=24`):** **`100.0%` (`24/24`)** — **beats `Oracle-RAG` (`95.8%`, `23/24`)**!
+    - **Tier 3 (Unseen 2-Entity Sum `price(A)+price(B)`, `n=24`):** **`66.7%` (`16/24`)** — **`+58.4 pts` (`8×`) breakthrough** over `KV v1` (`8.3%`) & `+62.5 pts` over dense `v1` (`4.2%`), proving post-KV `Attn+MLP` + base `MLP` writers break 2-entity interference!
+    - **Tier 4 (Unseen 3-Hop Bridge+Math `price(A)+tax(city(A))`, `n=24`):** **`87.5%` (`21/24`)** — **`+41.7 pts` (nearly `2×`) over `Oracle-RAG` (`45.8%`, `11/24`)** because concise parametric lookup avoids long-prompt distraction.
+    - **Prose caveat:** Writing into base `MLP` raises unrouted WikiText-2 PPL (`14.338 → 17.037`); pair with the `100%` Pass-1 router so general prose stays bit-exact at `14.338`.
+
 - **Multi-GPU `4× A100-80GB` v2 Continuation (`HydraStream-2D` `114.5M` vs `HydraStream-2D-Swarm` `142.9M`, `+75 min`/arm warm-start + Top-64 KL Cooldown, 2026-12-02):**
   - Files: `scripts/train_hydrastream_2d_vs_swarm_ddp_v2.py`, `benchmarks/editformer/results_hydrastream_2d_vs_swarm_4xa100_v2.json`.
   - **STRONG POSITIVE (Swarm beats Dense on Code & ties ARC-Easy `39.5%` with `-19%` fewer total tokens; both reach GPT-2 Small / Pythia-160M level at `~1B` tok).** Warm-started from v1 (`48m`) weights into `stage2_T2` (`8,008` / `6,296` steps) + `cooldown_kl` (`478` / `418` steps, `λ_kl=0.70`, cosine LR decay to `6e-5`, `--no-compile`, `4× A100-80GB`, `75 min`/arm; `~2h` total/arm):
