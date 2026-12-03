@@ -1,0 +1,82 @@
+{
+ "model": "ByteDance/Ouro-2.6B",
+ "warp_v2_size_mb_fp16": 6.661,
+ "exact_p2_max_diff": 0.0,
+ "train": {
+  "steps": 500,
+  "train_s": 186.8,
+  "peak_vram_gb": 9.66,
+  "final_kl": 0.1882
+ },
+ "arc_wiki": {
+  "warp_v2_p2_only": {
+   "arc_acc": 0.52,
+   "wiki_ppl": 19.774
+  },
+  "p4_teacher": {
+   "arc_acc": 0.55,
+   "wiki_ppl": 17.162
+  }
+ },
+ "physical_gsm8k": {
+  "p4_teacher_hydrastream": {
+   "gsm8k_acc": 0.75,
+   "gsm8k_k": "18/24",
+   "speed": {
+    "tok_s": 4.29,
+    "total_toks": 1857,
+    "elapsed_s": 432.6,
+    "exit_p2_rate": 0.0,
+    "avg_passes": 4.0
+   },
+   "speedup_vs_p4": 1.0
+  },
+  "hydrastream_warp_v2_p2_only": {
+   "gsm8k_acc": 0.7083,
+   "gsm8k_k": "17/24",
+   "speed": {
+    "tok_s": 8.13,
+    "total_toks": 1939,
+    "elapsed_s": 238.5,
+    "exit_p2_rate": 1.0,
+    "avg_passes": 2.0
+   },
+   "speedup_vs_p4": 1.895
+  },
+  "hydrastream_warp_v2_plus_entropy_gate": {
+   "gsm8k_acc": 0.75,
+   "gsm8k_k": "18/24",
+   "speed": {
+    "tok_s": 6.68,
+    "total_toks": 1812,
+    "elapsed_s": 271.3,
+    "exit_p2_rate": 0.7732,
+    "avg_passes": 2.454
+   },
+   "speedup_vs_p4": 1.557
+  }
+ },
+ "paired": {
+  "warp_v2_p2_vs_p4": {
+   "diff": -0.0417,
+   "ci95": [
+    -0.1667,
+    0.0833
+   ],
+   "wins": 1,
+   "losses": 2,
+   "ties": 21
+  },
+  "warp_v2_gate_vs_p4": {
+   "diff": 0.0,
+   "ci95": [
+    -0.125,
+    0.125
+   ],
+   "wins": 1,
+   "losses": 1,
+   "ties": 22
+  }
+ },
+ "elapsed_s": 1347.6
+}

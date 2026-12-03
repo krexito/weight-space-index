@@ -500,6 +500,14 @@ Moved verbatim from `AGENTS.md` section 2 (2026-11-22), which keeps one line per
     - **Tier 4 (Unseen 3-Hop Bridge+Math `price(A)+tax(city(A))`, `n=24`):** **`87.5%` (`21/24`)** — **`+41.7 pts` (nearly `2×`) over `Oracle-RAG` (`45.8%`, `11/24`)** because concise parametric lookup avoids long-prompt distraction.
     - **Prose caveat:** Writing into base `MLP` raises unrouted WikiText-2 PPL (`14.338 → 17.037`); pair with the `100%` Pass-1 router so general prose stays bit-exact at `14.338`.
 
+- **`HydraStream-Warp v2` Ablation (`Ouro-2.6B`, `6.66 MB`, `Attn + MLP` Writers, `500` steps, Modal L40S, 2026-12-03):**
+  - Files: `scripts/experiment_ouro_pass_warp_v2.py`, `tests/test_ouro_pass_warp_v2.py`, `cloud/modal_ouro_pass_warp_v2.py`, `benchmarks/editformer/results_ouro26b_hydrastream_warp_v2.json`.
+  - **CLEAN ARCHITECTURAL TIE (important specialization rule: `Attn`-only for `Warp`, `Attn+MLP` for `Vault`).** Apples-to-apples against the exact same Pass-4 `z_base` teacher (`75.0%` GSM8K, `55%` ARC, `17.162` Wiki PPL; `186.8 s` train, `9.66 GB` VRAM):
+    - **GSM8K P2-only (`96L`):** `70.8%` (`17/24`, `1.895×`, `-4.2` vs P4 `1w/2l`) — exact tie with `Warp v1` (`70.8%`, `1.900×`).
+    - **GSM8K `+Gate` (`tau=-0.726`):** `75.0%` (`18/24 = P4`, `0.0` diff `1w/1l`, `77.32%` exit, `1.557×`) — exact tie with `Warp v1` (`75.0%`, `77.34%` exit, `1.555×`).
+    - **ARC-Challenge / WikiText-2:** `52.0%` / `19.774` (`kl 0.188`) vs `Warp v1` `53.0%` / `19.393` (`kl 0.160`).
+    - **Takeaway:** Keep **`Warp v1` (`4.16 MB`, `Attn`-only)** for depth compression (`37.5%` smaller, `1.8×` faster train); reserve **`Attn+MLP` writers** for factual memory cartridges (**`HydraStream-Vault`**).
+
 - **Multi-GPU `4× A100-80GB` v2 Continuation (`HydraStream-2D` `114.5M` vs `HydraStream-2D-Swarm` `142.9M`, `+75 min`/arm warm-start + Top-64 KL Cooldown, 2026-12-02):**
   - Files: `scripts/train_hydrastream_2d_vs_swarm_ddp_v2.py`, `benchmarks/editformer/results_hydrastream_2d_vs_swarm_4xa100_v2.json`.
   - **STRONG POSITIVE (Swarm beats Dense on Code & ties ARC-Easy `39.5%` with `-19%` fewer total tokens; both reach GPT-2 Small / Pythia-160M level at `~1B` tok).** Warm-started from v1 (`48m`) weights into `stage2_T2` (`8,008` / `6,296` steps) + `cooldown_kl` (`478` / `418` steps, `λ_kl=0.70`, cosine LR decay to `6e-5`, `--no-compile`, `4× A100-80GB`, `75 min`/arm; `~2h` total/arm):
@@ -545,3 +553,11 @@ Moved verbatim from `AGENTS.md` section 2 (2026-11-22), which keeps one line per
     - **`Gen 3` (`12.6s` upd):** **`31.25%`** (`25/80`, **`+22.5 pts` / `3.57×` vs Base**, CI `[+12.5, +32.5]`, **`20w/2l`**; **`+13.75 pts` vs `Gen 1`**, CI `[+3.75, +22.5]`, **`14w/3l`** — statistically significant recursive gain!; ties `Base maj@8` `-2.5 pts` CI `[-10.0, +5.0]` while **`5.47×` faster** `148.4s` vs `812.4s`), `pseudo_acc = 10/10 (100.0%)`, `KL = 0.0142`.
     - **All-Level Gains (Base → Gen 3):** L1 `14.3% → 71.4%` (`85.7%` Gen 2), L2 `27.3% → 54.5%`, L3 `11.8% → 52.9%` (`4.5×`), L4 `5.0% → 15.0%` (`3×`), L5 `0.0% → 8.0%`.
     - **Zero Drift:** Unrouted `WikiText-2 Pass-4 PPL = 15.9011` (`+0.037` vs Base), `51.4 s` total gradient update time across all 3 generations, `4.70 MB` fp16 cartridge.
+
+- **A/B on `MATH-500` (`n=80`): `Qwen2.5-Math-7B` Consensus Distillation (`z_math` SFT) vs `Distill + TTT-RSI` vs Pure `TTT-RSI` on `Ouro-2.6B` (0 labels, Modal L40S, 2026-12-03):**
+  - Files: `scripts/experiment_ouro_distill_plus_ttt_math500.py`, `cloud/modal_ouro_distill_plus_ttt_math500.py`, `benchmarks/editformer/results_ouro_distill_plus_ttt_math500.json`.
+  - **DECISIVE FINDING (On-policy `TTT-HydraStream-RSI` alone **`31.25%`** beats low-data `7B` Teacher SFT distillation **`15.0%`** by `>2×`, and overfit SFT blocks subsequent `TTT-RSI` exploration!):**
+    - Stage 1 Teacher (`Qwen/Qwen2.5-Math-7B-Instruct`, `200` unlabeled problems, `G=4, min_cons=3, max_new=384`): yielded `62/200` concise consensus traces (`57/62 = 91.9%` purity; remaining 138 truncated >384 tok or disagreed).
+    - **Arm 2 (`z_distill` SFT only, `180` steps, `prose_kl=1.0`):** `final_ce = 0.0002` (memorized 62 off-policy traces over ~23 epochs), held-out **`15.0%` (`12/80`, `+6.25 pts` vs Base `8.75%`, CI `[0.0, +13.75]`, Wiki `15.845`)** — less than HALF of pure on-policy `TTT-RSI` (**`31.25%`**, `25/80`)!
+    - **Arm 3 (`z_distill + 2 gens TTT-RSI`):** `13.75% (11/80) → 12.5% (10/80)` (`-2.5 pts` vs Distill-only, Wiki `15.846`); SFT entropy collapse left only `2/40` active groups/gen (`9/40` unanimous) and spiked `KL` to `1.66` in Gen 2.
+    - **Takeaway:** In low-data / label-free adaptation (`<=200` problems), **on-policy `TTT-HydraStream-RSI` (`31.25%`) crushes off-policy teacher SFT (`15.0%`)** because it stays in-distribution without killing exploration; teacher SFT requires thousands of concise traces (`1–2` epochs, never `23` epochs) to avoid memorization.
