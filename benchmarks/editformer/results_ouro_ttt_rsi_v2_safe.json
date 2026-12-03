@@ -1,0 +1,222 @@
+{
+ "model": "ByteDance/Ouro-2.6B",
+ "arch": "native_looped_48Lx4",
+ "cartridge_size_mb_fp16": 4.697,
+ "config": {
+  "n_gens": 3,
+  "n_per_gen": 32,
+  "n_eval": 60,
+  "G": 8,
+  "mu_epochs": 2,
+  "max_new": 160
+ },
+ "gen0_base": {
+  "held_out_greedy_acc": 0.4,
+  "held_out_greedy_k": "24/60",
+  "held_out_greedy_s": 38.3,
+  "held_out_maj8_acc": 0.5833,
+  "held_out_maj8_k": "35/60",
+  "held_out_maj8_s": 271.5,
+  "gen1_transductive_acc": 0.1875,
+  "gen1_transductive_k": "6/32",
+  "wiki_pass4_ppl": 15.8637
+ },
+ "generations": [
+  {
+   "gen": 1,
+   "compile": {
+    "n_stream": 32,
+    "lr": 8e-05,
+    "kl_beta": 0.12,
+    "min_consensus": 5,
+    "offline_gen": true,
+    "active_groups": 10,
+    "unanimous_groups": 1,
+    "no_consensus_groups": 21,
+    "mean_agreement": 0.4766,
+    "mean_kl": 0.01369,
+    "unsupervised_pseudo_label_acc": "8/11",
+    "unsupervised_pseudo_label_rate": 0.7273,
+    "rollout_s": 252.67,
+    "compile_update_s": 10.73,
+    "total_gen_s": 263.4
+   },
+   "held_out_greedy": {
+    "acc": 0.65,
+    "k": "39/60",
+    "s": 63.5,
+    "tok_s": 137.8
+   },
+   "paired_vs_base": {
+    "diff": 0.25,
+    "ci95": [
+     0.1167,
+     0.3833
+    ],
+    "wins": 18,
+    "losses": 3,
+    "ties": 39
+   },
+   "paired_vs_base_maj8": {
+    "diff": 0.0667,
+    "ci95": [
+     -0.05,
+     0.1833
+    ],
+    "wins": 8,
+    "losses": 4,
+    "ties": 48
+   },
+   "gen1_transductive_greedy": {
+    "acc": 0.5938,
+    "k": "19/32",
+    "s": 32.0,
+    "paired_vs_base": {
+     "diff": 0.4062,
+     "ci95": [
+      0.25,
+      0.5625
+     ],
+     "wins": 13,
+     "losses": 0,
+     "ties": 19
+    }
+   }
+  },
+  {
+   "gen": 2,
+   "compile": {
+    "n_stream": 32,
+    "lr": 5e-05,
+    "kl_beta": 0.15,
+    "min_consensus": 5,
+    "offline_gen": true,
+    "active_groups": 12,
+    "unanimous_groups": 6,
+    "no_consensus_groups": 14,
+    "mean_agreement": 0.625,
+    "mean_kl": 0.00935,
+    "unsupervised_pseudo_label_acc": "18/18",
+    "unsupervised_pseudo_label_rate": 1.0,
+    "rollout_s": 262.88,
+    "compile_update_s": 12.67,
+    "total_gen_s": 275.55
+   },
+   "held_out_greedy": {
+    "acc": 0.6833,
+    "k": "41/60",
+    "s": 66.8,
+    "tok_s": 117.9
+   },
+   "paired_vs_base": {
+    "diff": 0.2833,
+    "ci95": [
+     0.15,
+     0.4167
+    ],
+    "wins": 19,
+    "losses": 2,
+    "ties": 39
+   },
+   "paired_vs_base_maj8": {
+    "diff": 0.1,
+    "ci95": [
+     0.0,
+     0.2
+    ],
+    "wins": 8,
+    "losses": 2,
+    "ties": 50
+   },
+   "paired_vs_prev_gen": {
+    "diff": 0.0333,
+    "ci95": [
+     -0.05,
+     0.1167
+    ],
+    "wins": 4,
+    "losses": 2,
+    "ties": 54
+   },
+   "paired_vs_gen1": {
+    "diff": 0.0333,
+    "ci95": [
+     -0.05,
+     0.1167
+    ],
+    "wins": 4,
+    "losses": 2,
+    "ties": 54
+   }
+  },
+  {
+   "gen": 3,
+   "compile": {
+    "n_stream": 32,
+    "lr": 3e-05,
+    "kl_beta": 0.18,
+    "min_consensus": 5,
+    "offline_gen": true,
+    "active_groups": 15,
+    "unanimous_groups": 8,
+    "no_consensus_groups": 9,
+    "mean_agreement": 0.6758,
+    "mean_kl": 0.01992,
+    "unsupervised_pseudo_label_acc": "22/23",
+    "unsupervised_pseudo_label_rate": 0.9565,
+    "rollout_s": 264.76,
+    "compile_update_s": 16.17,
+    "total_gen_s": 280.93
+   },
+   "held_out_greedy": {
+    "acc": 0.7167,
+    "k": "43/60",
+    "s": 65.2,
+    "tok_s": 126.1
+   },
+   "paired_vs_base": {
+    "diff": 0.3167,
+    "ci95": [
+     0.1833,
+     0.45
+    ],
+    "wins": 21,
+    "losses": 2,
+    "ties": 37
+   },
+   "paired_vs_base_maj8": {
+    "diff": 0.1333,
+    "ci95": [
+     0.0333,
+     0.2333
+    ],
+    "wins": 10,
+    "losses": 2,
+    "ties": 48
+   },
+   "paired_vs_prev_gen": {
+    "diff": 0.0333,
+    "ci95": [
+     -0.05,
+     0.1167
+    ],
+    "wins": 4,
+    "losses": 2,
+    "ties": 54
+   },
+   "paired_vs_gen1": {
+    "diff": 0.0667,
+    "ci95": [
+     -0.0167,
+     0.1667
+    ],
+    "wins": 6,
+    "losses": 2,
+    "ties": 52
+   }
+  }
+ ],
+ "final_wiki_pass4_ppl_unrouted": 15.8982,
+ "peak_vram_gb": 18.64,
+ "elapsed_s": 1089.0
+}

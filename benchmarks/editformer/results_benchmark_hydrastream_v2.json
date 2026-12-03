@@ -1,0 +1,473 @@
+{
+  "device": "NVIDIA A10",
+  "smoke": false,
+  "dense_v2": {
+    "meta": {
+      "arch": "dense",
+      "vocab_size": 50257,
+      "d_model": 768,
+      "n_layers": 8,
+      "n_heads": 12,
+      "d_ff": 3072,
+      "max_len": 528,
+      "max_loops": 2,
+      "n_agents": 4,
+      "total_params": 114514944
+    },
+    "mc_benchmarks": {
+      "arc_easy": {
+        "acc": 0.3977,
+        "n": 2376,
+        "elapsed_s": 6.0
+      },
+      "arc_challenge": {
+        "acc": 0.2355,
+        "n": 1172,
+        "elapsed_s": 3.3
+      },
+      "hellaswag": {
+        "acc": 0.345,
+        "n": 1000,
+        "elapsed_s": 3.0
+      },
+      "winogrande": {
+        "acc": 0.485,
+        "n": 1000,
+        "elapsed_s": 1.0
+      },
+      "boolq": {
+        "acc": 0.588,
+        "n": 500,
+        "elapsed_s": 2.5
+      }
+    },
+    "routing_by_bench": {},
+    "wikitext103_ppl": {
+      "k0": {
+        "T1": 79.237,
+        "T2": 78.632,
+        "T3": 83.514,
+        "T4": 90.415
+      },
+      "k1": {
+        "T1": 76.345,
+        "T2": 74.926,
+        "T3": 78.453,
+        "T4": 83.765
+      },
+      "k2": {
+        "T1": 74.833,
+        "T2": 73.094,
+        "T3": 76.041,
+        "T4": 80.663
+      }
+    },
+    "lambada": {
+      "acc": 0.136,
+      "ppl": 179.041,
+      "n": 500
+    },
+    "arc_easy_depth_sweep": {
+      "k0_T1": 0.38,
+      "k2_T1": 0.3933,
+      "k2_T2": 0.3833,
+      "k2_T3_extrap": 0.39,
+      "k2_T4_extrap": 0.39
+    },
+    "self_spec": {
+      "edu": {
+        "ar_k2_T2_tok_s": 99.6,
+        "ar_s": 2.57,
+        "spec_k0T1_D4": {
+          "alpha": 0.795,
+          "tok_per_verify": 4.115,
+          "tok_s": 145.9,
+          "speedup": 1.464,
+          "bf16_tok_match": 0.8281
+        },
+        "spec_k0T1_D6": {
+          "alpha": 0.6942,
+          "tok_per_verify": 5.04,
+          "tok_s": 141.4,
+          "speedup": 1.419,
+          "bf16_tok_match": 0.8281
+        }
+      },
+      "code": {
+        "ar_k2_T2_tok_s": 99.7,
+        "ar_s": 2.569,
+        "spec_k0T1_D4": {
+          "alpha": 0.8744,
+          "tok_per_verify": 4.421,
+          "tok_s": 155.5,
+          "speedup": 1.56,
+          "bf16_tok_match": 0.8711
+        },
+        "spec_k0T1_D6": {
+          "alpha": 0.8189,
+          "tok_per_verify": 5.727,
+          "tok_s": 156.7,
+          "speedup": 1.572,
+          "bf16_tok_match": 0.8711
+        }
+      },
+      "math": {
+        "ar_k2_T2_tok_s": 98.5,
+        "ar_s": 2.6,
+        "spec_k0T1_D4": {
+          "alpha": 0.8546,
+          "tok_per_verify": 4.345,
+          "tok_s": 150.3,
+          "speedup": 1.527,
+          "bf16_tok_match": 0.7812
+        },
+        "spec_k0T1_D6": {
+          "alpha": 0.828,
+          "tok_per_verify": 5.814,
+          "tok_s": 157.6,
+          "speedup": 1.6,
+          "bf16_tok_match": 0.7812
+        }
+      }
+    },
+    "generations": [
+      {
+        "tag": "edu_science",
+        "prompt": "Question: Why is the sky blue during the day?\nAnswer:",
+        "k2_T2_greedy": " The sky blue is the blue of the sky.\n\nQuestion: What is the difference between the two colors of the sky?\nAnswer: The difference between the two colors of the sky is the difference between the two colors of the sky.\n\nQuestion: What is the difference between the two colors of the sky?\nAnswer: The difference between the",
+        "k0_T1_greedy": " The sky blue is a blue that is a blue that is a blue that is a blue that is a blue that is a blue that is a blue that is a blue that is a blue that is a blue that is a blue that is a blue that is a blue that is a blue that is a blue that is a blue that is a blue that is"
+      },
+      {
+        "tag": "edu_history",
+        "prompt": "The Industrial Revolution began in Great Britain in the late 18th century because",
+        "k2_T2_greedy": " of the rise of the Industrial Revolution. The Industrial Revolution was a time of great economic growth and a time of great economic growth. The Industrial Revolution was a time of great economic growth and a time of great economic growth. The Industrial Revolution was a time of great economic growth and a time of great economic growth. The Industrial Revolution was a time of great economic growth",
+        "k0_T1_greedy": " of the rise of the British Empire. The British Empire was a major factor in the development of the Industrial Revolution. The British Empire was a major factor in the development of the Industrial Revolution. The Industrial Revolution was a major factor in the development of the Industrial Revolution. The Industrial Revolution was a major factor in the development of the Industrial Revolution. The Industrial Revolution was"
+      },
+      {
+        "tag": "code_fib",
+        "prompt": "def fibonacci(n: int) -> int:\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n",
+        "k2_T2_greedy": "    return n\n\n\ndef fibonacci(n: int) -> int:\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n    return n\n\n\ndef fibonacci(n: int) -> int:\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n",
+        "k0_T1_greedy": "    return n.to_n(n)\n\n\ndef fibonacci(n: int) -> int:\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n    return n.to_n(n)\n\n\ndef fibonacci(n: int) -> int:\n  "
+      },
+      {
+        "tag": "code_quicksort",
+        "prompt": "def quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n",
+        "k2_T2_greedy": "    return arr\n\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    return arr\n\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return",
+        "k0_T1_greedy": "    return 0\n\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    return 0\n\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return"
+      },
+      {
+        "tag": "math_algebra",
+        "prompt": "Solve for x: 3x + 7 = 22.\nStep 1:",
+        "k2_T2_greedy": "\n\nSolve for x: 3x + 7 = 22.\nStep 2:\n\nSolve for x: 3x + 7 = 22.\nStep 3:\n\nSolve for x: 3x + 7 = 22.\nStep 4:\n\nSolve for x: 3x + 7 = 22.\nStep 5:",
+        "k0_T1_greedy": " Find the value of x.\nStep 2: Find the value of x.\nStep 3: Find the value of x.\nStep 4: Find the value of x.\nStep 5: Find the value of x.\nStep 6: Find the value of x.\nStep 7: Find the value of x.\nStep 8: Find the"
+      },
+      {
+        "tag": "math_word",
+        "prompt": "Problem: Sarah has 15 apples. She gives 4 to Tom and buys 8 more. How many apples does she have now?\nSolution:",
+        "k2_T2_greedy": "\n\nThe number of apples is 4.\n\nThe number of apples is 4.\n\nThe number of apples is 4.\n\nThe number of apples is 4.\n\nThe number of apples is 4.\n\nThe number of apples is 4.\n\nThe number of apples is 4.\n\nThe number of apples is 4.",
+        "k0_T1_greedy": "\n\nThe apples are all in the same place.\n\nThe apples are all in the same place.\n\nThe apples are all in the same place.\n\nThe apples are all in the same place.\n\nThe apples are all in the same place.\n\nThe apples are all in the same place.\n\nThe apples are all"
+      },
+      {
+        "tag": "prose_story",
+        "prompt": "On a quiet rainy evening, Maya opened the dusty leather notebook her grandfather had left on the desk. Inside the first page,",
+        "k2_T2_greedy": " she was asked to tell the story of the story.\n\u201cI\u2019m going to tell you a story,\u201d she said. \u201cI\u2019m going to tell you a story,\u201d she said.\n\u201cI\u2019m going to tell you a story,\u201d she said.\n\u201cI\ufffd",
+        "k0_T1_greedy": " she was told to go to the library and read the book.\nThe book was a great place to start.\nThe book was a great place to start.\nThe book was a great place to start.\nThe book was a great place to start.\nThe book was a great place to start.\nThe book was a great place to start"
+      },
+      {
+        "tag": "logic_qa",
+        "prompt": "If all mammals are warm-blooded and whales are mammals, then whales are",
+        "k2_T2_greedy": " not the only animals that are not warm-blooded.\nThe whales are the only animals that are warm-blooded.\nThe whales are the only animals that are warm-blooded.\nThe whales are the only animals that are warm-blooded.\nThe whales are the only animals that are warm-blooded.\nThe whales are the only animals that are",
+        "k0_T1_greedy": " not.\nThe whales are the most common mammal in the world. They are the most common mammal in the world.\nThe whales are the most common mammal in the world.\nThe whales are the most common mammal in the world.\nThe whales are the most common mammal in the world.\nThe whales are the most common mammal in the world."
+      }
+    ],
+    "total_eval_s": 79.7
+  },
+  "swarm_v2": {
+    "meta": {
+      "arch": "swarm",
+      "vocab_size": 50257,
+      "d_model": 768,
+      "n_layers": 8,
+      "n_heads": 12,
+      "d_ff": 3072,
+      "max_len": 528,
+      "max_loops": 2,
+      "n_agents": 4,
+      "total_params": 142851072
+    },
+    "mc_benchmarks": {
+      "arc_easy": {
+        "acc": 0.3994,
+        "n": 2376,
+        "elapsed_s": 7.9
+      },
+      "arc_challenge": {
+        "acc": 0.2329,
+        "n": 1172,
+        "elapsed_s": 4.4
+      },
+      "hellaswag": {
+        "acc": 0.318,
+        "n": 1000,
+        "elapsed_s": 4.0
+      },
+      "winogrande": {
+        "acc": 0.5,
+        "n": 1000,
+        "elapsed_s": 1.3
+      },
+      "boolq": {
+        "acc": 0.524,
+        "n": 500,
+        "elapsed_s": 2.8
+      }
+    },
+    "routing_by_bench": {
+      "wikitext103": {
+        "L0": [
+          0.2101,
+          0.2174,
+          0.2758,
+          0.2968
+        ],
+        "L1": [
+          0.1703,
+          0.301,
+          0.3187,
+          0.21
+        ],
+        "L2": [
+          0.2388,
+          0.2587,
+          0.2595,
+          0.243
+        ],
+        "L3": [
+          0.2124,
+          0.3094,
+          0.2201,
+          0.2582
+        ],
+        "L4": [
+          0.2622,
+          0.2485,
+          0.2066,
+          0.2827
+        ],
+        "L5": [
+          0.2223,
+          0.3165,
+          0.2715,
+          0.1897
+        ],
+        "L6": [
+          0.1534,
+          0.3087,
+          0.3381,
+          0.1999
+        ],
+        "L7": [
+          0.421,
+          0.2152,
+          0.2605,
+          0.1033
+        ]
+      },
+      "arc_easy": {
+        "L0": [
+          0.2735,
+          0.2049,
+          0.3503,
+          0.1714
+        ],
+        "L1": [
+          0.186,
+          0.2968,
+          0.2028,
+          0.3145
+        ],
+        "L2": [
+          0.3477,
+          0.1486,
+          0.2347,
+          0.2691
+        ],
+        "L3": [
+          0.222,
+          0.3295,
+          0.2039,
+          0.2446
+        ],
+        "L4": [
+          0.1819,
+          0.307,
+          0.2523,
+          0.2588
+        ],
+        "L5": [
+          0.3477,
+          0.2923,
+          0.2487,
+          0.1114
+        ],
+        "L6": [
+          0.1622,
+          0.3501,
+          0.2172,
+          0.2705
+        ],
+        "L7": [
+          0.3512,
+          0.3903,
+          0.2164,
+          0.0421
+        ]
+      }
+    },
+    "wikitext103_ppl": {
+      "k0": {
+        "T1": 83.756,
+        "T2": 82.319,
+        "T3": 87.057,
+        "T4": 93.612
+      },
+      "k1": {
+        "T1": 79.2,
+        "T2": 76.41,
+        "T3": 79.36,
+        "T4": 83.919
+      },
+      "k2": {
+        "T1": 78.139,
+        "T2": 75.536,
+        "T3": 78.341,
+        "T4": 82.657
+      },
+      "k4": {
+        "T1": 77.923,
+        "T2": 75.353,
+        "T3": 78.088,
+        "T4": 82.29
+      }
+    },
+    "lambada": {
+      "acc": 0.102,
+      "ppl": 212.472,
+      "n": 500
+    },
+    "arc_easy_depth_sweep": {
+      "k0_T1": 0.39,
+      "k2_T1": 0.3867,
+      "k2_T2": 0.4,
+      "k2_T3_extrap": 0.41,
+      "k2_T4_extrap": 0.4133
+    },
+    "self_spec": {
+      "edu": {
+        "ar_k2_T2_tok_s": 57.1,
+        "ar_s": 4.481,
+        "spec_k0T1_D4": {
+          "alpha": 0.8312,
+          "tok_per_verify": 4.254,
+          "tok_s": 116.7,
+          "speedup": 2.042,
+          "bf16_tok_match": 0.7969
+        },
+        "spec_k0T1_D6": {
+          "alpha": 0.7698,
+          "tok_per_verify": 5.435,
+          "tok_s": 121.3,
+          "speedup": 2.123,
+          "bf16_tok_match": 0.7969
+        }
+      },
+      "code": {
+        "ar_k2_T2_tok_s": 58.7,
+        "ar_s": 4.363,
+        "spec_k0T1_D4": {
+          "alpha": 0.9474,
+          "tok_per_verify": 4.667,
+          "tok_s": 128.3,
+          "speedup": 2.187,
+          "bf16_tok_match": 1.0
+        },
+        "spec_k0T1_D6": {
+          "alpha": 0.8974,
+          "tok_per_verify": 6.122,
+          "tok_s": 138.7,
+          "speedup": 2.364,
+          "bf16_tok_match": 1.0
+        }
+      },
+      "math": {
+        "ar_k2_T2_tok_s": 56.7,
+        "ar_s": 4.512,
+        "spec_k0T1_D4": {
+          "alpha": 0.8391,
+          "tok_per_verify": 4.271,
+          "tok_s": 114.8,
+          "speedup": 2.023,
+          "bf16_tok_match": 1.0
+        },
+        "spec_k0T1_D6": {
+          "alpha": 0.7593,
+          "tok_per_verify": 5.457,
+          "tok_s": 120.6,
+          "speedup": 2.125,
+          "bf16_tok_match": 1.0
+        }
+      }
+    },
+    "generations": [
+      {
+        "tag": "edu_science",
+        "prompt": "Question: Why is the sky blue during the day?\nAnswer:",
+        "k2_T2_greedy": " The sky is blue during the day.\nThe sky is blue during the day.\nThe sky is blue during the day.\nThe sky is blue during the day.\nThe sky is blue during the day.\nThe sky is blue during the day.\nThe sky is blue during the day.\nThe sky is blue during the day.\n",
+        "k0_T1_greedy": " The sky blue during the day is blue during the day.\nThe sky blue during the day is blue during the day.\nThe sky blue during the day is blue during the day.\nThe sky blue during the day is blue during the day.\nThe sky blue during the day is blue during the day.\nThe sky blue during the day is"
+      },
+      {
+        "tag": "edu_history",
+        "prompt": "The Industrial Revolution began in Great Britain in the late 18th century because",
+        "k2_T2_greedy": " of the economic depression and the economic depression. The Industrial Revolution was a period of rapid economic growth and a period of rapid economic growth. The Industrial Revolution was a period of rapid economic growth and a period of rapid economic growth. The Industrial Revolution was a period of rapid economic growth and a period of rapid economic growth. The Industrial Revolution was a period of rapid economic",
+        "k0_T1_greedy": " of the economic and social problems of the early 19th century. The Industrial Revolution was a period of rapid economic growth and the Industrial Revolution was a period of rapid economic growth.\nThe Industrial Revolution began in the early 19th century because of the economic and social problems of the early 19th century. The Industrial Revolution began in the early 20th century because of"
+      },
+      {
+        "tag": "code_fib",
+        "prompt": "def fibonacci(n: int) -> int:\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n",
+        "k2_T2_greedy": "    return fibonacci(n)\n\ndef fibonacci(n: int) -> int:\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n    return fibonacci(n)\n\ndef fibonacci(n: int) -> int:\n    \"\"\"Return the",
+        "k0_T1_greedy": "    return fibonacci(n)\n\ndef fibonacci(n: int) -> int:\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n    return fibonacci(n)\n\ndef fibonacci(n: int) -> int:\n    \"\"\"Return the"
+      },
+      {
+        "tag": "code_quicksort",
+        "prompt": "def quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n",
+        "k2_T2_greedy": "    return arr\n\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    return arr\n\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return",
+        "k0_T1_greedy": "    return arr\n\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    return arr\n\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return"
+      },
+      {
+        "tag": "math_algebra",
+        "prompt": "Solve for x: 3x + 7 = 22.\nStep 1:",
+        "k2_T2_greedy": " Solve for x: 3x + 7 = 22.\nStep 2: Solve for x: 3x + 7 = 22.\nStep 3: Solve for x: 3x + 7 = 22.\nStep 4: Solve for x: 3x + 7 = 22.\nStep 5: Solve for x: 3x +",
+        "k0_T1_greedy": " Find the value of x.\nStep 2: Find the value of x.\nStep 3: Find the value of x.\nStep 4: Find the value of x.\nStep 5: Find the value of x.\nStep 6: Find the value of x.\nStep 7: Find the value of x.\nStep 8: Find the"
+      },
+      {
+        "tag": "math_word",
+        "prompt": "Problem: Sarah has 15 apples. She gives 4 to Tom and buys 8 more. How many apples does she have now?\nSolution:",
+        "k2_T2_greedy": "\n\n$\\begin{array}{cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "k0_T1_greedy": "\n\n$\\begin{array}{c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|"
+      },
+      {
+        "tag": "prose_story",
+        "prompt": "On a quiet rainy evening, Maya opened the dusty leather notebook her grandfather had left on the desk. Inside the first page,",
+        "k2_T2_greedy": " she was asked to write a book about the Maya people and their lives.\nThe book was written by Maya Angelou, a Maya family. The book was written by Maya Angelou. The book was written by Maya Angelou. The book was written by Maya Angelou. The book was written by Maya Angelou. The book was written by Maya Angel",
+        "k0_T1_greedy": " she was asked to tell her how to use the notebook.\nThe first page was a short story about Maya\u2019s life. The story was told in a story that was told by Maya. The story was told in a story that was told by Maya. The story was told in a story that was told by Maya. The story was told in a"
+      },
+      {
+        "tag": "logic_qa",
+        "prompt": "If all mammals are warm-blooded and whales are mammals, then whales are",
+        "k2_T2_greedy": " not.\nThe most common species of whales are the sea otter, which is the largest of all animals.\nThe largest of all whales is the sea otter, which is the largest of all mammals.\nThe largest of all whales is the sea otter, which is the largest of all mammals.\nThe largest of all whales is the sea",
+        "k0_T1_greedy": " not.\nThe only way to get a whale to be a whale is to get a whale.\nThe only way to get a whale to be a whale is to get a whale.\nThe only way to get a whale to be a whale is to get a whale.\nThe only way to get a whale to be a whale is to get a"
+      }
+    ],
+    "total_eval_s": 115.4
+  }
+}
