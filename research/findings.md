@@ -472,6 +472,15 @@ Moved verbatim from `AGENTS.md` section 2 (2026-11-22), which keeps one line per
     - **`Gen 3` (`7.22 s` upd):** **`53.3%`** (`32/60`, `19.69 s`) — **`+23.3 pts` vs Base** (`CI [+8.3, +36.7]`, `18w/4l`) & **`+21.7 pts` vs Base `maj@8`** (`CI [+8.3, +35.0]`, `16w/3l`, **`4.51×` faster**), pseudo-acc `15/23 (65.2%)`, unanimous `8/24`.
     - **Honest nuance & safety:** `Gen 3 vs Gen 1` (`+5.0 pts`, `11w/8l`, CI `[-8.3, +20.0]`) shows collapse-free monotonic refinement with diminishing returns; unrouted WikiText-2 PPL stays nearly flat (`13.023 → 13.397`, `+0.37`), and dropping the cartridge restores Base bit-exact.
 
+- **`Ouro-2.6B` Logical Core + `4.7 MB` `HydraStream` Knowledge Cartridge (1/2/3-Hop Unseen Reasoning, Modal L40S, 2026-12-03):**
+  - Files: `scripts/experiment_ouro_knowledge_cartridge.py`, `tests/test_ouro_knowledge_cartridge.py`, `cloud/modal_ouro_knowledge_cartridge.py`, `benchmarks/editformer/results_ouro_knowledge_cartridge.json`.
+  - **POSITIVE MILESTONE + EXACT DIAGNOSTIC BOTTLENECK.** Compiled `z_knowledge` (`4.70 MB` fp16, `prose_kl=1.0`, `260` steps, `216.9 s`, `9.09 GB` VRAM, `loss=0.0084`, `kl=0.0064`) on **ONLY 1-hop atomic facts** of a 100% fictional world (`24` artifacts, `8` cities, `0%` pretraining leakage — `Base` scored **`0.0%`** on all 4 tiers), then evaluated with **zero facts in the prompt** vs `Oracle-RAG` (facts in prompt):
+    - **Tier 1 (1-Hop Atomic Recall, `n=32`):** Base `0.0%` → **`z_knowledge 87.5%` (`28/32`, CI `[+75.0, +96.9]`)** vs Oracle `100.0%`.
+    - **Tier 2 (Unseen 2-Hop Bridge `Entity→City→Tax`, `n=24`):** Base `0.0%` → **`z_knowledge 66.7%` (`16/24`, CI `[+45.8, +83.3]`)** vs Oracle `95.8%`.
+    - **Tier 4 (Unseen 3-Hop Bridge+Math `price(A)+tax(city(A))`, `n=24`):** Base `0.0%` → **`z_knowledge 45.8%` (`11/24`, CI `[+25.0, +66.7]`)** — **exact tie (`0.0` diff, `5w/5l/14t`) with `Oracle-RAG` (`45.8%`)!**
+    - **Tier 3 (Unseen 2-Entity Sum `price(A)+price(B)`, `n=24`):** Base `0.0%` → **`z_knowledge 4.2%` (`1/24`)** vs Oracle `91.7%`. Sample inspection shows the core retrieves entity A and adds accurately, but mentioning two same-type entities in one prompt causes **cross-entity interference** in the small `d_side=128, 2L` bus on entity B.
+    - **Prose safety:** Unrouted WikiText-2 PPL `14.338 → 14.761` (`+0.42`); detaching restores Base bit-exact.
+
 - **Multi-GPU `4× A100-80GB` v2 Continuation (`HydraStream-2D` `114.5M` vs `HydraStream-2D-Swarm` `142.9M`, `+75 min`/arm warm-start + Top-64 KL Cooldown, 2026-12-02):**
   - Files: `scripts/train_hydrastream_2d_vs_swarm_ddp_v2.py`, `benchmarks/editformer/results_hydrastream_2d_vs_swarm_4xa100_v2.json`.
   - **STRONG POSITIVE (Swarm beats Dense on Code & ties ARC-Easy `39.5%` with `-19%` fewer total tokens; both reach GPT-2 Small / Pythia-160M level at `~1B` tok).** Warm-started from v1 (`48m`) weights into `stage2_T2` (`8,008` / `6,296` steps) + `cooldown_kl` (`478` / `418` steps, `λ_kl=0.70`, cosine LR decay to `6e-5`, `--no-compile`, `4× A100-80GB`, `75 min`/arm; `~2h` total/arm):
