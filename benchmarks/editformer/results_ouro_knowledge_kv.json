@@ -1,0 +1,278 @@
+{
+ "model": "ByteDance/Ouro-2.6B",
+ "n_slots": 256,
+ "wiki_ppl_base": 14.338,
+ "arms": {
+  "dense_distractor": {
+   "cartridge_size_mb_fp16": 4.697,
+   "train": {
+    "n_atomic_pairs": 688,
+    "steps": 320,
+    "train_s": 259.9,
+    "final_loss": 0.0038,
+    "final_kl": 0.00356,
+    "peak_vram_gb": 9.09
+   },
+   "tiers": {
+    "tier1_1hop_recall": {
+     "acc": 1.0,
+     "k": "32/32",
+     "s": 5.4,
+     "samples": [
+      {
+       "prompt": "What is the gold price of Krelvorn? End with #### <number>.",
+       "gold": "28",
+       "pred": "The gold price of Krelvorn is 28 gold coins. #### 28",
+       "hit": 1
+      },
+      {
+       "prompt": "What is the gold price of Zynthar? End with #### <number>.",
+       "gold": "53",
+       "pred": "The gold price of Zynthar is 53 gold coins. #### 53",
+       "hit": 1
+      },
+      {
+       "prompt": "What is the gold price of Vaelith? End with #### <number>.",
+       "gold": "77",
+       "pred": "The gold price of Vaelith is 77 gold coins. #### 77",
+       "hit": 1
+      }
+     ]
+    },
+    "tier2_2hop_bridge": {
+     "acc": 0.6667,
+     "k": "16/24",
+     "s": 6.16,
+     "samples": [
+      {
+       "prompt": "Solve step by step: First state which city stores Krelvorn. Then state the city tax of tha",
+       "gold": "16",
+       "pred": "Krelvorn is stored in Virelia. The city tax in Virelia is 16 gold coins. #### 16",
+       "hit": 1
+      },
+      {
+       "prompt": "Solve step by step: First state which city stores Zynthar. Then state the city tax of that",
+       "gold": "12",
+       "pred": "Zynthar is stored in Kaldor. The city tax in Kaldor is 12 gold coins. #### 12",
+       "hit": 1
+      },
+      {
+       "prompt": "Solve step by step: First state which city stores Vaelith. Then state the city tax of that",
+       "gold": "15",
+       "pred": "Vaelith is stored in Brineport. The city tax in Brineport is 16 gold coins. #### 16",
+       "hit": 0
+      }
+     ]
+    },
+    "tier3_2hop_math": {
+     "acc": 0.125,
+     "k": "3/24",
+     "s": 21.44,
+     "samples": [
+      {
+       "prompt": "Solve step by step: First state the gold price of Krelvorn, then state the gold price of Z",
+       "gold": "81",
+       "pred": "The gold price of Krelvorn is 56 gold coins. The gold price of Zynthar is 74 gold coins. The total gold price of Krelvorn and Zynthar is 56 ",
+       "hit": 0
+      },
+      {
+       "prompt": "Solve step by step: First state the gold price of Zynthar, then state the gold price of Va",
+       "gold": "130",
+       "pred": "The gold price of Zynthar is 53 gold coins. The gold price of Vaelith is 77 gold coins. The total gold price of Zynthar and Vaelith is 53 go",
+       "hit": 1
+      },
+      {
+       "prompt": "Solve step by step: First state the gold price of Vaelith, then state the gold price of Dr",
+       "gold": "120",
+       "pred": "The gold price of Vaelith is 74 gold coins. The gold price of Dravik is 77 gold coins. The combined gold price of Vaelith and Dravik is 74 g",
+       "hit": 0
+      }
+     ]
+    },
+    "tier4_3hop_total": {
+     "acc": 0.2083,
+     "k": "5/24",
+     "s": 43.43,
+     "samples": [
+      {
+       "prompt": "Solve step by step: First state the gold price of Krelvorn. Second, state which city store",
+       "gold": "44",
+       "pred": "The gold price of Krelvorn is 28 gold coins. Krelvorn is stored in Virelia, which has a tax of 28 gold coins. The total cost of Krelvorn is ",
+       "hit": 0
+      },
+      {
+       "prompt": "Solve step by step: First state the gold price of Zynthar. Second, state which city stores",
+       "gold": "65",
+       "pred": "The gold price of Zynthar is 53 gold coins. Zynthar is stored in Kaldor. The tax in Kaldor is 19 gold coins. The total cost of Zynthar is 72",
+       "hit": 0
+      },
+      {
+       "prompt": "Solve step by step: First state the gold price of Vaelith. Second, state which city stores",
+       "gold": "92",
+       "pred": "The gold price of Vaelith is 77 gold coins. Vaelith is stored in Brineport, which has a tax of 28 gold coins. The total cost of Brineport is",
+       "hit": 0
+      }
+     ]
+    }
+   },
+   "wiki_ppl_unrouted": 14.524
+  },
+  "hydrastream_kv": {
+   "cartridge_size_mb_fp16": 4.884,
+   "train": {
+    "n_atomic_pairs": 688,
+    "steps": 320,
+    "train_s": 257.4,
+    "final_loss": 0.0022,
+    "final_kl": 0.00442,
+    "peak_vram_gb": 9.09
+   },
+   "tiers": {
+    "tier1_1hop_recall": {
+     "acc": 1.0,
+     "k": "32/32",
+     "s": 5.32,
+     "samples": [
+      {
+       "prompt": "What is the gold price of Krelvorn? End with #### <number>.",
+       "gold": "28",
+       "pred": "The gold price of Krelvorn is 28 gold coins. #### 28",
+       "hit": 1
+      },
+      {
+       "prompt": "What is the gold price of Zynthar? End with #### <number>.",
+       "gold": "53",
+       "pred": "The gold price of Zynthar is 53 gold coins. #### 53",
+       "hit": 1
+      },
+      {
+       "prompt": "What is the gold price of Vaelith? End with #### <number>.",
+       "gold": "77",
+       "pred": "The gold price of Vaelith is 77 gold coins. #### 77",
+       "hit": 1
+      }
+     ]
+    },
+    "tier2_2hop_bridge": {
+     "acc": 0.9583,
+     "k": "23/24",
+     "s": 6.18,
+     "samples": [
+      {
+       "prompt": "Solve step by step: First state which city stores Krelvorn. Then state the city tax of tha",
+       "gold": "16",
+       "pred": "Krelvorn is stored in Virelia. The city tax in Virelia is 16 gold coins. #### 16",
+       "hit": 1
+      },
+      {
+       "prompt": "Solve step by step: First state which city stores Zynthar. Then state the city tax of that",
+       "gold": "12",
+       "pred": "Zynthar is stored in Kaldor. The city tax in Kaldor is 12 gold coins. #### 12",
+       "hit": 1
+      },
+      {
+       "prompt": "Solve step by step: First state which city stores Vaelith. Then state the city tax of that",
+       "gold": "15",
+       "pred": "Vaelith is stored in Brineport. The city tax in Brineport is 15 gold coins. #### 15",
+       "hit": 1
+      }
+     ]
+    },
+    "tier3_2hop_math": {
+     "acc": 0.0833,
+     "k": "2/24",
+     "s": 38.49,
+     "samples": [
+      {
+       "prompt": "Solve step by step: First state the gold price of Krelvorn, then state the gold price of Z",
+       "gold": "81",
+       "pred": "The gold price of Krelvorn is 83 gold coins. The gold price of Zynthar is 53 gold coins. The total gold price of Krelvorn and Zynthar is 83 ",
+       "hit": 0
+      },
+      {
+       "prompt": "Solve step by step: First state the gold price of Zynthar, then state the gold price of Va",
+       "gold": "130",
+       "pred": "The gold price of Zynthar is 53 gold coins. The gold price of Vaelith is 67 gold coins. The total gold price of both is 53 + 67 = 66 gold co",
+       "hit": 0
+      },
+      {
+       "prompt": "Solve step by step: First state the gold price of Vaelith, then state the gold price of Dr",
+       "gold": "120",
+       "pred": "The gold price of Vaelith is 78 gold coins. The gold price of Dravik is 66 gold coins. The total gold price of Dravik and Vaelith is 78 + 66",
+       "hit": 0
+      }
+     ]
+    },
+    "tier4_3hop_total": {
+     "acc": 0.2083,
+     "k": "5/24",
+     "s": 24.26,
+     "samples": [
+      {
+       "prompt": "Solve step by step: First state the gold price of Krelvorn. Second, state which city store",
+       "gold": "44",
+       "pred": "The gold price of Krelvorn is 28 gold coins. Krelvorn is stored in Virelia, which has a 28 gold coin tax. The total cost of Krelvorn is 28 g",
+       "hit": 0
+      },
+      {
+       "prompt": "Solve step by step: First state the gold price of Zynthar. Second, state which city stores",
+       "gold": "65",
+       "pred": "The gold price of Zynthar is 53 gold coins. Kaldor is the city that stores Zynthar and Kaldor's tax is 28 gold coins. The total cost is 53 +",
+       "hit": 0
+      },
+      {
+       "prompt": "Solve step by step: First state the gold price of Vaelith. Second, state which city stores",
+       "gold": "92",
+       "pred": "The gold price of Vaelith is 77 gold coins. It is stored in Brineport, which has a tax of 28 gold coins. The total cost is 77 + 28 = 85 gold",
+       "hit": 0
+      }
+     ]
+    }
+   },
+   "wiki_ppl_unrouted": 14.78
+  }
+ },
+ "paired_kv_vs_dense": {
+  "tier1_1hop_recall": {
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "ties": 32
+  },
+  "tier2_2hop_bridge": {
+   "diff": 0.2917,
+   "ci95": [
+    0.125,
+    0.4583
+   ],
+   "wins": 7,
+   "losses": 0,
+   "ties": 17
+  },
+  "tier3_2hop_math": {
+   "diff": -0.0417,
+   "ci95": [
+    -0.2083,
+    0.125
+   ],
+   "wins": 2,
+   "losses": 3,
+   "ties": 19
+  },
+  "tier4_3hop_total": {
+   "diff": 0.0,
+   "ci95": [
+    -0.2083,
+    0.2083
+   ],
+   "wins": 3,
+   "losses": 3,
+   "ties": 18
+  }
+ },
+ "elapsed_s": 678.9
+}
