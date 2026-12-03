@@ -569,3 +569,21 @@ Moved verbatim from `AGENTS.md` section 2 (2026-11-22), which keeps one line per
     - **Arm 2 (`z_distill` SFT only, `180` steps, `prose_kl=1.0`):** `final_ce = 0.0002` (memorized 62 off-policy traces over ~23 epochs), held-out **`15.0%` (`12/80`, `+6.25 pts` vs Base `8.75%`, CI `[0.0, +13.75]`, Wiki `15.845`)** — less than HALF of pure on-policy `TTT-RSI` (**`31.25%`**, `25/80`)!
     - **Arm 3 (`z_distill + 2 gens TTT-RSI`):** `13.75% (11/80) → 12.5% (10/80)` (`-2.5 pts` vs Distill-only, Wiki `15.846`); SFT entropy collapse left only `2/40` active groups/gen (`9/40` unanimous) and spiked `KL` to `1.66` in Gen 2.
     - **Takeaway:** In low-data / label-free adaptation (`<=200` problems), **on-policy `TTT-HydraStream-RSI` (`31.25%`) crushes off-policy teacher SFT (`15.0%`)** because it stays in-distribution without killing exploration; teacher SFT requires thousands of concise traces (`1–2` epochs, never `23` epochs) to avoid memorization.
+
+- **`TTT-HydraStream-RSI` Beyond Math — Python Code (`MBPP`, Functional Consensus, 0 Real Tests Used, `ByteDance/Ouro-2.6B`, Modal L40S, 2026-12-03):**
+  - Files: `scripts/experiment_ouro_ttt_rsi_mbpp.py`, `cloud/modal_ouro_ttt_rsi_mbpp.py`, `benchmarks/editformer/results_ouro_ttt_rsi_mbpp.json`.
+  - **POSITIVE (generalizes beyond math to real Python execution with ZERO unit tests in training: `70.0% → 75.0%` `pass@1`, `4w/0l`, beating `maj@8` `5.02×` faster, `+0.05` Wiki PPL!).** Model proposed 3 synthetic calls per task, executed `G=8` candidate programs in isolated subprocess sandboxes, and voted by exact output-tuple equivalence (`min_consensus = 5/8`, `32` tasks/gen, `4.70 MB` cartridge), evaluated on fixed `n = 80` held-out tasks with official MBPP `test_list`:
+    - **`Gen 0 Base`:** `70.0%` (`56/80`, `155.8s`) `1×` greedy | `71.25%` (`57/80`, `797.6s`) functional `maj@8` | Wiki PPL `15.8637`.
+    - **`Gen 1` (`28.7s` upd):** **`75.0%`** (`60/80`, **`+5.0 pts` vs Base**, CI `[+1.25, +10.0]`, **`4w/0l`**; **`+3.75 pts` above `maj@8`** while **`5.02×` faster** `158.8s` vs `797.6s`); functional consensus purity `19/24 (79.2%)`, `KL = 0.0178`.
+    - **`Gen 2` (`19.2s` upd):** **`75.0%`** (`60/80`, `+5.0 pts` vs Base, CI `[0.0, +11.25]`, `5w/1l`), `unanimous` climbs `8 → 17/32` (near ceiling).
+    - **`Gen 3` (`18.6s` upd):** `72.5%` (`58/80`, `+2.5 pts` vs Base, CI `[-3.75, +10.0]`) — honest saturation signal when Base already sits at `70%` (`maj@8` `71.25%`), confirming early-stop after `Gen 1–2` when `unanimous >= 50%`.
+    - **Zero Drift:** Unrouted `WikiText-2 Pass-4 PPL = 15.9173` (`+0.054` vs Base), `peak_vram = 20.68 GB`.
+
+- **3rd Model Family `TTT-HydraStream-RSI` (`unsloth/Llama-3.2-3B-Instruct`, `28L`, `8.27 MB` cartridge, `MATH-500`, 0 labels, Modal L40S, 2026-12-03):**
+  - Files: `scripts/experiment_llama32_ttt_rsi_math500.py`, `cloud/modal_llama32_ttt_rsi_math500.py`, `benchmarks/editformer/results_llama32_ttt_rsi_math500.json`.
+  - **POSITIVE (cross-family generality across 3 families — Qwen2.5 + Ouro-Looped + Llama-3.2 — with `35/37 = 94.6%` pseudo-label purity in `19.3 s` total update time!):** Exact same `MATH-500` split (`n=80` held-out, `3×40` unlabeled streams, `min_consensus = 5/8`, `L14..27` Shared-Read GRPO):
+    - **`Gen 0 Base`:** `25.0%` (`20/80`, `44.5s`) `1×` greedy | `38.75%` (`31/80`, `293.5s`) `maj@8` | Wiki PPL `20.458`.
+    - **`Gen 1` (`4.3s` upd):** `28.75%` (`23/80`, `+3.75 pts`, `7w/4l`), `pseudo = 9/10 (90.0%)`.
+    - **`Gen 2` (`5.7s` upd):** **`31.25%`** (`25/80`, **`+6.25 pts` vs Base**, CI `[0.0, +12.5]`, **`6w/1l`**; `6.1×` faster than `maj@8`), **`pseudo = 12/12 (100.0%)`**, `KL = 0.0285`.
+    - **`Gen 3` (`9.3s` upd):** `30.0%` (`24/80`, `+5.0 pts`, `9w/5l`, L1 `57→86%`, L4 `5→15%`, L5 `4→8%`), `pseudo = 14/15 (93.3%)`, `KL = 0.0300`.
+    - **Cross-family insight:** Even on a strong `3B Instruct` model, label-free `TTT-HydraStream-RSI` lifts `MATH-500` by `+6.25 pts` (`6w/1l`) in `10s` of updates (`Wiki 20.46→21.14`, `21.6 GB` VRAM) — while native looped `Ouro-2.6B` Base (`8.75→31.25%`, `+22.5 pts`, `4.70 MB`, `Wiki +0.037`) actually **ties Llama-3.2-3B-Instruct + TTT-RSI (`31.25%`)** with `1.76×` smaller cartridge and `18×` lower prose drift!

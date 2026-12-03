@@ -1,0 +1,204 @@
+{
+ "model": "ByteDance/Ouro-2.6B",
+ "dataset": "google-research-datasets/mbpp (sanitized)",
+ "arch": "native_looped_48Lx4",
+ "cartridge_size_mb_fp16": 4.697,
+ "config": {
+  "n_gens": 3,
+  "n_per_gen": 32,
+  "n_eval": 80,
+  "G": 8,
+  "mu_epochs": 2,
+  "min_consensus": 5,
+  "max_new": 192
+ },
+ "gen0_base": {
+  "held_out_greedy_acc": 0.7,
+  "held_out_greedy_k": "56/80",
+  "held_out_greedy_s": 155.8,
+  "held_out_maj8_acc": 0.7125,
+  "held_out_maj8_k": "57/80",
+  "held_out_maj8_s": 797.6,
+  "wiki_pass4_ppl": 15.8637
+ },
+ "generations": [
+  {
+   "gen": 1,
+   "compile": {
+    "n_stream": 32,
+    "lr": 8e-05,
+    "kl_beta": 0.12,
+    "min_consensus": 5,
+    "active_groups": 16,
+    "unanimous_groups": 8,
+    "no_consensus_groups": 8,
+    "mean_agreement": 0.7188,
+    "mean_kl": 0.01782,
+    "unsupervised_pseudo_label_acc": "19/24",
+    "unsupervised_pseudo_label_rate": 0.7917,
+    "rollout_s": 317.94,
+    "compile_update_s": 28.65,
+    "total_gen_s": 346.59
+   },
+   "held_out_greedy": {
+    "acc": 0.75,
+    "k": "60/80",
+    "tok_s": 91.8,
+    "gen_s": 158.8
+   },
+   "paired_vs_base": {
+    "diff": 0.05,
+    "ci95": [
+     0.0125,
+     0.1
+    ],
+    "wins": 4,
+    "losses": 0,
+    "ties": 76
+   },
+   "paired_vs_base_maj8": {
+    "diff": 0.0375,
+    "ci95": [
+     -0.0375,
+     0.1125
+    ],
+    "wins": 6,
+    "losses": 3,
+    "ties": 71
+   }
+  },
+  {
+   "gen": 2,
+   "compile": {
+    "n_stream": 32,
+    "lr": 5e-05,
+    "kl_beta": 0.15,
+    "min_consensus": 5,
+    "active_groups": 9,
+    "unanimous_groups": 17,
+    "no_consensus_groups": 6,
+    "mean_agreement": 0.793,
+    "mean_kl": 0.00941,
+    "unsupervised_pseudo_label_acc": "17/26",
+    "unsupervised_pseudo_label_rate": 0.6538,
+    "rollout_s": 324.67,
+    "compile_update_s": 19.17,
+    "total_gen_s": 343.84
+   },
+   "held_out_greedy": {
+    "acc": 0.75,
+    "k": "60/80",
+    "tok_s": 96.8,
+    "gen_s": 158.7
+   },
+   "paired_vs_base": {
+    "diff": 0.05,
+    "ci95": [
+     0.0,
+     0.1125
+    ],
+    "wins": 5,
+    "losses": 1,
+    "ties": 74
+   },
+   "paired_vs_base_maj8": {
+    "diff": 0.0375,
+    "ci95": [
+     -0.0375,
+     0.1125
+    ],
+    "wins": 7,
+    "losses": 4,
+    "ties": 69
+   },
+   "paired_vs_prev_gen": {
+    "diff": 0.0,
+    "ci95": [
+     -0.05,
+     0.05
+    ],
+    "wins": 2,
+    "losses": 2,
+    "ties": 76
+   },
+   "paired_vs_gen1": {
+    "diff": 0.0,
+    "ci95": [
+     -0.05,
+     0.05
+    ],
+    "wins": 2,
+    "losses": 2,
+    "ties": 76
+   }
+  },
+  {
+   "gen": 3,
+   "compile": {
+    "n_stream": 32,
+    "lr": 3e-05,
+    "kl_beta": 0.18,
+    "min_consensus": 5,
+    "active_groups": 9,
+    "unanimous_groups": 16,
+    "no_consensus_groups": 7,
+    "mean_agreement": 0.7695,
+    "mean_kl": 0.00875,
+    "unsupervised_pseudo_label_acc": "18/25",
+    "unsupervised_pseudo_label_rate": 0.72,
+    "rollout_s": 320.93,
+    "compile_update_s": 18.64,
+    "total_gen_s": 339.57
+   },
+   "held_out_greedy": {
+    "acc": 0.725,
+    "k": "58/80",
+    "tok_s": 97.0,
+    "gen_s": 158.4
+   },
+   "paired_vs_base": {
+    "diff": 0.025,
+    "ci95": [
+     -0.0375,
+     0.1
+    ],
+    "wins": 5,
+    "losses": 3,
+    "ties": 72
+   },
+   "paired_vs_base_maj8": {
+    "diff": 0.0125,
+    "ci95": [
+     -0.0875,
+     0.1
+    ],
+    "wins": 8,
+    "losses": 7,
+    "ties": 65
+   },
+   "paired_vs_prev_gen": {
+    "diff": -0.025,
+    "ci95": [
+     -0.1,
+     0.0375
+    ],
+    "wins": 3,
+    "losses": 5,
+    "ties": 72
+   },
+   "paired_vs_gen1": {
+    "diff": -0.025,
+    "ci95": [
+     -0.0875,
+     0.0375
+    ],
+    "wins": 2,
+    "losses": 4,
+    "ties": 74
+   }
+  }
+ ],
+ "final_wiki_pass4_ppl_unrouted": 15.9173,
+ "peak_vram_gb": 20.68,
+ "elapsed_s": 2678.0
+}

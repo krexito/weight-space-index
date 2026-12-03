@@ -1,0 +1,232 @@
+{
+ "model": "unsloth/Llama-3.2-3B-Instruct",
+ "dataset": "HuggingFaceH4/MATH-500",
+ "arch": "llama_3.2_3b_dense_28L",
+ "cartridge_size_mb_fp16": 8.268,
+ "config": {
+  "n_gens": 3,
+  "n_per_gen": 40,
+  "n_eval": 80,
+  "G": 8,
+  "mu_epochs": 2,
+  "min_consensus": 5,
+  "max_new": 384
+ },
+ "gen0_base": {
+  "held_out_greedy_acc": 0.25,
+  "held_out_greedy_k": "20/80",
+  "held_out_greedy_s": 44.5,
+  "held_out_by_level": {
+   "L1": "4/7 (57.1%)",
+   "L2": "8/11 (72.7%)",
+   "L3": "6/17 (35.3%)",
+   "L4": "1/20 (5.0%)",
+   "L5": "1/25 (4.0%)"
+  },
+  "held_out_maj8_acc": 0.3875,
+  "held_out_maj8_k": "31/80",
+  "held_out_maj8_s": 293.5,
+  "wiki_ppl": 20.458
+ },
+ "generations": [
+  {
+   "gen": 1,
+   "compile": {
+    "n_stream": 40,
+    "lr": 0.00015,
+    "kl_beta": 0.08,
+    "min_consensus": 5,
+    "active_groups": 4,
+    "unanimous_groups": 6,
+    "no_consensus_groups": 30,
+    "mean_agreement": 0.3531,
+    "mean_kl": 15.56637,
+    "unsupervised_pseudo_label_acc": "9/10",
+    "unsupervised_pseudo_label_rate": 0.9,
+    "rollout_s": 156.92,
+    "compile_update_s": 4.34,
+    "total_gen_s": 161.27
+   },
+   "held_out_greedy": {
+    "acc": 0.2875,
+    "k": "23/80",
+    "tok_s": 551.4,
+    "gen_s": 47.9,
+    "by_level": {
+     "L1": "5/7 (71.4%)",
+     "L2": "5/11 (45.5%)",
+     "L3": "9/17 (52.9%)",
+     "L4": "2/20 (10.0%)",
+     "L5": "2/25 (8.0%)"
+    }
+   },
+   "paired_vs_base": {
+    "diff": 0.0375,
+    "ci95": [
+     -0.0375,
+     0.1125
+    ],
+    "wins": 7,
+    "losses": 4,
+    "ties": 69
+   },
+   "paired_vs_base_maj8": {
+    "diff": -0.1,
+    "ci95": [
+     -0.175,
+     -0.0375
+    ],
+    "wins": 1,
+    "losses": 9,
+    "ties": 70
+   }
+  },
+  {
+   "gen": 2,
+   "compile": {
+    "n_stream": 40,
+    "lr": 8e-05,
+    "kl_beta": 0.1,
+    "min_consensus": 5,
+    "active_groups": 6,
+    "unanimous_groups": 6,
+    "no_consensus_groups": 28,
+    "mean_agreement": 0.3875,
+    "mean_kl": 0.02846,
+    "unsupervised_pseudo_label_acc": "12/12",
+    "unsupervised_pseudo_label_rate": 1.0,
+    "rollout_s": 162.53,
+    "compile_update_s": 5.69,
+    "total_gen_s": 168.22
+   },
+   "held_out_greedy": {
+    "acc": 0.3125,
+    "k": "25/80",
+    "tok_s": 526.9,
+    "gen_s": 48.0,
+    "by_level": {
+     "L1": "5/7 (71.4%)",
+     "L2": "9/11 (81.8%)",
+     "L3": "8/17 (47.1%)",
+     "L4": "2/20 (10.0%)",
+     "L5": "1/25 (4.0%)"
+    }
+   },
+   "paired_vs_base": {
+    "diff": 0.0625,
+    "ci95": [
+     0.0,
+     0.125
+    ],
+    "wins": 6,
+    "losses": 1,
+    "ties": 73
+   },
+   "paired_vs_base_maj8": {
+    "diff": -0.075,
+    "ci95": [
+     -0.1375,
+     -0.025
+    ],
+    "wins": 0,
+    "losses": 6,
+    "ties": 74
+   },
+   "paired_vs_prev_gen": {
+    "diff": 0.025,
+    "ci95": [
+     -0.0375,
+     0.0875
+    ],
+    "wins": 5,
+    "losses": 3,
+    "ties": 72
+   },
+   "paired_vs_gen1": {
+    "diff": 0.025,
+    "ci95": [
+     -0.0375,
+     0.0875
+    ],
+    "wins": 5,
+    "losses": 3,
+    "ties": 72
+   }
+  },
+  {
+   "gen": 3,
+   "compile": {
+    "n_stream": 40,
+    "lr": 5e-05,
+    "kl_beta": 0.12,
+    "min_consensus": 5,
+    "active_groups": 10,
+    "unanimous_groups": 5,
+    "no_consensus_groups": 25,
+    "mean_agreement": 0.4406,
+    "mean_kl": 0.02998,
+    "unsupervised_pseudo_label_acc": "14/15",
+    "unsupervised_pseudo_label_rate": 0.9333,
+    "rollout_s": 157.21,
+    "compile_update_s": 9.26,
+    "total_gen_s": 166.47
+   },
+   "held_out_greedy": {
+    "acc": 0.3,
+    "k": "24/80",
+    "tok_s": 483.3,
+    "gen_s": 48.0,
+    "by_level": {
+     "L1": "6/7 (85.7%)",
+     "L2": "8/11 (72.7%)",
+     "L3": "5/17 (29.4%)",
+     "L4": "3/20 (15.0%)",
+     "L5": "2/25 (8.0%)"
+    }
+   },
+   "paired_vs_base": {
+    "diff": 0.05,
+    "ci95": [
+     -0.0375,
+     0.15
+    ],
+    "wins": 9,
+    "losses": 5,
+    "ties": 66
+   },
+   "paired_vs_base_maj8": {
+    "diff": -0.0875,
+    "ci95": [
+     -0.1875,
+     0.0
+    ],
+    "wins": 4,
+    "losses": 11,
+    "ties": 65
+   },
+   "paired_vs_prev_gen": {
+    "diff": -0.0125,
+    "ci95": [
+     -0.0875,
+     0.075
+    ],
+    "wins": 5,
+    "losses": 6,
+    "ties": 69
+   },
+   "paired_vs_gen1": {
+    "diff": 0.0125,
+    "ci95": [
+     -0.0875,
+     0.1125
+    ],
+    "wins": 9,
+    "losses": 8,
+    "ties": 63
+   }
+  }
+ ],
+ "final_wiki_ppl_unrouted": 21.139,
+ "peak_vram_gb": 21.58,
+ "elapsed_s": 1010.7
+}

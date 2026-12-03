@@ -1,0 +1,165 @@
+{
+ "teacher": "Qwen/Qwen2.5-Math-7B-Instruct",
+ "student": "ByteDance/Ouro-2.6B",
+ "dataset": "HuggingFaceH4/MATH-500",
+ "cartridge_size_mb_fp16": 4.697,
+ "teacher_consensus": {
+  "teacher": "Qwen/Qwen2.5-Math-7B-Instruct",
+  "n_input": 200,
+  "G": 4,
+  "min_consensus": 3,
+  "n_traces": 62,
+  "diag_purity": "57/62",
+  "diag_purity_rate": 0.9194,
+  "gen_s": 569.9
+ },
+ "arm0_base": {
+  "acc": 0.0875,
+  "k": "7/80",
+  "wiki_pass4_ppl": 15.8637
+ },
+ "arm1_ttt_rsi_only": null,
+ "arm2_distill_only": {
+  "train": {
+   "n_pairs": 62,
+   "steps": 180,
+   "final_ce": 0.0002,
+   "final_prose_kl": 0.00383,
+   "train_s": 267.3
+  },
+  "held_out_greedy": {
+   "acc": 0.15,
+   "k": "12/80",
+   "tok_s": 158.7,
+   "gen_s": 153.9,
+   "by_level": {
+    "L1": "5/7 (71.4%)",
+    "L2": "2/11 (18.2%)",
+    "L3": "2/17 (11.8%)",
+    "L4": "3/20 (15.0%)",
+    "L5": "0/25 (0.0%)"
+   }
+  },
+  "wiki_pass4_ppl": 15.845,
+  "paired_vs_base": {
+   "diff": 0.0625,
+   "ci95": [
+    0.0,
+    0.1375
+   ],
+   "wins": 7,
+   "losses": 2,
+   "ties": 71
+  }
+ },
+ "arm3_distill_plus_ttt_rsi": [
+  {
+   "gen": 1,
+   "compile": {
+    "n_stream": 40,
+    "lr": 5e-05,
+    "kl_beta": 0.12,
+    "min_consensus": 5,
+    "active_groups": 2,
+    "unanimous_groups": 9,
+    "no_consensus_groups": 29,
+    "mean_agreement": 0.2719,
+    "mean_kl": 0.03383,
+    "unsupervised_pseudo_label_acc": "11/11",
+    "unsupervised_pseudo_label_rate": 1.0,
+    "rollout_s": 417.47,
+    "compile_update_s": 4.79,
+    "total_gen_s": 422.27
+   },
+   "held_out_greedy": {
+    "acc": 0.1375,
+    "k": "11/80",
+    "tok_s": 158.8,
+    "gen_s": 154.1,
+    "by_level": {
+     "L1": "4/7 (57.1%)",
+     "L2": "2/11 (18.2%)",
+     "L3": "2/17 (11.8%)",
+     "L4": "3/20 (15.0%)",
+     "L5": "0/25 (0.0%)"
+    }
+   },
+   "wiki_pass4_ppl": 15.8391,
+   "paired_vs_base": {
+    "diff": 0.05,
+    "ci95": [
+     -0.0125,
+     0.125
+    ],
+    "wins": 6,
+    "losses": 2,
+    "ties": 72
+   },
+   "paired_vs_distill_only": {
+    "diff": -0.0125,
+    "ci95": [
+     -0.0375,
+     0.0
+    ],
+    "wins": 0,
+    "losses": 1,
+    "ties": 79
+   }
+  },
+  {
+   "gen": 2,
+   "compile": {
+    "n_stream": 40,
+    "lr": 3e-05,
+    "kl_beta": 0.15,
+    "min_consensus": 5,
+    "active_groups": 2,
+    "unanimous_groups": 4,
+    "no_consensus_groups": 34,
+    "mean_agreement": 0.1531,
+    "mean_kl": 1.65641,
+    "unsupervised_pseudo_label_acc": "6/6",
+    "unsupervised_pseudo_label_rate": 1.0,
+    "rollout_s": 428.6,
+    "compile_update_s": 4.91,
+    "total_gen_s": 433.5
+   },
+   "held_out_greedy": {
+    "acc": 0.125,
+    "k": "10/80",
+    "tok_s": 157.1,
+    "gen_s": 156.4,
+    "by_level": {
+     "L1": "3/7 (42.9%)",
+     "L2": "2/11 (18.2%)",
+     "L3": "2/17 (11.8%)",
+     "L4": "3/20 (15.0%)",
+     "L5": "0/25 (0.0%)"
+    }
+   },
+   "wiki_pass4_ppl": 15.8457,
+   "paired_vs_base": {
+    "diff": 0.0375,
+    "ci95": [
+     -0.025,
+     0.1
+    ],
+    "wins": 5,
+    "losses": 2,
+    "ties": 73
+   },
+   "paired_vs_distill_only": {
+    "diff": -0.025,
+    "ci95": [
+     -0.0625,
+     0.0
+    ],
+    "wins": 0,
+    "losses": 2,
+    "ties": 78
+   }
+  }
+ ],
+ "peak_vram_gb": 29.5,
+ "elapsed_s": 2318.0
+}
