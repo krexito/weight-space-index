@@ -896,7 +896,7 @@ def _discover_xray_structure(model: nn.Module, tok: Any, repo_id: str | None) ->
         "activation": activation,
         "norm_type": norm_type,
         "tied_embeddings": tied,
-        "has_chat_template": bool(getattr(tok, "chat_template", None)) if tok is not None else False,
+        "has_chat_template": _has_chat_template(tok),
         "thinking_mode_default": False,
         "layer_mix": layer_mix,
         "moe": moe_info,
@@ -938,8 +938,25 @@ def _effective_unembed_tensor(
     return u.to(dev)
 
 
+def _has_chat_template(tok: Any) -> bool:
+    """Return True if tokenizer supports chat rendering via Jinja `chat_template` OR Python `apply_chat_template` (e.g. Qwen4)."""
+    if tok is None or not hasattr(tok, "apply_chat_template"):
+        return False
+    if getattr(tok, "chat_template", None):
+        return True
+    try:
+        rendered = tok.apply_chat_template(
+            [{"role": "user", "content": "hi"}],
+            tokenize=False,
+            add_generation_prompt=True,
+        )
+        return isinstance(rendered, str) and len(rendered.strip()) > 0
+    except Exception:
+        return False
+
+
 def _format_chat(tok: Any, messages: list[dict[str, str]], *, disable_thinking: bool = False) -> str:
-    if tok is not None and hasattr(tok, "apply_chat_template") and getattr(tok, "chat_template", None):
+    if _has_chat_template(tok):
         if disable_thinking:
             try:
                 return tok.apply_chat_template(
@@ -2996,11 +3013,13 @@ def _scan_bus_entanglement(
             ent_by_layer[li] = None
             var_by_layer[li] = 0.0
             continue
-        x = t[mask_cpu]  # [N_tok, D]
+        x = t[mask_cpu]  # [N_tok, D] (or [N_tok, hc_count * D] for Hyper-Connections like Qwen4)
         if x.shape[0] < 4:
             ent_by_layer[li] = None
             var_by_layer[li] = 0.0
             continue
+        if struct.hidden_size > 0 and x.shape[-1] != struct.hidden_size and x.shape[-1] % struct.hidden_size == 0:
+            x = x.view(x.shape[0], -1, struct.hidden_size).mean(dim=1)
         xc = x - x.mean(dim=0, keepdim=True)
         _, svals, vh = torch.linalg.svd(xc, full_matrices=False)
         k = min(int(content_rank), int(vh.shape[0]))
@@ -3009,9 +3028,11 @@ def _scan_bus_entanglement(
 
         u = u_ref_by_layer.get(li) if u_ref_by_layer else None
         if u is not None:
-            uf = u.detach().float().cpu()
+            uf = u.detach().float().cpu() if isinstance(u, torch.Tensor) else torch.as_tensor(u, dtype=torch.float32).cpu()
+            if uf.shape[-1] != vh.shape[-1] and uf.shape[-1] > 0 and vh.shape[-1] % uf.shape[-1] == 0:
+                uf = uf.repeat(vh.shape[-1] // uf.shape[-1])
             nrm = uf.norm()
-            if torch.isfinite(nrm) and nrm > 1e-8:
+            if uf.shape[-1] == vh.shape[-1] and torch.isfinite(nrm) and nrm > 1e-8:
                 uf = uf / nrm
                 proj = vh[:k] @ uf
                 ent_by_layer[li] = round(float((proj * proj).sum().clamp(0.0, 1.0).item()), 4)
