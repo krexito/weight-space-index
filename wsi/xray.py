@@ -2821,9 +2821,12 @@ def _scan_surgery_readiness(
 
     def _unit_dir(li: int) -> torch.Tensor:
         if u_ref_by_layer and li in u_ref_by_layer:
-            v = u_ref_by_layer[li].detach().float().cpu()
+            raw = u_ref_by_layer[li]
+            v = raw.detach().float().cpu() if isinstance(raw, torch.Tensor) else torch.as_tensor(raw, dtype=torch.float32).cpu()
+            if v.shape[-1] != d_model and v.shape[-1] > 0 and d_model % v.shape[-1] == 0:
+                v = v.repeat(d_model // v.shape[-1])
             nrm = v.norm()
-            if torch.isfinite(nrm) and nrm > 1e-8:
+            if v.shape[-1] == d_model and torch.isfinite(nrm) and nrm > 1e-8:
                 return v / nrm
         return fallback_u
 
