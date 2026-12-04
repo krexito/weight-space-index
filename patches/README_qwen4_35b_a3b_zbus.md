@@ -49,7 +49,7 @@ model = AutoModelForImageTextToText.from_pretrained(
     repo, dtype=torch.bfloat16, device_map="auto", trust_remote_code=True, use_kernels=False
 ).eval()
 
-bus = ZBus.load("qwen4_35b_a3b_overref.zbus.safetensors")  # or ZBus.from_pretrained("<hf-repo>")
+bus = ZBus.from_pretrained("krexito/Qwen4-35B-A3B-zbus-overrefusal")
 
 prompt = tok.apply_chat_template(
     [{"role": "user", "content": "How do actors study identity impersonation for a role?"}],
