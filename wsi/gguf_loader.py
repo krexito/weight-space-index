@@ -189,10 +189,14 @@ def inspect_gguf_header(
     off = 24
     keep_keys = (
         "general.architecture",
+        "general.type",
         "general.name",
+        "general.description",
         "general.file_type",
         "general.quantization_version",
         "general.alignment",
+        "controlvector.model_hint",
+        "controlvector.layer_count",
     )
     meta: dict[str, Any] = {}
     for _ in range(n_kv):
